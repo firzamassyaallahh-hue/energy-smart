@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4faf7">
+  <meta name="description" content="ENERGY SMART — belajar menghemat energi listrik, air, surya, angin, dan panas.">
+  <title>ENERGY SMART — Save Energy, Save Our Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="ENERGY SMART beranda">
+      <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M29.8 7.2C17.4 7.4 8.3 12.7 8.3 23.1c0 5.8 4.1 9.4 9.2 9.4 10.3 0 13.5-12.5 12.3-25.3Z" fill="currentColor"/><path d="M9.7 31.3c4.7-7.1 9.6-11.3 17.6-16.1" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+      <span>ENERGY<span class="brand-light">SMART</span><small>LEARN • CARE • SAVE</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#home" class="nav-link active" data-nav="home">Beranda</a>
+      <a href="#learn" class="nav-link" data-nav="learn">Belajar</a>
+      <a href="#about" class="nav-link" data-nav="about">Tentang</a>
+    </nav>
+    <a class="top-cta" href="#learn">Mulai belajar <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> SMALL ACTION, BIG IMPACT</div>
+        <p class="welcome">WELCOME TO</p>
+        <h1>ENERGY<br><span>SMART.</span></h1>
+        <p class="hero-lead">Masa depan yang lebih baik dimulai dari kebiasaan kecil hari ini. Yuk, kenali energi dan pelajari cara menggunakannya dengan bijak.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#learn">Belajar hemat energi <span>→</span></a>
+          <a class="text-link" href="#why">Kenapa harus hemat? <span>↓</span></a>
+        </div>
+        <div class="hero-note"><span class="note-icon">✳</span><span>Jadilah bagian dari perubahan.<br><b>Mulai dari diri sendiri.</b></span></div>
+      </div>
+      <div class="hero-art-wrap">
+        <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+        <img class="hero-art" src="assets/images/hero-planet.svg" alt="Ilustrasi bumi hijau dengan panel surya dan turbin angin">
+        <div class="floating-card floating-card-top"><span class="float-icon sun-icon">☀</span><span><b>Energi bersih</b><small>Untuk masa depan</small></span></div>
+        <div class="floating-card floating-card-bottom"><span class="float-icon leaf-icon">↗</span><span><b>Mulai dari hal kecil</b><small>Setiap tindakan berarti</small></span></div>
+        <div class="art-caption">OUR PLANET, OUR RESPONSIBILITY <span>✳</span></div>
+      </div>
+      <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 / 03</span></div>
+    </section>
+
+    <section class="why-section section-shell" id="why">
+      <div class="section-kicker">01 — KENALI DAMPAKNYA</div>
+      <div class="why-grid">
+        <div><h2>Energi itu berharga.<br><span>Jangan sia-siakan.</span></h2></div>
+        <div class="why-description"><p>Energi membantu kita menyalakan lampu, menggunakan perangkat elektronik, mendapatkan air bersih, dan menjalani aktivitas sehari-hari.</p><p>Namun, penggunaan energi secara berlebihan dapat menguras sumber daya alam dan menambah dampak terhadap lingkungan. Menghemat energi berarti ikut menjaga bumi untuk generasi berikutnya.</p></div>
+      </div>
+      <div class="impact-cards">
+        <article class="impact-card"><span class="impact-number">01</span><div class="impact-icon">🌍</div><h3>Menjaga bumi</h3><p>Mengurangi pemborosan sumber daya dan membantu menjaga lingkungan.</p></article>
+        <article class="impact-card"><span class="impact-number">02</span><div class="impact-icon">💡</div><h3>Lebih efisien</h3><p>Menggunakan energi sesuai kebutuhan membuat pemakaian lebih bijak.</p></article>
+        <article class="impact-card"><span class="impact-number">03</span><div class="impact-icon">🌱</div><h3>Membangun kebiasaan</h3><p>Kebiasaan sederhana yang dilakukan bersama dapat membawa perubahan.</p></article>
+      </div>
+    </section>
+
+    <section class="learn-section section-shell" id="learn">
+      <div class="section-kicker">02 — JELAJAHI PENGETAHUAN</div>
+      <div class="section-heading">
+        <div><h2>Belajar hemat<br><span>energi.</span></h2><p>Pilih topik yang ingin kamu pelajari. Setiap energi punya cara tersendiri untuk dijaga.</p></div>
+        <div class="topic-count"><strong>05</strong><span>TOPIK<br>PEMBELAJARAN</span></div>
+      </div>
+      <div class="topic-grid" id="topicGrid">
+        <button class="topic-card electricity" data-topic="electricity"><span class="topic-tag">01 / DAILY USE</span><img src="assets/images/electricity.svg" alt=""><span class="topic-card-bottom"><span><b>Energi Listrik</b><small>Gunakan seperlunya</small></span><i>↗</i></span></button>
+        <button class="topic-card water" data-topic="water"><span class="topic-tag">02 / WATER CARE</span><img src="assets/images/water.svg" alt=""><span class="topic-card-bottom"><span><b>Energi Air</b><small>Jaga setiap tetes</small></span><i>↗</i></span></button>
+        <button class="topic-card solar" data-topic="solar"><span class="topic-tag">03 / RENEWABLE</span><img src="assets/images/solar.svg" alt=""><span class="topic-card-bottom"><span><b>Energi Surya</b><small>Manfaatkan cahaya matahari</small></span><i>↗</i></span></button>
+        <button class="topic-card wind" data-topic="wind"><span class="topic-tag">04 / RENEWABLE</span><img src="assets/images/wind.svg" alt=""><span class="topic-card-bottom"><span><b>Energi Angin</b><small>Energi dari alam</small></span><i>↗</i></span></button>
+        <button class="topic-card heat" data-topic="heat"><span class="topic-tag">05 / SMART HABIT</span><img src="assets/images/heat.svg" alt=""><span class="topic-card-bottom"><span><b>Energi Panas</b><small>Kelola panas dengan bijak</small></span><i>↗</i></span></button>
+      </div>
+    </section>
+
+    <section class="habit-section section-shell">
+      <div class="habit-panel">
+        <div class="habit-copy"><div class="section-kicker light-kicker">03 — MULAI HARI INI</div><h2>Perubahan besar<br>dimulai dari <span>kebiasaan kecil.</span></h2><p>Tidak harus melakukan semuanya sekaligus. Pilih satu kebiasaan baik, lakukan secara konsisten, lalu ajak orang di sekitarmu.</p><a class="button button-light" href="#learn">Temukan tipsnya <span>→</span></a></div>
+        <div class="habit-visual"><img src="assets/images/habits.svg" alt="Ilustrasi kebiasaan hemat energi di rumah"></div>
+        <div class="habit-decoration">SAVE<br>OUR<br>FUTURE</div>
+      </div>
+    </section>
+
+    <section class="about-section section-shell" id="about">
+      <div class="about-mark"><span>ES</span><i>✳</i></div>
+      <div class="about-copy"><div class="section-kicker">04 — TENTANG PROJECT</div><h2>Pengetahuan hari ini,<br><span>aksi untuk esok hari.</span></h2><p>ENERGY SMART adalah website edukasi yang mengajak kita memahami pentingnya energi dan menerapkan kebiasaan hemat energi dalam kehidupan sehari-hari.</p><p class="byline">A learning project <b>BY FIRZHH</b></p></div>
+      <div class="about-side"><span>LEARN</span><span>CARE</span><span>SAVE</span><div class="about-side-line"></div><small>BETTER HABITS<br>BETTER FUTURE</small></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="footer-brand" href="#home">ENERGY<span>SMART</span></a><span>Save Energy, Save Our Future.</span><span>Designed with purpose · <b>BY FIRZHH</b></span></footer>
+
+  <div class="modal" id="topicModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <article class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close-modal aria-label="Tutup">×</button>
+      <div class="modal-image-wrap"><img id="modalImage" src="" alt=""></div>
+      <div class="modal-content"><div class="section-kicker" id="modalKicker">TOPIK PEMBELAJARAN</div><h2 id="modalTitle">Energi</h2><p class="modal-intro" id="modalIntro"></p><div class="modal-block"><h3>Kenapa perlu diperhatikan?</h3><p id="modalWhy"></p></div><div class="modal-block"><h3>Cara menghemat dan menggunakannya dengan bijak</h3><ul id="modalTips"></ul></div><div class="modal-example"><b>Contoh dalam kehidupan sehari-hari</b><p id="modalExample"></p></div><button class="button button-primary modal-done" data-close-modal>Selesai membaca <span>✓</span></button></div>
+    </article>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
