@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Home Challenge | ENERGY SMART</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f0f7f1;
+  color:#183b2b;
+}
+header{
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:white;
+  border-bottom:1px solid #dceade;
+}
+.logo{font-weight:800;color:#16834c;font-size:19px}
+header a{color:#16834c;text-decoration:none;font-weight:bold}
+main{max-width:950px;margin:30px auto;padding:0 16px}
+.intro{text-align:center;margin-bottom:22px}
+.intro h1{font-size:30px;margin:8px 0}
+.intro p{color:#658071}
+.panel{
+  background:white;
+  padding:18px;
+  border-radius:18px;
+  box-shadow:0 8px 28px #174d2610;
+  margin-bottom:18px;
+}
+.mission{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.mission h2{font-size:18px;margin:7px 0}
+.tag{
+  color:#16834c;
+  background:#e7f7eb;
+  padding:7px 11px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+.stats{display:flex;gap:12px;margin-top:14px}
+.stat{
+  flex:1;
+  background:#f1f8f2;
+  padding:12px;
+  border-radius:12px;
+  text-align:center;
+}
+.stat strong{display:block;font-size:22px;color:#16834c}
+.room{
+  position:relative;
+  width:100%;
+  aspect-ratio:1.35;
+  min-height:340px;
+  overflow:hidden;
+  border-radius:18px;
+  border:5px solid white;
+  background:
+    linear-gradient(90deg,transparent 49.5%,#d9c9a9 50%,transparent 50.5%),
+    linear-gradient(#f7e9d5 0 68%,#bd966e 68% 100%);
+  box-shadow:0 8px 25px #183b2b18;
+  cursor:pointer;
+}
+.window{
+  position:absolute;left:7%;top:8%;
+  width:23%;height:30%;
+  background:#bde8f5;
+  border:8px solid white;
+  border-radius:5px;
+  box-shadow:inset 0 0 0 3px #86c5d8;
+}
+.window:after{
+  content:"";position:absolute;left:48%;height:100%;
+  border-left:4px solid white;
+}
+.curtain{
+  position:absolute;left:4%;top:6%;
+  width:29%;height:34%;
+  border-left:12px solid #6dbb91;
+  border-right:12px solid #6dbb91;
+  pointer-events:none;
+}
+.sofa{
+  position:absolute;left:27%;bottom:10%;
+  width:35%;height:23%;
+  background:#4b9b75;border-radius:18px 18px 8px 8px;
+  box-shadow:inset 0 -12px #337a59;
+}
+.sofa:before{
+  content:"";position:absolute;left:-7%;top:25%;
+  width:114%;height:65%;
+  background:#67b88c;border-radius:14px;z-index:-1;
+}
+.rug{
+  position:absolute;left:20%;bottom:3%;
+  width:55%;height:13%;
+  background:#e7c9a1;border-radius:50%;
+}
+.device{
+  position:absolute;
+  border:2px solid #ffffff;
+  border-radius:13px;
+  background:#ffffffdf;
+  padding:7px;
+  min-width:62px;
+  min-height:62px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:3px;
+  box-shadow:0 4px 12px #173b2425;
+  cursor:pointer;
+  z-index:3;
+  transition:.2s;
+}
+.device:active{transform:scale(.92)}
+.device .emoji{font-size:29px}
+.device small{font-size:10px;font-weight:bold}
+.device.off{background:#e3f7e8;border:2px solid #36a86a}
+.device.off .emoji{filter:grayscale(1);opacity:.6}
+.tv{right:8%;top:29%}
+.lamp{right:10%;top:7%}
+.fan{left:43%;top:5%}
+.charger{left:7%;bottom:12%}
+.ac{right:7%;top:5%;transform:translateY(-3px)}
+.device .state{font-size:9px;color:#16834c;font-weight:bold}
+.hint{text-align:center;color:#708578;font-size:12px;margin:12px 0 0}
+.feedback{
+  position:fixed;inset:0;z-index:10;
+  display:none;align-items:center;justify-content:center;
+  background:#10291b66;padding:20px;
+}
+.feedback.show{display:flex}
+.message{
+  background:white;border-radius:22px;padding:28px;
+  width:min(330px,100%);text-align:center;
+  box-shadow:0 15px 50px #0003;
+  animation:pop .2s ease;
+}
+.message h2{margin:0 0 8px}
+.message p{color:#63796b}
+.message button,.next{
+  border:0;background:#16834c;color:white;
+  padding:12px 20px;border-radius:12px;
+  font-weight:bold;cursor:pointer;
+}
+@keyframes pop{from{transform:scale(.8)}to{transform:scale(1)}}
+.progress{
+  height:9px;background:#e8f0e9;border-radius:20px;
+  overflow:hidden;margin-top:12px
+}
+.progress div{height:100%;width:0;background:#2ba766;transition:.3s}
+.next{width:100%;margin-top:16px}
+@media(max-width:550px){
+  .intro h1{font-size:24px}
+  .room{min-height:300px}
+  .device{min-width:52px;min-height:54px;padding:5px}
+  .device .emoji{font-size:24px}
+  .device small{font-size:8px}
+  .tv{right:4%;top:32%}
+  .lamp{right:8%;top:13%}
+  .fan{left:42%;top:5%}
+  .charger{left:5%;bottom:12%}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">🌱 ENERGY SMART</div>
+  <a href="index.html">← Kembali</a>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="tag">INTERACTIVE LEARNING</div>
+    <h1>Smart Home Challenge</h1>
+    <p>Jadilah pahlawan hemat energi mulai dari rumahmu!</p>
+  </section>
+
+  <section class="panel">
+    <div class="mission">
+      <div>
+        <div class="tag" id="level">MISI 01</div>
+        <h2 id="mission">Matikan TV yang tidak digunakan!</h2>
+        <div id="description">Cari TV di dalam ruangan, lalu tekan gambarnya.</div>
+      </div>
+      <div style="text-align:right">
+        <strong id="count">0/4</strong>
+        <div style="font-size:12px;color:#718879">Misi selesai</div>
+      </div>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="stats">
+      <div class="stat"><strong id="score">0</strong><span>Skor</span></div>
+      <div class="stat"><strong id="mistakes">0</strong><span>Kesalahan</span></div>
+    </div>
+  </section>
+
+  <div class="room" id="room" aria-label="Ruangan simulasi. Tekan perangkat sesuai misi.">
+    <div class="window"></div>
+    <div class="curtain"></div>
+    <div class="rug"></div>
+    <div class="sofa"></div>
+
+    <button class="device fan" data-device="fan">
+      <span class="emoji">🌀</span><small>KIPAS</small><span class="state">MENYALA</span>
+    </button>
+
+    <button class="device lamp" data-device="lamp">
+      <span class="emoji">💡</span><small>LAMPU</small><span class="state">MENYALA</span>
+    </button>
+
+    <button class="device tv" data-device="tv">
+      <span class="emoji">📺</span><small>TELEVISI</small><span class="state">MENYALA</span>
+    </button>
+
+    <button class="device charger" data-device="charger">
+      <span class="emoji">📱</span><small>CHARGER</small><span class="state">TERPASANG</span>
+    </button>
+
+    <button class="device ac" data-device="ac">
+      <span class="emoji">❄️</span><small>AC</small><span class="state">MENYALA</span>
+    </button>
+  </div>
+  <p class="hint">👆 Tekan benda di dalam ruangan sesuai instruksi misi.</p>
+
+  <section class="panel">
+    <strong>💡 Tahukah kamu?</strong>
+    <p style="color:#657d6d;margin-bottom:0">
+      Mematikan perangkat yang tidak digunakan merupakan salah satu kebiasaan sederhana untuk menghemat energi listrik.
+    </p>
+  </section>
+
+  <button class="next" id="restart" style="display:none">Ulangi simulasi</button>
+</main>
+
+<div class="feedback" id="feedback">
+  <div class="message">
+    <div id="symbol" style="font-size:42px">❌</div>
+    <h2 id="result">SALAH!</h2>
+    <p id="message">Coba cari benda yang benar.</p>
+    <button id="close">Coba lagi</button>
+  </div>
+</div>
+
+<script>
+const missions = [
+  {device:"tv",title:"Matikan TV yang tidak digunakan!",desc:"Cari televisi di ruangan dan tekan gambarnya.",success:"Hebat! TV yang tidak ditonton sebaiknya dimatikan."},
+  {device:"lamp",title:"Matikan lampu yang tidak diperlukan!",desc:"Temukan lampu di dalam ruangan.",success:"Bagus! Matikan lampu saat tidak diperlukan."},
+  {device:"fan",title:"Matikan kipas yang tidak digunakan!",desc:"Cari kipas angin di ruangan.",success:"Keren! Gunakan kipas hanya saat diperlukan."},
+  {device:"charger",title:"Cabut charger yang sudah tidak digunakan!",desc:"Cari HP yang masih terhubung ke charger.",success:"Hebat! Cabut charger setelah selesai digunakan."}
+];
+
+let current=0,score=0,mistakes=0;
+const completed=new Set();
+
+const feedback=document.getElementById("feedback");
+const devices=document.querySelectorAll(".device");
+
+function update(){
+  if(current>=missions.length){
+    document.getElementById("mission").textContent="Misi selesai! 🎉";
+    document.getElementById("description").textContent="Kamu berhasil menyelesaikan semua tantangan.";
+    document.getElementById("level").textContent="SELESAI";
+    document.getElementById("count").textContent="4/4";
+    document.getElementById("bar").style.width="100%";
+    document.getElementById("restart").style.display="block";
+    return;
+  }
+
+  const m=missions[current];
+  document.getElementById("level").textContent="MISI 0"+(current+1);
+  document.getElementById("mission").textContent=m.title;
+  document.getElementById("description").textContent=m.desc;
+  document.getElementById("count").textContent=current+"/4";
+  document.getElementById("bar").style.width=(current/4*100)+"%";
+}
+
+function showFeedback(correct,message){
+  document.getElementById("symbol").textContent=correct?"🎉":"❌";
+  document.getElementById("result").textContent=correct?"BENAR!":"SALAH!";
+  document.getElementById("result").style.color=correct?"#16834c":"#d33b3b";
+  document.getElementById("message").textContent=message;
+  document.getElementById("close").textContent=correct?"Lanjutkan":"Coba lagi";
+  feedback.classList.add("show");
+}
+
+function wrong(){
+  mistakes++;
+  document.getElementById("mistakes").textContent=mistakes;
+  showFeedback(false,"Ups! Bukan itu yang diminta. Perhatikan instruksi misi dan coba lagi!");
+}
+
+devices.forEach(button=>{
+  button.addEventListener("click",event=>{
+    event.stopPropagation();
+
+    if(current>=missions.length)return;
+
+    const selected=button.dataset.device;
+    const target=missions[current].device;
+
+    if(selected!==target){
+      wrong();
+      return;
+    }
+
+    if(completed.has(selected)){
+      wrong();
+      return;
+    }
+
+    completed.add(selected);
+    button.classList.add("off");
+    button.querySelector(".state").textContent=
+      selected==="charger"?"DICABUT":"MATI";
+
+    score+=100;
+    document.getElementById("score").textContent=score;
+
+    showFeedback(true,missions[current].success);
+  });
+});
+
+document.getElementById("room").addEventListener("click",wrong);
+
+document.getElementById("close").addEventListener("click",()=>{
+  feedback.classList.remove("show");
+
+  if(current<missions.length && completed.has(missions[current].device)){
+    current++;
+    update();
+  }
+});
+
+document.getElementById("restart").addEventListener("click",()=>{
+  current=0;score=0;mistakes=0;completed.clear();
+
+  devices.forEach(button=>{
+    button.classList.remove("off");
+    button.querySelector(".state").textContent=
+      button.dataset.device==="charger"?"TERPASANG":"MENYALA";
+  });
+
+  document.getElementById("score").textContent="0";
+  document.getElementById("mistakes").textContent="0";
+  document.getElementById("restart").style.display="none";
+  update();
+});
+
+update();
+</script>
+</body>
+      </html>
+      
