@@ -316,7 +316,7 @@ function update(){
     document.getElementById("mission").textContent="Misi selesai! 🎉";
     document.getElementById("description").textContent="Kamu berhasil menyelesaikan semua tantangan.";
     document.getElementById("level").textContent="SELESAI";
-    document.getElementById("count").textContent="4/4";
+    document.getElementById("count").textContent="5/5";
     document.getElementById("bar").style.width="100%";
     document.getElementById("restart").style.display="block";
     return;
@@ -326,8 +326,8 @@ function update(){
   document.getElementById("level").textContent="MISI 0"+(current+1);
   document.getElementById("mission").textContent=m.title;
   document.getElementById("description").textContent=m.desc;
-  document.getElementById("count").textContent=current+"/4";
-  document.getElementById("bar").style.width=(current/4*100)+"%";
+  document.getElementById("count").textContent=current+"/5";
+  document.getElementById("bar").style.width=(current/5*100)+"%";
 }
 
 function showFeedback(correct,message){
