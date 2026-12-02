@@ -210,32 +210,71 @@ main{max-width:950px;margin:30px auto;padding:0 16px}
     </div>
   </section>
 
-  <div class="room" id="room" aria-label="Ruangan simulasi. Tekan perangkat sesuai misi.">
-    <div class="window"></div>
-    <div class="curtain"></div>
-    <div class="rug"></div>
-    <div class="sofa"></div>
+  
+<div class="room" id="room">
+  <svg viewBox="0 0 800 520" width="100%" height="100%" preserveAspectRatio="none">
+    <!-- Dinding dan lantai -->
+    <rect width="800" height="390" fill="#f4e6d1"/>
+    <rect y="390" width="800" height="130" fill="#bd956e"/>
+    <path d="M0 390H800" stroke="#a77d57" stroke-width="5"/>
 
-    <button class="device fan" data-device="fan">
-      <span class="emoji">🌀</span><small>KIPAS</small><span class="state">MENYALA</span>
-    </button>
+    <!-- Jendela -->
+    <rect x="55" y="65" width="190" height="190" rx="8" fill="#fff"/>
+    <rect x="67" y="77" width="166" height="166" fill="#a9dff0"/>
+    <path d="M150 77V243 M67 160H233" stroke="#fff" stroke-width="9"/>
+    <path d="M42 55V270 M258 55V270" stroke="#64a982" stroke-width="20"/>
 
-    <button class="device lamp" data-device="lamp">
-      <span class="emoji">💡</span><small>LAMPU</small><span class="state">MENYALA</span>
-    </button>
+    <!-- AC -->
+    <rect x="540" y="45" width="180" height="65" rx="15" fill="#fff" stroke="#b5c7c0" stroke-width="5"/>
+    <rect x="565" y="85" width="130" height="12" rx="6" fill="#b5c7c0"/>
 
-    <button class="device tv" data-device="tv">
-      <span class="emoji">📺</span><small>TELEVISI</small><span class="state">MENYALA</span>
-    </button>
+    <!-- Lampu plafon -->
+    <path d="M400 0V65" stroke="#8b735b" stroke-width="5"/>
+    <path d="M365 65H435L420 105H380Z" fill="#f9d76b" stroke="#c69b42" stroke-width="4"/>
 
-    <button class="device charger" data-device="charger">
-      <span class="emoji">📱</span><small>CHARGER</small><span class="state">TERPASANG</span>
-    </button>
+    <!-- Kipas -->
+    <circle cx="400" cy="165" r="15" fill="#657e78"/>
+    <g fill="#8da9a0" stroke="#657e78" stroke-width="3">
+      <path d="M400 165 Q340 115 365 95 Q395 90 400 165"/>
+      <path d="M400 165 Q450 105 470 135 Q475 160 400 165"/>
+      <path d="M400 165 Q455 220 425 240 Q400 240 400 165"/>
+      <path d="M400 165 Q340 225 320 195 Q315 170 400 165"/>
+    </g>
 
-    <button class="device ac" data-device="ac">
-      <span class="emoji">❄️</span><small>AC</small><span class="state">MENYALA</span>
-    </button>
-  </div>
+    <!-- Meja TV -->
+    <rect x="565" y="285" width="180" height="100" rx="8" fill="#956b4e"/>
+    <rect x="580" y="300" width="150" height="65" rx="5" fill="#674d3c"/>
+    <rect x="610" y="155" width="120" height="105" rx="9" fill="#303e46" stroke="#182b31" stroke-width="7"/>
+    <rect x="620" y="165" width="100" height="80" rx="4" fill="#65b9d7"/>
+    <path d="M670 260V285" stroke="#303e46" stroke-width="9"/>
+
+    <!-- Sofa -->
+    <rect x="190" y="310" width="300" height="115" rx="25" fill="#4b9b75"/>
+    <rect x="175" y="340" width="330" height="85" rx="20" fill="#68b58b"/>
+    <rect x="210" y="325" width="120" height="75" rx="15" fill="#8bcaa5"/>
+    <rect x="345" y="325" width="120" height="75" rx="15" fill="#8bcaa5"/>
+
+    <!-- Karpet -->
+    <ellipse cx="385" cy="465" rx="245" ry="32" fill="#e8c99f"/>
+  </svg>
+
+  <button class="device fan" data-device="fan">
+    <span class="emoji">🌀</span><small>KIPAS</small><span class="state">MENYALA</span>
+  </button>
+  <button class="device lamp" data-device="lamp">
+    <span class="emoji">💡</span><small>LAMPU</small><span class="state">MENYALA</span>
+  </button>
+  <button class="device tv" data-device="tv">
+    <span class="emoji">📺</span><small>TELEVISI</small><span class="state">MENYALA</span>
+  </button>
+  <button class="device charger" data-device="charger">
+    <span class="emoji">📱</span><small>CHARGER</small><span class="state">TERPASANG</span>
+  </button>
+  <button class="device ac" data-device="ac">
+    <span class="emoji">❄️</span><small>AC</small><span class="state">MENYALA</span>
+  </button>
+</div>
+  
   <p class="hint">👆 Tekan benda di dalam ruangan sesuai instruksi misi.</p>
 
   <section class="panel">
