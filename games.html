@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Center | ENERGY SMART</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:#183b2b;
+  background:#f3f8f3;
+}
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 7%;
+  background:white;
+  border-bottom:1px solid #e2ece3;
+}
+.logo{font-size:20px;font-weight:800;color:#16834c}
+header a{text-decoration:none;color:#16834c;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:35px 20px}
+.hero{
+  background:linear-gradient(125deg,#145b39,#238c59);
+  color:white;
+  padding:42px 35px;
+  border-radius:24px;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"🎮";
+  position:absolute;
+  right:35px;
+  top:30px;
+  font-size:100px;
+  opacity:.2;
+}
+.tag{
+  display:inline-block;
+  background:#e5f7eb;
+  color:#16834c;
+  padding:7px 12px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:bold;
+}
+.hero .tag{background:#ffffff20;color:white}
+.hero h1{font-size:36px;margin:17px 0 10px}
+.hero p{max-width:560px;line-height:1.7;color:#e2f4e8}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:35px 0 17px;
+}
+.section-head h2{margin:0;font-size:23px}
+.section-head span{font-size:13px;color:#718579}
+.games{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.card{
+  background:white;
+  border:1px solid #e5eee6;
+  border-radius:20px;
+  overflow:hidden;
+  transition:.2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #174d2610}
+.art{
+  height:175px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:76px;
+  background:linear-gradient(135deg,#dff4e5,#b9e6ca);
+}
+.art.blue{background:linear-gradient(135deg,#e1f1fa,#b9dcec)}
+.content{padding:20px}
+.content h3{margin:13px 0 8px;font-size:19px}
+.content p{font-size:13px;line-height:1.6;color:#718579;min-height:42px}
+.meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-top:18px;
+}
+.status{
+  font-size:11px;
+  font-weight:bold;
+  color:#16834c;
+  background:#e6f7eb;
+  padding:7px 10px;
+  border-radius:20px;
+}
+.status.soon{color:#9a7623;background:#fff4d7}
+.play{
+  text-decoration:none;
+  display:inline-block;
+  background:#16834c;
+  color:white;
+  padding:11px 16px;
+  border-radius:11px;
+  font-size:12px;
+  font-weight:bold;
+}
+.play.disabled{background:#e8eee9;color:#829287;pointer-events:none}
+.info{
+  margin-top:28px;
+  padding:22px;
+  border-radius:18px;
+  background:#e7f5e9;
+  line-height:1.7;
+}
+.info strong{color:#16834c}
+footer{
+  text-align:center;
+  padding:28px 15px;
+  color:#829287;
+  font-size:12px;
+}
+@media(max-width:650px){
+  .games{grid-template-columns:1fr}
+  .hero{padding:30px 23px}
+  .hero h1{font-size:28px}
+  .hero:after{font-size:65px;right:15px;top:18px}
+  .art{height:150px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌱 ENERGY SMART</div>
+  <a href="index.html">← Beranda</a>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="tag">ENERGY SMART EXPERIENCE</span>
+    <h1>Game Center 🎮</h1>
+    <p>
+      Belajar tentang energi dan lingkungan melalui permainan
+      interaktif. Selesaikan tantangan, kumpulkan skor, dan
+      temukan cara menjaga bumi!
+    </p>
+  </section>
+
+  <div class="section-head">
+    <h2>Semua Permainan</h2>
+    <span>Interactive learning games</span>
+  </div>
+
+  <section class="games">
+
+    <article class="card">
+      <div class="art">🏠</div>
+      <div class="content">
+        <span class="tag">ENERGY SAVING</span>
+        <h3>Smart Home Challenge</h3>
+        <p>
+          Jelajahi sebuah rumah dan matikan perangkat
+          yang tidak diperlukan untuk menghemat energi.
+        </p>
+        <div class="meta">
+          <span class="status">● Tersedia</span>
+          <a class="play" href="simulator.html">Mainkan →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="art blue">⚡</div>
+      <div class="content">
+        <span class="tag">ENERGY MANAGEMENT</span>
+        <h3>Power Plant Manager</h3>
+        <p>
+          Kelola pembangkit listrik dan penuhi kebutuhan
+          energi sebuah kota dengan bijak.
+        </p>
+        <div class="meta">
+          <span class="status soon">● Segera hadir</span>
+          <span class="play disabled">Coming Soon</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="art blue">♻️</div>
+      <div class="content">
+        <span class="tag">ENVIRONMENT</span>
+        <h3>Eco Sorting Challenge</h3>
+        <p>
+          Belajar memilah sampah dan mengenali
+          jenis sampah melalui tantangan seru.
+        </p>
+        <div class="meta">
+          <span class="status soon">● Segera hadir</span>
+          <span class="play disabled">Coming Soon</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="art">💧</div>
+      <div class="content">
+        <span class="tag">WATER CONSERVATION</span>
+        <h3>Water Saver Challenge</h3>
+        <p>
+          Temukan kebiasaan boros air dan selesaikan
+          tantangan untuk menghemat air.
+        </p>
+        <div class="meta">
+          <span class="status soon">● Segera hadir</span>
+          <span class="play disabled">Coming Soon</span>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="info">
+    <strong>🌍 Belajar sambil bermain</strong>
+    <p>
+      Setiap permainan dirancang untuk membantu kamu
+      memahami energi, lingkungan, dan kebiasaan
+      ramah bumi melalui pengalaman digital.
+    </p>
+  </section>
+</main>
+
+<footer>
+  © 2026 ENERGY SMART — Learn Today, Save Tomorrow.
+</footer>
+
+</body>
+  </html>
+  
