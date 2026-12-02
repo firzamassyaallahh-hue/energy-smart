@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7faf6">
+<title>Belajar — ENERGY SMART</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#21875e;--dark:#173d32;--muted:#71847a;--bg:#f7faf6;--line:#e5eee6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--dark);font-family:'DM Sans',sans-serif}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+.topbar{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#ffffffed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.brand{font:800 16px Manrope;letter-spacing:.04em}
+.brand span{color:var(--green)}
+.back{font-size:12px;font-weight:700;color:var(--green);background:#eaf4ec;padding:12px 17px;border-radius:30px}
+.wrap{width:min(1100px,90%);margin:auto}
+.hero{padding:65px 0 45px}
+.kicker{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--green)}
+h1{font:800 clamp(38px,6vw,62px)/1.1 Manrope;letter-spacing:-.055em;margin:17px 0}
+h1 span{color:var(--green)}
+.lead{font-size:14px;line-height:1.9;color:var(--muted);max-width:600px}
+.search{margin-top:28px;width:min(520px,100%);height:50px;border:1px solid var(--line);border-radius:10px;background:white;padding:0 17px;outline:none}
+.search:focus{border-color:var(--green)}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:35px 0 20px}
+.section-title h2{font:800 25px Manrope;margin:0}
+.section-title p{font-size:11px;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.category{border:1px solid var(--line);background:white;border-radius:12px;padding:18px 12px;text-align:center;cursor:pointer;color:var(--dark);transition:.2s}
+.category:hover,.category.active{border-color:#8cc6a0;background:#edf6ef;transform:translateY(-3px)}
+.category b{display:block;font-size:12px;margin-top:9px}
+.category span{font-size:25px}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;padding-bottom:80px}
+.course{border:1px solid var(--line);background:white;border-radius:14px;overflow:hidden;cursor:pointer;transition:.2s}
+.course:hover{transform:translateY(-5px);box-shadow:0 15px 35px #173d3210}
+.course img{width:100%;height:155px;object-fit:contain;padding:18px;background:#edf5ee}
+.course-body{padding:18px}
+.tag{font-size:9px;font-weight:800;letter-spacing:.12em;color:var(--green)}
+.course h3{font:800 16px Manrope;margin:10px 0 7px}
+.course p{font-size:11px;line-height:1.7;color:var(--muted);min-height:38px}
+.open{font-size:11px;font-weight:800;color:var(--green);margin-top:15px}
+.empty{display:none;color:var(--muted);padding:30px;text-align:center}
+.lesson{display:none;padding:45px 0 90px}
+.lesson.show{display:block}
+.lesson-back{border:0;background:#eaf4ec;color:var(--green);padding:12px 17px;border-radius:30px;font-weight:800;cursor:pointer}
+.lesson-head{margin:35px 0}
+.lesson-head h1{font-size:clamp(32px,5vw,50px)}
+.lesson-head p{max-width:720px;color:var(--muted);line-height:1.9;font-size:14px}
+.lesson-image{width:100%;height:240px;object-fit:contain;background:#edf5ee;border-radius:16px;padding:20px;margin:10px 0 30px}
+.lesson-content{max-width:760px}
+.lesson-content h2{font:800 22px Manrope;margin:32px 0 10px}
+.lesson-content p,.lesson-content li{font-size:14px;line-height:1.95;color:#65796e}
+.lesson-content ul{padding-left:22px}
+.lesson-note{padding:20px;background:#eaf4ec;border-radius:12px;margin:25px 0}
+.lesson-note b{color:var(--green)}
+.lesson-nav{display:flex;justify-content:space-between;gap:12px;margin-top:35px}
+.lesson-nav button{border:0;border-radius:9px;padding:14px 18px;background:var(--green);color:white;font-weight:700;cursor:pointer}
+.lesson-nav button:disabled{opacity:.35;cursor:not-allowed}
+footer{border-top:1px solid var(--line);padding:25px;text-align:center;font-size:10px;color:var(--muted)}
+@media(max-width:750px){
+ .topbar{padding:0 5%}
+ .hero{padding:45px 0 25px}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .courses{grid-template-columns:repeat(2,1fr);gap:10px}
+ .course img{height:115px}
+ .course-body{padding:13px}
+ .course h3{font-size:14px}
+ .course p{font-size:10px}
+ .section-title{align-items:start;flex-direction:column;gap:5px}
+}
+@media(max-width:390px){.courses{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="index.html">ENERGY<span>SMART</span></a>
+ <a class="back" href="index.html">← Beranda</a>
+</header>
+
+<main class="wrap">
+<section id="catalog">
+ <div class="hero">
+  <div class="kicker">ENERGY SMART ACADEMY</div>
+  <h1>Mulai belajar.<br><span>Kenali energi.</span></h1>
+  <p class="lead">Jelajahi berbagai materi tentang energi dan lingkungan. Pelajari konsepnya, kenali manfaatnya, dan temukan cara menerapkannya dalam kehidupan sehari-hari.</p>
+  <input class="search" id="search" placeholder="Cari materi pembelajaran..." aria-label="Cari materi">
+ </div>
+
+ <div class="section-title">
+  <h2>Kategori pembelajaran</h2>
+  <p>Pilih bidang yang ingin kamu pelajari</p>
+ </div>
+ <div class="categories" id="categories">
+  <button class="category active" data-filter="all"><span>🌱</span><b>Semua</b></button>
+  <button class="category" data-filter="electricity"><span>⚡</span><b>Listrik</b></button>
+  <button class="category" data-filter="water"><span>💧</span><b>Air</b></button>
+  <button class="category" data-filter="renewable"><span>☀️</span><b>Energi alam</b></button>
+  <button class="category" data-filter="environment"><span>🌍</span><b>Lingkungan</b></button>
+ </div>
+
+ <div class="section-title">
+  <h2>Materi untuk dipelajari</h2>
+  <p id="count">5 materi tersedia</p>
+ </div>
+
+ <div class="courses" id="courses">
+  <article class="course" data-category="electricity" data-search="energi listrik pengertian sumber penggunaan">
+   <img src="assets/images/electricity.svg" alt="Ilustrasi energi listrik">
+   <div class="course-body"><span class="tag">ENERGI LISTRIK</span><h3>Mengenal Energi Listrik</h3><p>Pengertian, sumber, dan peran listrik dalam kehidupan.</p><div class="open">Mulai belajar ↗</div></div>
+  </article>
+  <article class="course" data-category="water" data-search="air bersih hemat air sumber daya">
+   <img src="assets/images/water.svg" alt="Ilustrasi air">
+   <div class="course-body"><span class="tag">SUMBER DAYA AIR</span><h3>Mengenal Air dan Manfaatnya</h3><p>Memahami pentingnya air dan menjaga ketersediaannya.</p><div class="open">Mulai belajar ↗</div></div>
+  </article>
+  <article class="course" data-category="renewable" data-search="energi surya matahari panel surya">
+   <img src="assets/images/solar.svg" alt="Ilustrasi energi surya">
+   <div class="course-body"><span class="tag">ENERGI TERBARUKAN</span><h3>Energi Matahari</h3><p>Mengenal cahaya matahari sebagai sumber energi.</p><div class="open">Mulai belajar ↗</div></div>
+  </article>
+  <article class="course" data-category="renewable" data-search="energi angin turbin">
+   <img src="assets/images/wind.svg" alt="Ilustrasi energi angin">
+   <div class="course-body"><span class="tag">ENERGI TERBARUKAN</span><h3>Energi Angin</h3><p>Bagaimana angin dapat dimanfaatkan menjadi energi?</p><div class="open">Mulai belajar ↗</div></div>
+  </article>
+  <article class="course" data-category="environment" data-search="energi panas suhu lingkungan">
+   <img src="assets/images/heat.svg" alt="Ilustrasi energi panas">
+   <div class="course-body"><span class="tag">ENERGI PANAS</span><h3>Mengenal Energi Panas</h3><p>Memahami panas dan pemanfaatannya secara bijak.</p><div class="open">Mulai belajar ↗</div></div>
+  </article>
+ </div>
+ <div class="empty" id="empty">Materi tidak ditemukan. Coba kata kunci lain.</div>
+</section>
+
+<section class="lesson" id="lesson">
+ <button class="lesson-back" id="back">← Kembali ke materi</button>
+ <div class="lesson-head">
+  <div class="kicker" id="lessonTag">MATERI PEMBELAJARAN</div>
+  <h1 id="lessonTitle">Judul materi</h1>
+  <p id="lessonIntro"></p>
+ </div>
+ <img class="lesson-image" id="lessonImage" src="" alt="">
+ <div class="lesson-content" id="lessonContent"></div>
+ <div class="lesson-nav">
+  <button id="prev">← Sebelumnya</button>
+  <button id="next">Materi berikutnya →</button>
+ </div>
+</section>
+</main>
+
+<footer>ENERGY SMART · LEARN • CARE • SAVE · <b>BY FIRZHH</b></footer>
+
+<script>
+const lessons=[
+{category:"ENERGI LISTRIK",title:"Mengenal Energi Listrik",intro:"Energi listrik adalah salah satu bentuk energi yang sangat dekat dengan kehidupan manusia. Kita menggunakannya untuk membantu berbagai aktivitas setiap hari.",image:"assets/images/electricity.svg",sections:[
+["Apa itu energi listrik?","Energi listrik adalah energi yang berasal dari aliran muatan listrik. Energi ini dapat digunakan untuk menyalakan lampu, mengoperasikan perangkat elektronik, dan menjalankan berbagai peralatan."],
+["Dari mana listrik berasal?","Listrik dapat dihasilkan dari berbagai sumber, seperti air yang mengalir, angin, sinar matahari, bahan bakar, dan sumber energi lainnya. Setiap pembangkit memiliki proses yang berbeda."],
+["Mengapa listrik perlu dihemat?","Penggunaan listrik yang bijak membantu mengurangi pemborosan energi dan penggunaan sumber daya. Menghemat listrik juga dapat membantu mengurangi dampak lingkungan dari proses pembangkitan listrik."],
+["Cara menggunakan listrik dengan bijak","Matikan lampu saat ruangan tidak digunakan, cabut pengisi daya setelah selesai dipakai, manfaatkan cahaya matahari pada siang hari, dan gunakan peralatan listrik sesuai kebutuhan."]
+],note:"Gunakan listrik seperlunya. Kebiasaan kecil dapat membantu mengurangi pemborosan energi."},
+{category:"SUMBER DAYA AIR",title:"Mengenal Air dan Manfaatnya",intro:"Air merupakan sumber daya penting bagi manusia, hewan, tumbuhan, dan keseimbangan lingkungan.",image:"assets/images/water.svg",sections:[
+["Mengapa air penting?","Air digunakan untuk minum, memasak, membersihkan diri, menyiram tanaman, dan berbagai kebutuhan lainnya. Semua makhluk hidup membutuhkan air."],
+["Dari mana air berasal?","Air tersedia melalui siklus air. Air menguap, membentuk awan, lalu turun kembali sebagai hujan. Sebagian air meresap ke tanah dan sebagian mengalir ke sungai."],
+["Mengapa kita harus menjaga air?","Air bersih perlu dijaga agar tetap tersedia dan tidak tercemar. Penggunaan berlebihan dapat membuat persediaan air di suatu tempat berkurang."],
+["Cara menghemat air","Tutup keran setelah digunakan, gunakan air secukupnya, periksa keran yang bocor, dan gunakan kembali air yang masih layak untuk menyiram tanaman."]
+],note:"Menjaga air dimulai dari kebiasaan sederhana: gunakan secukupnya dan jangan mencemarinya."},
+{category:"ENERGI TERBARUKAN",title:"Mengenal Energi Matahari",intro:"Matahari memberikan cahaya dan panas yang sangat penting bagi kehidupan di bumi.",image:"assets/images/solar.svg",sections:[
+["Apa itu energi matahari?","Energi matahari adalah energi yang berasal dari radiasi matahari. Energi ini memberikan cahaya dan panas bagi bumi."],
+["Bagaimana energi matahari dimanfaatkan?","Cahaya matahari dapat dimanfaatkan untuk mengeringkan pakaian dan hasil panen. Panel surya juga dapat mengubah cahaya matahari menjadi energi listrik."],
+["Apa kelebihan energi matahari?","Matahari merupakan sumber energi terbarukan yang tersedia secara alami. Pemanfaatannya dapat membantu menyediakan energi tanpa pembakaran bahan bakar pada saat panel menghasilkan listrik."],
+["Cara memanfaatkan cahaya matahari","Buka tirai pada siang hari agar cahaya alami masuk, jemur pakaian dengan sinar matahari jika cuaca memungkinkan, dan pelajari teknologi panel surya."]
+],note:"Matahari bukan hanya sumber cahaya, tetapi juga sumber energi yang dapat dimanfaatkan."},
+{category:"ENERGI TERBARUKAN",title:"Mengenal Energi Angin",intro:"Angin adalah udara yang bergerak. Gerakannya dapat dimanfaatkan sebagai salah satu sumber energi.",image:"assets/images/wind.svg",sections:[
+["Apa itu energi angin?","Energi angin adalah energi yang berasal dari gerakan udara. Angin dapat menggerakkan benda dan memutar turbin."],
+["Bagaimana angin menghasilkan listrik?","Pada pembangkit listrik tenaga bayu, angin memutar bilah turbin. Putaran tersebut menggerakkan generator untuk menghasilkan energi listrik."],
+["Apa manfaat energi angin?","Energi angin merupakan sumber energi terbarukan dan dapat dimanfaatkan untuk menghasilkan listrik di lokasi yang memiliki kondisi angin sesuai."],
+["Pemanfaatan angin dalam kehidupan","Angin dapat membantu mengeringkan pakaian, menggerakkan perahu layar, dan menghasilkan listrik melalui turbin angin."]
+],note:"Angin yang bergerak dapat dimanfaatkan menjadi energi yang berguna."},
+{category:"ENERGI PANAS",title:"Mengenal Energi Panas",intro:"Energi panas dapat kita rasakan dalam berbagai kegiatan sehari-hari, mulai dari memasak hingga mendapatkan kehangatan.",image:"assets/images/heat.svg",sections:[
+["Apa itu energi panas?","Energi panas berkaitan dengan suhu dan perpindahan energi karena perbedaan suhu. Panas dapat berpindah dari benda bersuhu lebih tinggi ke benda bersuhu lebih rendah."],
+["Dari mana panas berasal?","Panas dapat berasal dari matahari, api, gesekan, listrik, dan sumber lainnya."],
+["Bagaimana panas dimanfaatkan?","Energi panas dimanfaatkan untuk memasak, mengeringkan pakaian, menghangatkan ruangan, dan berbagai proses lainnya."],
+["Menggunakan panas dengan bijak","Gunakan alat pemanas sesuai petunjuk, manfaatkan sinar matahari untuk mengeringkan pakaian, dan hindari membiarkan alat pemanas menyala tanpa diperlukan."]
+],note:"Pahami manfaat energi panas dan gunakan peralatan pemanas dengan bijak serta aman."}
+];
+
+let activeFilter="all",currentLesson=0;
+const cards=[...document.querySelectorAll(".course")];
+const catalog=document.getElementById("catalog");
+const lessonPage=document.getElementById("lesson");
+
+function filterCourses(){
+ const query=document.getElementById("search").value.toLowerCase();
+ let shown=0;
+ cards.forEach(card=>{
+  const categoryMatch=activeFilter==="all"||card.dataset.category===activeFilter;
+  const searchMatch=(card.innerText+" "+card.dataset.search).toLowerCase().includes(query);
+  card.style.display=categoryMatch&&searchMatch?"block":"none";
+  if(categoryMatch&&searchMatch)shown++;
+ });
+ document.getElementById("count").textContent=shown+" materi tersedia";
+ document.getElementById("empty").style.display=shown?"none":"block";
+}
+document.querySelectorAll(".category").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  activeFilter=button.dataset.filter;
+  filterCourses();
+ });
+});
+document.getElementById("search").addEventListener("input",filterCourses);
+
+function showLesson(index){
+ currentLesson=index;
+ const item=lessons[index];
+ document.getElementById("lessonTag").textContent=item.category;
+ document.getElementById("lessonTitle").textContent=item.title;
+ document.getElementById("lessonIntro").textContent=item.intro;
+ document.getElementById("lessonImage").src=item.image;
+ document.getElementById("lessonImage").alt="Ilustrasi "+item.title;
+ document.getElementById("lessonContent").innerHTML=
+ item.sections.map((section,i)=>`<h2>${i+1}. ${section[0]}</h2><p>${section[1]}</p>`).join("")+
+ `<div class="lesson-note"><b>Rangkuman penting</b><p>${item.note}</p></div>`;
+ document.getElementById("prev").disabled=index===0;
+ document.getElementById("next").disabled=index===lessons.length-1;
+ catalog.style.display="none";
+ lessonPage.classList.add("show");
+ window.scrollTo(0,0);
+}
+cards.forEach((card,index)=>card.addEventListener("click",()=>showLesson(index)));
+document.getElementById("back").addEventListener("click",()=>{
+ lessonPage.classList.remove("show");
+ catalog.style.display="block";
+ window.scrollTo(0,0);
+});
+document.getElementById("prev").addEventListener("click",()=>{if(currentLesson>0)showLesson(currentLesson-1)});
+document.getElementById("next").addEventListener("click",()=>{if(currentLesson<lessons.length-1)showLesson(currentLesson+1)});
+</script>
+</body>
+  </html>
+  
