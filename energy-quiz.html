@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Quiz Challenge | ENERGY SMART</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f8f2;color:#183b2b}
+header{padding:18px 6%;background:white;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dceade}
+.logo{font-weight:800;color:#18834b;font-size:20px}
+.back{color:#18834b;text-decoration:none;font-weight:bold}
+.container{max-width:720px;margin:35px auto;padding:20px}
+.card{background:white;padding:28px;border-radius:22px;box-shadow:0 8px 30px #164d2510}
+.tag{color:#18834b;font-weight:bold;font-size:13px}
+h1{font-size:30px;margin:10px 0}
+.muted{color:#718477;line-height:1.6}
+.progress{height:9px;background:#e7efe8;border-radius:20px;margin:22px 0;overflow:hidden}
+.bar{height:100%;width:0;background:#20a45d;transition:.3s}
+.info{display:flex;justify-content:space-between;font-size:14px;color:#557260}
+.question{font-size:21px;line-height:1.45;margin:25px 0}
+.answers{display:grid;gap:12px}
+.answer{border:2px solid #e3ece5;background:white;padding:16px;border-radius:13px;text-align:left;font-size:16px;color:#244b35;cursor:pointer}
+.answer:hover{border-color:#28a765;background:#f4fbf5}
+.answer:disabled{cursor:default}
+.answer.correct{background:#e4f8e9;border-color:#21a45b}
+.answer.wrong{background:#fff0ed;border-color:#e36b59}
+.feedback{margin-top:18px;padding:15px;border-radius:12px;background:#f1f8f2;line-height:1.6;display:none}
+.next{margin-top:18px;width:100%;padding:15px;border:0;border-radius:12px;background:#188b50;color:white;font-size:16px;font-weight:bold;cursor:pointer;display:none}
+.start{width:100%;padding:16px;border:0;border-radius:12px;background:#188b50;color:white;font-weight:bold;font-size:16px;cursor:pointer;margin-top:15px}
+.result{text-align:center;display:none}
+.score{font-size:55px;font-weight:800;color:#188b50;margin:15px}
+@media(max-width:500px){.container{margin:15px auto;padding:12px}.card{padding:21px}h1{font-size:25px}.question{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚡ ENERGY SMART</div>
+<a class="back" href="games.html">← Game Center</a>
+</header>
+
+<main class="container">
+<section class="card" id="intro">
+<div class="tag">MINI GAME 03 · KNOWLEDGE</div>
+<h1>Energy Quiz Challenge ⚡</h1>
+<p class="muted">Uji pengetahuanmu tentang energi, listrik, dan kebiasaan hemat energi melalui 20 pertanyaan seru!</p>
+<p>🎯 20 Pertanyaan</p>
+<p>⭐ 10 Poin untuk setiap jawaban benar</p>
+<p>📚 Ada penjelasan setelah menjawab</p>
+<button class="start" onclick="startQuiz()">Mulai Permainan →</button>
+</section>
+
+<section class="card" id="quiz" style="display:none">
+<div class="info">
+<span id="number">Soal 1 dari 20</span>
+<span id="score">Skor: 0</span>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="tag">PERTANYAAN</div>
+<div class="question" id="question"></div>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback"></div>
+<button class="next" id="next" onclick="nextQuestion()">Soal Berikutnya →</button>
+</section>
+
+<section class="card result" id="result">
+<div class="tag">HASIL PERMAINAN</div>
+<h1>Quiz Selesai! 🎉</h1>
+<div class="score" id="finalScore">0</div>
+<p id="resultText" class="muted"></p>
+<p id="correctCount"></p>
+<button class="start" onclick="restartQuiz()">Main Lagi ↻</button>
+<button class="start" style="background:#eaf4ec;color:#18834b" onclick="location.href='games.html'">Kembali ke Game Center</button>
+</section>
+</main>
+
+<script>
+const questions = [
+{q:"Apa yang sebaiknya dilakukan saat meninggalkan kamar?",a:["Membiarkan lampu menyala","Mematikan lampu","Menyalakan semua alat"],c:1,e:"Mematikan lampu saat tidak digunakan membantu menghemat listrik."},
+{q:"Sumber energi utama bagi Bumi adalah ...",a:["Matahari","Batu","Pasir"],c:0,e:"Matahari memberikan cahaya dan panas yang penting bagi kehidupan."},
+{q:"Manakah yang termasuk energi terbarukan?",a:["Batu bara","Minyak bumi","Angin"],c:2,e:"Angin merupakan sumber energi terbarukan yang tersedia secara alami."},
+{q:"Apa kebiasaan yang baik saat menggunakan AC?",a:["Membuka jendela","Mengatur suhu secara bijak","Membiarkan pintu terbuka"],c:1,e:"Mengatur suhu AC secara bijak membantu mengurangi penggunaan listrik."},
+{q:"Kapan sebaiknya charger dicabut?",a:["Saat tidak digunakan","Saat tidur saja","Tidak perlu dicabut"],c:0,e:"Mencabut charger saat tidak digunakan merupakan kebiasaan hemat energi."},
+{q:"Energi listrik dapat digunakan untuk menyalakan ...",a:["Batu","Lampu","Tanah"],c:1,e:"Lampu menggunakan energi listrik untuk menghasilkan cahaya."},
+{q:"Manakah kegiatan yang menghemat air?",a:["Membiarkan keran terbuka","Mandi terlalu lama","Menutup keran setelah digunakan"],c:2,e:"Menutup keran membantu menghemat air dan energi untuk mengolah serta menyalurkannya."},
+{q:"Panel surya mengubah energi matahari menjadi ...",a:["Energi listrik","Energi batu","Energi tanah"],c:0,e:"Panel surya mengubah cahaya matahari menjadi energi listrik."},
+{q:"Apa yang sebaiknya dilakukan pada TV saat tidak ditonton?",a:["Dibiarkan menyala","Dimatikan","Dikeraskan volumenya"],c:1,e:"Mematikan TV ketika tidak ditonton mengurangi penggunaan listrik."},
+{q:"Contoh sumber energi fosil adalah ...",a:["Angin","Matahari","Batu bara"],c:2,e:"Batu bara adalah bahan bakar fosil yang terbentuk selama jutaan tahun."},
+{q:"Mengapa kita perlu menghemat energi?",a:["Agar energi tidak terbuang sia-sia","Agar listrik selalu menyala","Agar alat cepat rusak"],c:0,e:"Menghemat energi membantu menjaga sumber daya dan mengurangi pemborosan."},
+{q:"Kipas angin menggunakan energi ...",a:["Air saja","Listrik","Tanah"],c:1,e:"Kipas angin menggunakan energi listrik untuk memutar baling-baling."},
+{q:"Manakah kebiasaan yang lebih hemat energi di siang hari?",a:["Menyalakan semua lampu","Menutup semua jendela","Memanfaatkan cahaya matahari"],c:2,e:"Cahaya matahari dapat menerangi ruangan tanpa harus menyalakan lampu."},
+{q:"Pembangkit listrik tenaga air memanfaatkan ...",a:["Aliran air","Asap kendaraan","Sampah plastik"],c:0,e:"Aliran air dapat memutar turbin untuk menghasilkan listrik."},
+{q:"Apa akibat menggunakan listrik secara berlebihan dari bahan bakar fosil?",a:["Tidak ada dampak","Dapat meningkatkan polusi","Udara selalu bersih"],c:1,e:"Pembakaran bahan bakar fosil menghasilkan emisi yang dapat mencemari udara."},
+{q:"Saat siang hari, lampu ruangan sebaiknya ...",a:["Selalu dinyalakan","Dinyalakan semua","Dimatikan jika cahaya alami cukup"],c:2,e:"Gunakan cahaya alami jika sudah cukup terang."},
+{q:"Kendaraan yang dapat membantu mengurangi penggunaan bahan bakar adalah ...",a:["Sepeda","Mobil pribadi untuk jarak dekat","Motor dengan mesin menyala saat parkir"],c:0,e:"Bersepeda tidak membutuhkan bahan bakar dan juga baik untuk kesehatan."},
+{q:"Energi panas dari matahari dapat dimanfaatkan untuk ...",a:["Membuat malam","Mengeringkan pakaian","Mematikan angin"],c:1,e:"Panas matahari dapat membantu mengeringkan pakaian secara alami."},
+{q:"Apa fungsi turbin pada pembangkit listrik tenaga angin?",a:["Menyimpan air","Menyerap sampah","Berputar karena angin untuk membantu menghasilkan listrik"],c:2,e:"Angin memutar turbin yang terhubung dengan generator."},
+{q:"Manakah contoh perilaku hemat energi di sekolah?",a:["Mematikan proyektor setelah digunakan","Menyalakan lampu saat kelas kosong","Membiarkan kipas menyala saat pulang"],c:0,e:"Mematikan perangkat setelah digunakan membantu menghemat energi di sekolah."}
+];
+
+let current=0, points=0, locked=false;
+
+function startQuiz(){
+ current=0;points=0;
+ document.getElementById("intro").style.display="none";
+ document.getElementById("result").style.display="none";
+ document.getElementById("quiz").style.display="block";
+ showQuestion();
+}
+
+function showQuestion(){
+ locked=false;
+ const item=questions[current];
+ document.getElementById("number").textContent=`Soal ${current+1} dari 20`;
+ document.getElementById("score").textContent=`Skor: ${points}`;
+ document.getElementById("bar").style.width=`${current/20*100}%`;
+ document.getElementById("question").textContent=item.q;
+ document.getElementById("feedback").style.display="none";
+ document.getElementById("next").style.display="none";
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+ item.a.forEach((answer,index)=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=String.fromCharCode(65+index)+". "+answer;
+  btn.onclick=()=>chooseAnswer(index,btn);
+  area.appendChild(btn);
+ });
+}
+
+function chooseAnswer(index,button){
+ if(locked)return;
+ locked=true;
+ const item=questions[current];
+ const buttons=document.querySelectorAll(".answer");
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===item.c)btn.classList.add("correct");
+ });
+ const feedback=document.getElementById("feedback");
+ if(index===item.c){
+  points+=10;
+  feedback.innerHTML="✅ <b>Jawaban benar!</b><br>"+item.e;
+ }else{
+  button.classList.add("wrong");
+  feedback.innerHTML="💡 <b>Belum tepat.</b><br>Jawaban benar: "+item.a[item.c]+".<br>"+item.e;
+ }
+ document.getElementById("score").textContent=`Skor: ${points}`;
+ feedback.style.display="block";
+ document.getElementById("next").style.display="block";
+ document.getElementById("next").textContent=current===19?"Lihat Hasil →":"Soal Berikutnya →";
+}
+
+function nextQuestion(){
+ if(!locked)return;
+ current++;
+ if(current>=20){showResult();return;}
+ showQuestion();
+}
+
+function showResult(){
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("bar").style.width="100%";
+ document.getElementById("finalScore").textContent=points+"/200";
+ document.getElementById("correctCount").textContent=`Jawaban benar: ${points/10} dari 20 soal`;
+ let message=points>=180?"Luar biasa! Kamu sangat memahami hemat energi.":points>=140?"Hebat! Pengetahuan energimu sudah bagus.":points>=100?"Bagus! Terus belajar tentang energi.":"Jangan menyerah! Yuk pelajari lagi tentang hemat energi.";
+ document.getElementById("resultText").textContent=message;
+}
+
+function restartQuiz(){startQuiz();}
+</script>
+</body>
+</html>
