@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4faf7">
+  <meta name="description" content="ENERGY KNOWLEDGE — pusat materi dan pengetahuan tentang energi.">
+  <title>ENERGY KNOWLEDGE — ENERGY SMART</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+.knowledge-header {
+  text-align: center;
+  padding: 65px 20px;
+  background: linear-gradient(135deg, #e4f8ec, #f4faf7);
+  color: #174d35;
+}
+
+.knowledge-header h1 {
+  font-size: clamp(32px, 6vw, 52px);
+  margin: 15px 0;
+  font-weight: 800;
+}
+
+.knowledge-header p {
+  line-height: 1.7;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: #167347;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.knowledge-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.knowledge-intro,
+.knowledge-topics {
+  margin-bottom: 45px;
+}
+
+.knowledge-intro p,
+.knowledge-topics > p {
+  line-height: 1.8;
+  color: #52665a;
+}
+
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.knowledge-card {
+  background: white;
+  border: 1px solid #dcebe1;
+  border-radius: 18px;
+  padding: 24px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.knowledge-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #174d3512;
+}
+
+.knowledge-card h3 {
+  color: #174d35;
+  margin-bottom: 10px;
+}
+
+.knowledge-card p {
+  color: #64756a;
+  line-height: 1.6;
+}
+
+.knowledge-detail {
+  background: white;
+  border: 1px solid #dcebe1;
+  border-radius: 18px;
+  padding: 25px;
+  line-height: 1.8;
+}
+
+.knowledge-detail button {
+  border: none;
+  background: #e5f5eb;
+  color: #176b43;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.knowledge-detail h2,
+.knowledge-detail h3 {
+  color: #174d35;
+}
+
+.knowledge-detail[hidden] {
+  display: none;
+}
+  </style>
+</head>
+<body>
+
+  <header class="knowledge-header">
+    <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+    <p>ENERGY SMART EDUCATION CENTER</p>
+    <h1>ENERGY KNOWLEDGE</h1>
+    <p>Kenali energi, pahami manfaatnya, dan pelajari cara menghematnya.</p>
+  </header>
+
+  <main class="knowledge-container">
+    <section class="knowledge-intro">
+      <h2>Jelajahi Dunia Energi</h2>
+      <p>
+        Energi membantu kita menjalankan berbagai aktivitas setiap hari.
+        Melalui halaman ini, kamu akan mempelajari jenis energi, sumber energi,
+        manfaatnya, serta cara menggunakannya dengan bijak.
+      </p>
+    </section>
+
+    <section class="knowledge-topics">
+      <h2>Materi Pembelajaran</h2>
+      <p>Pilih topik untuk mulai belajar.</p>
+
+      <div class="knowledge-grid" id="knowledgeGrid"></div>
+    </section>
+
+    <section class="knowledge-detail" id="knowledgeDetail" hidden>
+      <button id="closeKnowledge" type="button">← Kembali ke Materi</button>
+      <div id="knowledgeContent"></div>
+    </section>
+  </main>
+<script>
+const knowledgeTopics = [
+  {
+    icon: "⚡",
+    title: "Energi Listrik",
+    desc: "Mengenal listrik dan penggunaannya.",
+    content: `
+      <h2>⚡ Energi Listrik</h2>
+      <p>Energi listrik adalah energi yang digunakan untuk menjalankan berbagai peralatan elektronik, seperti lampu, televisi, kipas angin, dan komputer.</p>
+
+      <h3>Manfaat Energi Listrik</h3>
+      <ul>
+        <li>Menerangi ruangan.</li>
+        <li>Menghidupkan peralatan rumah tangga.</li>
+        <li>Mendukung kegiatan belajar dan bekerja.</li>
+      </ul>
+
+      <h3>Cara Menghemat Listrik</h3>
+      <ul>
+        <li>Matikan lampu saat tidak digunakan.</li>
+        <li>Cabut charger setelah selesai digunakan.</li>
+        <li>Gunakan lampu LED yang hemat energi.</li>
+        <li>Manfaatkan cahaya matahari pada siang hari.</li>
+      </ul>
+
+      <h3>Contoh dalam Kehidupan</h3>
+      <p>Saat meninggalkan kamar, matikan lampu dan kipas angin agar listrik tidak terbuang sia-sia.</p>
+    `
+  },
+  {
+    icon: "💧",
+    title: "Energi Air",
+    desc: "Mengenal air dan pemanfaatannya.",
+    content: `
+      <h2>💧 Energi Air</h2>
+      <p>Air memiliki energi gerak yang dapat dimanfaatkan untuk menghasilkan listrik. Pembangkit Listrik Tenaga Air (PLTA) menggunakan aliran air untuk menggerakkan turbin.</p>
+
+      <h3>Manfaat Air</h3>
+      <ul>
+        <li>Memenuhi kebutuhan minum dan kebersihan.</li>
+        <li>Membantu pertanian.</li>
+        <li>Menghasilkan listrik melalui PLTA.</li>
+      </ul>
+
+      <h3>Cara Menghemat Air</h3>
+      <ul>
+        <li>Tutup keran setelah digunakan.</li>
+        <li>Gunakan air secukupnya saat mandi.</li>
+        <li>Perbaiki keran yang bocor.</li>
+        <li>Gunakan kembali air yang masih layak untuk menyiram tanaman.</li>
+      </ul>
+
+      <h3>Contoh dalam Kehidupan</h3>
+      <p>Matikan keran ketika sedang menyikat gigi agar air tidak terus mengalir.</p>
+    `
+  },
+  {
+    icon: "☀️",
+    title: "Energi Matahari",
+    desc: "Mempelajari energi surya.",
+    content: `
+      <h2>☀️ Energi Matahari</h2>
+      <p>Matahari merupakan sumber energi alami yang menghasilkan cahaya dan panas. Energi matahari dapat diubah menjadi listrik menggunakan panel surya.</p>
+
+      <h3>Manfaat Energi Matahari</h3>
+      <ul>
+        <li>Mengeringkan pakaian.</li>
+        <li>Membantu pertumbuhan tanaman.</li>
+        <li>Menghasilkan listrik melalui panel surya.</li>
+      </ul>
+
+      <h3>Cara Memanfaatkan Energi Matahari</h3>
+      <ul>
+        <li>Jemur pakaian dengan sinar matahari.</li>
+        <li>Manfaatkan cahaya alami pada siang hari.</li>
+        <li>Gunakan panel surya jika memungkinkan.</li>
+      </ul>
+
+      <h3>Contoh dalam Kehidupan</h3>
+      <p>Membuka jendela pada siang hari agar cahaya matahari dapat menerangi ruangan.</p>
+    `
+  },
+  {
+    icon: "🌬️",
+    title: "Energi Angin",
+    desc: "Mengenal pemanfaatan angin.",
+    content: `
+      <h2>🌬️ Energi Angin</h2>
+      <p>Angin adalah udara yang bergerak. Gerakan angin dapat dimanfaatkan untuk menghasilkan energi listrik melalui turbin angin.</p>
+
+      <h3>Manfaat Energi Angin</h3>
+      <ul>
+        <li>Menggerakkan perahu layar.</li>
+        <li>Membantu proses pengeringan.</li>
+        <li>Menghasilkan listrik melalui turbin angin.</li>
+      </ul>
+
+      <h3>Keunggulan Energi Angin</h3>
+      <ul>
+        <li>Termasuk sumber energi terbarukan.</li>
+        <li>Tidak membutuhkan bahan bakar untuk memutar turbin.</li>
+        <li>Dapat mengurangi penggunaan bahan bakar fosil.</li>
+      </ul>
+
+      <h3>Contoh dalam Kehidupan</h3>
+      <p>Kincir angin dapat berputar karena dorongan angin dan digunakan dalam teknologi pembangkit listrik.</p>
+    `
+  },
+  {
+    icon: "🔥",
+    title: "Energi Panas",
+    desc: "Memahami sumber dan manfaat panas.",
+    content: `
+      <h2>🔥 Energi Panas</h2>
+      <p>Energi panas adalah energi yang berpindah dari benda bersuhu lebih tinggi ke benda bersuhu lebih rendah.</p>
+
+      <h3>Sumber Energi Panas</h3>
+      <ul>
+        <li>Matahari.</li>
+        <li>Api.</li>
+        <li>Gesekan.</li>
+        <li>Alat pemanas listrik.</li>
+      </ul>
+
+      <h3>Manfaat Energi Panas</h3>
+      <ul>
+        <li>Memasak makanan.</li>
+        <li>Mengeringkan pakaian.</li>
+        <li>Menghangatkan tubuh.</li>
+      </ul>
+
+      <h3>Cara Menghemat Energi Panas</h3>
+      <ul>
+        <li>Tutup panci saat memasak.</li>
+        <li>Gunakan alat memasak sesuai kebutuhan.</li>
+        <li>Manfaatkan panas matahari untuk mengeringkan pakaian.</li>
+      </ul>
+
+      <h3>Contoh dalam Kehidupan</h3>
+      <p>Menutup panci ketika memasak membantu panas tetap berada di dalam sehingga proses memasak lebih efisien.</p>
+    `
+  },
+  {
+    icon: "♻️",
+    title: "Energi Terbarukan",
+    desc: "Mengenal energi yang dapat diperbarui.",
+    content: `
+      <h2>♻️ Energi Terbarukan</h2>
+      <p>Energi terbarukan berasal dari sumber alam yang dapat pulih secara alami, seperti matahari, angin, dan air.</p>
+
+      <h3>Contoh Energi Terbarukan</h3>
+      <ul>
+        <li>Energi surya dari matahari.</li>
+        <li>Energi angin dari gerakan udara.</li>
+        <li>Energi air dari aliran air.</li>
+        <li>Energi panas bumi dari dalam bumi.</li>
+      </ul>
+
+      <h3>Mengapa Penting?</h3>
+      <p>Energi terbarukan dapat membantu mengurangi ketergantungan pada bahan bakar fosil. Namun, setiap teknologi tetap perlu direncanakan dengan memperhatikan lingkungan.</p>
+
+      <h3>Contoh dalam Kehidupan</h3>
+      <p>Panel surya di atap bangunan dapat mengubah cahaya matahari menjadi energi listrik.</p>
+    `
+  }
+];
+
+const knowledgeGrid = document.getElementById("knowledgeGrid");
+const knowledgeDetail = document.getElementById("knowledgeDetail");
+const knowledgeContent = document.getElementById("knowledgeContent");
+
+knowledgeTopics.forEach((topic, index) => {
+  const card = document.createElement("article");
+  card.className = "knowledge-card";
+  card.innerHTML = `
+    <h3>${topic.icon} ${topic.title}</h3>
+    <p>${topic.desc}</p>
+    <strong>Baca Materi →</strong>
+  `;
+
+  card.addEventListener("click", () => {
+    knowledgeContent.innerHTML = topic.content;
+    knowledgeDetail.hidden = false;
+    knowledgeGrid.parentElement.hidden = true;
+    knowledgeDetail.scrollIntoView({ behavior: "smooth" });
+  });
+
+  knowledgeGrid.appendChild(card);
+});
+
+document.getElementById("closeKnowledge").addEventListener("click", () => {
+  knowledgeDetail.hidden = true;
+  knowledgeGrid.parentElement.hidden = false;
+  knowledgeGrid.parentElement.scrollIntoView({ behavior: "smooth" });
+});
+  </script>
+</body>
+</html>
