@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f1faf4">
+<title>ECO CHALLENGE — ENERGY SMART</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1faf4;color:#173c2b}
+header{padding:25px 20px;background:linear-gradient(135deg,#145c39,#42a66a);color:white}
+header a{color:white;text-decoration:none}
+header h1{font-size:29px;margin:25px 0 8px}
+header p{line-height:1.6}
+main{max-width:850px;margin:auto;padding:20px}
+.score{background:white;padding:20px;border-radius:18px;display:flex;justify-content:space-between;gap:10px;box-shadow:0 4px 18px #164b2410}
+.score strong{font-size:25px;color:#20834a}
+h2{margin-top:30px}
+.challenge{background:white;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #164b2410}
+.challenge h3{margin:0 0 8px}
+.challenge p{color:#64756b;line-height:1.5}
+.challenge button{background:#21834a;color:white;border:0;padding:12px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
+.challenge button:disabled{background:#b5c9bb}
+.tag{font-size:12px;color:#25824b;font-weight:bold}
+.progress{height:10px;background:#e3eee6;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress div{height:100%;background:#35a765;width:0;transition:.3s}
+footer{text-align:center;padding:30px;color:#718078;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html">← Kembali ke ENERGY SMART</a>
+<h1>🌱 ECO CHALLENGE</h1>
+<p>Mulai kebiasaan kecil hari ini untuk menciptakan bumi yang lebih baik!</p>
+</header>
+
+<main>
+<section class="score">
+<div>
+<div>Poin Kamu ⭐</div>
+<strong id="points">0</strong>
+</div>
+<div>
+<div>Tantangan Selesai</div>
+<strong id="completed">0</strong>
+</div>
+</section>
+
+<h2>🎯 Tantangan Hari Ini</h2>
+<p>Selesaikan tantangan berikut untuk mengumpulkan poin!</p>
+
+<div id="challengeList"></div>
+
+<h2>📊 Progres Kamu</h2>
+<div id="progressText">0% selesai</div>
+<div class="progress"><div id="progressBar"></div></div>
+</main>
+
+<footer>ENERGY SMART — Small Actions, Big Changes 🌍</footer>
+
+<script>
+const challenges = [
+{title:"Matikan Lampu",desc:"Matikan lampu di ruangan yang tidak sedang digunakan.",category:"⚡ Hemat Listrik",points:10},
+{title:"Cabut Charger",desc:"Lepaskan charger dari stopkontak setelah selesai digunakan.",category:"⚡ Hemat Listrik",points:10},
+{title:"Hemat Air",desc:"Tutup keran ketika tidak sedang digunakan.",category:"💧 Hemat Air",points:10},
+{title:"Gunakan Cahaya Matahari",desc:"Manfaatkan cahaya matahari pada siang hari.",category:"☀️ Energi Surya",points:15},
+{title:"Kurangi Plastik",desc:"Gunakan botol minum atau wadah pakai ulang.",category:"🌳 Ramah Lingkungan",points:15},
+{title:"Matikan TV",desc:"Matikan televisi jika tidak ada yang menonton.",category:"⚡ Hemat Listrik",points:10},
+{title:"Berjalan Kaki",desc:"Jika jaraknya dekat dan aman, pilih berjalan kaki.",category:"🌳 Ramah Lingkungan",points:15},
+{title:"Hemat Kertas",desc:"Gunakan kedua sisi kertas jika memungkinkan.",category:"🌳 Ramah Lingkungan",points:10}
+];
+
+const storageKey="ecoChallengeData";
+let data;
+try{
+data=JSON.parse(localStorage.getItem(storageKey))||{done:[],points:0};
+if(!Array.isArray(data.done)||!Number.isFinite(data.points))throw Error();
+}catch(e){data={done:[],points:0};}
+
+function save(){
+localStorage.setItem(storageKey,JSON.stringify(data));
+render();
+}
+
+function finish(index){
+if(data.done.includes(index))return;
+data.done.push(index);
+data.points+=challenges[index].points;
+save();
+}
+
+function render(){
+document.getElementById("points").textContent=data.points;
+document.getElementById("completed").textContent=data.done.length;
+const percent=Math.round(data.done.length/challenges.length*100);
+document.getElementById("progressText").textContent=percent+"% selesai";
+document.getElementById("progressBar").style.width=percent+"%";
+
+document.getElementById("challengeList").innerHTML=challenges.map((c,i)=>`
+<div class="challenge">
+<div class="tag">${c.category} • ${c.points} Poin</div>
+<h3>${c.title}</h3>
+<p>${c.desc}</p>
+<button onclick="finish(${i})" ${data.done.includes(i)?"disabled":""}>
+${data.done.includes(i)?"✓ Selesai":"Selesaikan Tantangan"}
+</button>
+</div>
+`).join("");
+}
+render();
+</script>
+</body>
+</html>
