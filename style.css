@@ -126,3 +126,139 @@
     box-shadow: 0 3px 15px rgba(0,0,0,.10);
   }
 }
+/* PREMIUM ENERGY SMART BACKGROUND */
+
+body {
+  background:
+    radial-gradient(ellipse at 10% 5%, rgba(105, 220, 157, 0.13), transparent 35%),
+    radial-gradient(ellipse at 90% 25%, rgba(115, 190, 255, 0.12), transparent 35%),
+    linear-gradient(135deg, #f8fcf9 0%, #f0f8f3 50%, #f5faff 100%);
+  background-attachment: fixed;
+}
+
+section {
+  position: relative;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(113, 218, 160, 0.20), transparent 32%),
+    linear-gradient(135deg, #e9f8ef, #f5fbff);
+}
+
+.card,
+.feature-card,
+.info-card {
+  box-shadow: 0 12px 35px rgba(25, 85, 55, 0.07);
+  border: 1px solid rgba(210, 235, 219, 0.8);
+}
+
+nav {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+/* =================================
+   ENERGY SMART — PREMIUM BACKGROUND V2
+================================= */
+
+:root {
+  --premium-green: #16865b;
+  --premium-dark: #123e30;
+  --premium-glow: rgba(93, 202, 142, .14);
+  --premium-blue: rgba(113, 177, 255, .12);
+}
+
+/* MAIN BACKGROUND */
+html {
+  background: #f7fbf8;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 5% 8%, rgba(105,220,157,.16), transparent 35%),
+    radial-gradient(ellipse at 95% 22%, rgba(115,190,255,.13), transparent 34%),
+    radial-gradient(ellipse at 50% 75%, rgba(196,235,211,.13), transparent 45%),
+    linear-gradient(135deg, #fbfdfb 0%, #f0f8f3 48%, #f5f9ff 100%);
+  background-attachment: fixed;
+}
+
+/* PREMIUM NAVBAR */
+.topbar {
+  background: rgba(250, 253, 250, .82);
+  border-bottom: 1px solid rgba(205, 228, 212, .65);
+  box-shadow: 0 8px 30px rgba(25, 75, 49, .035);
+}
+
+/* HERO BACKGROUND */
+.hero {
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(112,220,159,.20), transparent 34%),
+    radial-gradient(ellipse at 15% 85%, rgba(133,190,255,.13), transparent 38%),
+    linear-gradient(135deg, #e9f8ef 0%, #f6fcf8 52%, #edf5ff 100%);
+}
+
+.hero-art {
+  filter: drop-shadow(0 28px 35px rgba(35, 104, 67, .13));
+}
+
+/* SECTION BACKGROUNDS */
+.why-section,
+.learn-section {
+  background: rgba(255,255,255,.32);
+}
+
+.why-section {
+  border-top-color: rgba(205,228,212,.7);
+}
+
+.learn-section {
+  border-top-color: rgba(205,228,212,.7);
+}
+
+/* PREMIUM CARDS */
+.impact-card,
+.topic-card {
+  box-shadow: 0 10px 35px rgba(31, 83, 55, .045);
+  border-color: rgba(213,231,218,.9);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.impact-card:hover,
+.topic-card:hover {
+  box-shadow: 0 18px 42px rgba(31, 83, 55, .11);
+}
+
+/* HABIT SECTION */
+.habit-panel {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(89,190,132,.20), transparent 35%),
+    linear-gradient(120deg, #123c30, #1b5740 65%, #174b49);
+  box-shadow: 0 20px 55px rgba(20, 69, 47, .13);
+}
+
+/* ABOUT SECTION */
+.about-mark {
+  background: linear-gradient(145deg, #e3f6e9, #e8f3ff);
+  box-shadow: 0 12px 30px rgba(34, 111, 70, .07);
+}
+
+/* FOOTER */
+.footer {
+  background: rgba(248,252,249,.75);
+  border-top-color: rgba(205,228,212,.75);
+}
+
+/* SMOOTH PREMIUM FINISH */
+.button-primary {
+  background: linear-gradient(135deg, #219b6a, #14764f);
+}
+
+.button-primary:hover {
+  box-shadow: 0 15px 32px rgba(28,140,97,.25);
+}
+
+@media (max-width: 600px) {
+  body {
+    background-attachment: scroll;
+  }
+}
