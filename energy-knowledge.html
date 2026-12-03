@@ -389,6 +389,145 @@
     min-width: 100px;
   }
     }
+    .solar-simulator {
+  margin: 60px 0;
+}
+
+.solar-heading {
+  margin-bottom: 25px;
+}
+
+.solar-heading span {
+  display: inline-block;
+  background: #fff4d9;
+  color: #9b6800;
+  padding: 8px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.solar-heading h2 {
+  color: #174d35;
+  font-size: 28px;
+  margin: 15px 0 8px;
+}
+
+.solar-heading p {
+  color: #64756a;
+  line-height: 1.7;
+}
+
+.solar-panel {
+  text-align: center;
+  padding: 35px 20px;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #e5f7ff, #f2fff3);
+  border: 1px solid #dcebe1;
+}
+
+.solar-sun {
+  font-size: 65px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 5px 15px #ffc83d70);
+}
+
+.solar-board {
+  display: grid;
+  grid-template-columns: repeat(2, 90px);
+  justify-content: center;
+  gap: 7px;
+  padding: 12px;
+  width: fit-content;
+  margin: auto;
+  border-radius: 12px;
+  background: #174d8b;
+  box-shadow: 0 10px 25px #174d3530;
+}
+
+.solar-cell {
+  width: 90px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #438acb, #164a83);
+  border: 1px solid #8dc8ff;
+  color: white;
+  font-size: 24px;
+}
+
+.solar-flow {
+  font-size: 35px;
+  color: #16804c;
+  margin: 12px 0;
+}
+
+.solar-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin: auto;
+  padding: 18px 30px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 8px 25px #174d3510;
+  color: #176b43;
+}
+
+.solar-result span {
+  font-size: 30px;
+}
+
+.solar-result small {
+  color: #64756a;
+}
+
+.solar-controls {
+  margin-top: 20px;
+  padding: 25px;
+  border: 1px solid #dcebe1;
+  border-radius: 22px;
+  background: white;
+}
+
+.solar-controls label {
+  font-weight: 800;
+  color: #174d35;
+}
+
+.solar-controls input {
+  width: 100%;
+  margin: 20px 0 10px;
+  accent-color: #16804c;
+}
+
+.solar-controls h3 {
+  color: #16804c;
+  font-size: 25px;
+}
+
+.solar-controls p {
+  color: #64756a;
+  line-height: 1.7;
+}
+
+.solar-board,
+.solar-result {
+  transition: .3s;
+}
+
+@media (max-width: 600px) {
+  .solar-heading h2 {
+    font-size: 23px;
+  }
+
+  .solar-controls {
+    padding: 20px;
+  }
+}
   </style>
 </head>
 <body>
@@ -441,7 +580,38 @@
 
       <div class="knowledge-grid" id="knowledgeGrid"></div>
     </section>
+<section class="solar-simulator">
+  <div class="solar-heading">
+    <span>HANDS-ON SIMULATION</span>
+    <h2>☀️ SOLAR POWER SIMULATOR</h2>
+    <p>Pelajari bagaimana cahaya matahari diubah menjadi energi listrik.</p>
+  </div>
 
+  <div class="solar-panel">
+    <div class="solar-sun">☀️</div>
+
+    <div class="solar-board">
+      <div class="solar-cell">☀️</div>
+      <div class="solar-cell">☀️</div>
+      <div class="solar-cell">☀️</div>
+      <div class="solar-cell">☀️</div>
+    </div>
+
+    <div class="solar-flow">↓</div>
+    <div class="solar-result">
+      <span>⚡</span>
+      <strong>ENERGI LISTRIK</strong>
+      <small>Hasil perubahan energi matahari</small>
+    </div>
+  </div>
+
+  <div class="solar-controls">
+    <label for="sunIntensity">Intensitas Cahaya Matahari</label>
+    <input type="range" id="sunIntensity" min="0" max="100" value="70">
+    <h3 id="sunValue">70%</h3>
+    <p id="solarExplanation">Panel menerima cahaya matahari dengan intensitas sedang.</p>
+  </div>
+</section>
     <section class="knowledge-detail" id="knowledgeDetail" hidden>
       <button id="closeKnowledge" type="button">← Kembali ke Materi</button>
       <div id="knowledgeContent"></div>
@@ -683,6 +853,40 @@ explorerButtons.forEach(button => {
     explorerButtons.forEach(item => item.classList.remove("active"));
     button.classList.add("active");
   });
+});
+  const sunIntensity = document.getElementById("sunIntensity");
+const sunValue = document.getElementById("sunValue");
+const solarExplanation = document.getElementById("solarExplanation");
+const solarBoard = document.querySelector(".solar-board");
+const solarSun = document.querySelector(".solar-sun");
+
+sunIntensity.addEventListener("input", () => {
+  const value = Number(sunIntensity.value);
+
+  sunValue.textContent = value + "%";
+
+  const estimatedPower = value * 2;
+
+  solarBoard.style.opacity = 0.35 + (value / 100) * 0.65;
+  solarSun.style.filter =
+    `drop-shadow(0 5px ${10 + value / 3}px #ffc83d)`;
+
+  if (value === 0) {
+    solarExplanation.textContent =
+      "Tidak ada cahaya matahari yang diterima. Panel tidak menghasilkan listrik dari cahaya.";
+  } else if (value < 30) {
+    solarExplanation.textContent =
+      "Cahaya rendah. Panel menerima sedikit energi matahari.";
+  } else if (value < 70) {
+    solarExplanation.textContent =
+      "Cahaya sedang. Panel dapat mengubah energi matahari menjadi listrik.";
+  } else {
+    solarExplanation.textContent =
+      "Cahaya tinggi. Panel menerima lebih banyak energi matahari.";
+  }
+
+  document.querySelector(".solar-result small").textContent =
+    "Indeks simulasi: " + estimatedPower + "/200";
 });
   </script>
 </body>
