@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Builder Challenge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f0f8f1;color:#183b2a}
+header{background:linear-gradient(135deg,#126b42,#42a66b);color:white;padding:28px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:27px}
+header p{margin:0;color:#e2f7e9}
+main{max-width:1000px;margin:22px auto;padding:0 15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.stat{background:white;border-radius:15px;padding:15px;text-align:center;box-shadow:0 3px 12px #164b2510}
+.stat strong{display:block;font-size:23px;color:#19834c;margin-bottom:4px}
+.progress{height:12px;background:#d7e9dc;border-radius:20px;overflow:hidden;margin:12px 0 24px}
+#bar{height:100%;width:0;background:#29a45d;transition:.3s}
+.house{background:linear-gradient(#dff5ff,#f5fff1);border:1px solid #d5e9d9;border-radius:20px;padding:20px;text-align:center;margin-bottom:22px}
+.house h2{margin:0 0 8px}
+.house-art{font-size:70px;margin:8px}
+#houseStatus{font-weight:bold;color:#24824d}
+.section-title{margin:25px 0 13px}
+.tasks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.task{background:white;border:1px solid #e0eee3;border-radius:17px;padding:16px;box-shadow:0 3px 12px #164b250a}
+.picture{height:105px;background:#f0f8f1;border-radius:13px;display:grid;place-items:center;font-size:65px;margin-bottom:13px}
+.task h3{margin:0 0 7px}
+.task p{font-size:14px;line-height:1.5;color:#627468;min-height:42px}
+button{border:0;border-radius:10px;padding:11px 15px;background:#19834c;color:white;font-weight:bold;cursor:pointer;width:100%}
+button:disabled{background:#9bbca6;cursor:default}
+#result{display:none;background:#e0f7e8;border:1px solid #a9d9b8;padding:20px;border-radius:16px;text-align:center;margin:20px 0}
+.reset{background:#315d45;margin-top:12px}
+footer{text-align:center;padding:25px;color:#718477;font-size:12px}
+@media(max-width:600px){.tasks{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px 5px}.stat strong{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🏡 Energy Builder Challenge</h1>
+<p>Bangun rumah yang hemat energi dan ramah lingkungan!</p>
+</header>
+<main>
+<div class="stats">
+<div class="stat"><strong id="points">0</strong>Poin energi</div>
+<div class="stat"><strong id="count">0/6</strong>Terpasang</div>
+<div class="stat"><strong id="percent">0%</strong>Progres</div>
+</div>
+
+<div class="progress"><div id="bar"></div></div>
+
+<section class="house">
+<h2>🏠 Rumah Hemat Energi</h2>
+<div class="house-art" id="houseArt">🏡</div>
+<p id="houseStatus">Rumahmu belum dilengkapi teknologi hemat energi.</p>
+</section>
+
+<h2 class="section-title">🔧 Pilih perlengkapan untuk dipasang</h2>
+<div class="tasks" id="tasks"></div>
+
+<div id="result">
+<h2>🎉 Rumah Berhasil Dibangun!</h2>
+<p>Hebat! Kamu sudah melengkapi rumah dengan 6 teknologi ramah lingkungan.</p>
+<strong>Total: 600 poin energi!</strong>
+<button class="reset" onclick="resetGame()">Main Lagi</button>
+</div>
+</main>
+<footer>ENERGY SMART • Belajar energi melalui simulasi</footer>
+
+<script>
+const items=[
+{icon:"☀️",name:"Panel Surya",desc:"Gunakan energi matahari sebagai sumber listrik terbarukan."},
+{icon:"💡",name:"Lampu LED",desc:"Pilih lampu hemat energi untuk mengurangi pemakaian listrik."},
+{icon:"🌬️",name:"Turbin Angin Mini",desc:"Manfaatkan angin sebagai sumber energi bersih."},
+{icon:"💧",name:"Penampung Air Hujan",desc:"Tampung air hujan untuk menyiram tanaman."},
+{icon:"🌳",name:"Taman Pohon",desc:"Tambahkan tanaman agar lingkungan rumah lebih sejuk."},
+{icon:"🏠",name:"Ventilasi Alami",desc:"Buat sirkulasi udara agar rumah tidak selalu membutuhkan kipas."}
+];
+let installed=[];
+function render(){
+const tasks=document.getElementById("tasks");
+tasks.innerHTML="";
+items.forEach((item,i)=>{
+const done=installed.includes(i);
+const card=document.createElement("article");
+card.className="task";
+card.innerHTML=`
+<div class="picture">${item.icon}</div>
+<h3>${item.name}</h3>
+<p>${item.desc}</p>
+<button ${done?"disabled":""} onclick="installItem(${i})">
+${done?"✓ Terpasang":"+ Pasang"}
+</button>`;
+tasks.appendChild(card);
+});
+const n=installed.length;
+document.getElementById("points").textContent=n*100;
+document.getElementById("count").textContent=n+"/6";
+document.getElementById("percent").textContent=Math.round(n/6*100)+"%";
+document.getElementById("bar").style.width=(n/6*100)+"%";
+document.getElementById("houseStatus").textContent=n===6?
+"Rumahmu sekarang lebih hemat energi dan ramah lingkungan!":
+n===0?"Rumahmu belum dilengkapi teknologi hemat energi.":`Kamu sudah memasang ${n} dari 6 perlengkapan. Terus bangun rumahmu!`;
+document.getElementById("houseArt").textContent=n===6?"🏡🌳☀️":"🏡";
+document.getElementById("result").style.display=n===6?"block":"none";
+}
+function installItem(i){
+if(installed.includes(i))return;
+installed.push(i);
+render();
+}
+function resetGame(){
+installed=[];
+render();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+render();
+</script>
+</body>
+</html>
