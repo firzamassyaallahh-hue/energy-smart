@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Climate Guardian | ENERGY SMART</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;font-family:Arial,sans-serif;
+ color:#174563;
+ background:linear-gradient(140deg,#e8f6ff,#d9f0eb);
+}
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:25px 10px}
+.tag{font-size:12px;letter-spacing:2px;color:#1887b6;font-weight:bold}
+h1{font-size:32px;margin:12px 0}
+.card{
+ background:white;padding:22px;border-radius:20px;
+ margin:16px 0;box-shadow:0 7px 25px #2876a510;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#eef8ff;padding:14px;border-radius:14px;text-align:center}
+.stat strong{display:block;font-size:24px;color:#168bc2;margin-top:7px}
+.progress{height:11px;background:#e7f0f6;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:#168fc9;transition:.3s}
+.question{
+ text-align:center;padding:25px 12px;
+ background:#eff8ff;border-radius:18px;
+}
+.emoji{font-size:70px}
+.question h2{font-size:21px;line-height:1.5}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.answer{
+ padding:16px;border:2px solid #d9ebf6;
+ background:white;border-radius:13px;
+ color:#17517b;font-weight:bold;font-size:14px;
+ cursor:pointer;text-align:left;
+}
+.answer:hover{background:#eaf7ff;border-color:#55a9d7}
+.answer:disabled{opacity:.65;cursor:default}
+button{
+ border:0;border-radius:12px;padding:14px 20px;
+ background:#168fc9;color:white;font-weight:bold;cursor:pointer;
+}
+#message{min-height:45px;line-height:1.6;font-weight:bold}
+.center{text-align:center}
+.small{font-size:12px;color:#7690a2}
+#result{display:none}
+.review{text-align:left;line-height:1.7;font-size:13px}
+.review div{padding:12px;background:#f1f8fc;border-radius:12px;margin:9px 0}
+@media(max-width:500px){
+ .stats{grid-template-columns:1fr 1fr}
+ .answers{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <div class="tag">ENERGY SMART • GAME 06</div>
+ <h1>🌍 Climate Guardian</h1>
+ <p>Jadilah penjaga bumi! Kenali perubahan iklim dan temukan solusinya.</p>
+</header>
+
+<div class="card">
+ <div class="stats">
+  <div class="stat">⭐ Skor<strong id="score">0</strong></div>
+  <div class="stat">🎯 Level<strong id="level">1</strong></div>
+  <div class="stat">📝 Soal<strong id="number">1/20</strong></div>
+ </div>
+</div>
+
+<div class="card">
+ <p class="small">PROGRES MISI PENYELAMATAN BUMI</p>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+</div>
+
+<div class="card" id="game">
+ <div class="question">
+  <div class="emoji" id="emoji">🌍</div>
+  <p class="tag" id="category">CLIMATE KNOWLEDGE</p>
+  <h2 id="question">Memuat pertanyaan...</h2>
+ </div>
+ <div class="answers">
+  <button class="answer" id="a0" onclick="choose(0)"></button>
+  <button class="answer" id="a1" onclick="choose(1)"></button>
+  <button class="answer" id="a2" onclick="choose(2)"></button>
+  <button class="answer" id="a3" onclick="choose(3)"></button>
+ </div>
+ <p id="message"></p>
+ <p class="small center" id="hint">Pilih satu jawaban yang paling tepat.</p>
+</div>
+
+<div class="card center" id="result">
+ <h2>🏆 Mission Completed!</h2>
+ <div style="font-size:55px">🌎</div>
+ <h1 id="finalScore">0/200</h1>
+ <p id="finalText"></p>
+ <div class="progress"><div class="bar" id="finalBar"></div></div>
+ <h3>📚 Evaluasi Jawaban</h3>
+ <div class="review" id="review"></div>
+ <button onclick="restart()">↻ Main Lagi</button>
+</div>
+
+<div class="center">
+ <button onclick="location.href='games.html'">← Kembali ke Game Center</button>
+</div>
+</div>
+
+<script>
+const questions=[
+{e:"🌡️",c:"CLIMATE BASICS",q:"Apa yang dimaksud dengan perubahan iklim?",a:["Perubahan cuaca setiap jam","Perubahan pola iklim dalam jangka panjang","Pergantian siang dan malam","Perubahan arah angin sesaat"],k:1,x:"Perubahan iklim adalah perubahan pola suhu dan cuaca dalam jangka panjang."},
+{e:"🏭",c:"GLOBAL WARMING",q:"Apa salah satu penyebab utama pemanasan global akibat aktivitas manusia?",a:["Peningkatan gas rumah kaca","Banyaknya tanaman","Air laut yang asin","Pergantian musim"],k:0,x:"Emisi gas rumah kaca dari aktivitas manusia meningkatkan pemanasan global."},
+{e:"🌳",c:"FOREST PROTECTION",q:"Mengapa hutan penting bagi lingkungan?",a:["Menghasilkan plastik","Mengurangi oksigen","Menyerap karbon dioksida","Meningkatkan asap"],k:2,x:"Pohon menyerap karbon dioksida melalui proses fotosintesis."},
+{e:"🚗",c:"TRANSPORTATION",q:"Kebiasaan transportasi mana yang dapat mengurangi emisi?",a:["Menggunakan kendaraan sendiri untuk jarak dekat","Membiarkan mesin menyala","Menggunakan transportasi umum","Menggunakan kendaraan lebih banyak"],k:2,x:"Transportasi umum dapat mengurangi emisi per penumpang."},
+{e:"🌊",c:"OCEAN",q:"Apa salah satu dampak pemanasan global terhadap permukaan laut?",a:["Permukaan laut selalu turun","Permukaan laut dapat naik","Air laut berubah menjadi tawar","Ombak menghilang"],k:1,x:"Pencairan es daratan dan pemuaian air laut menyebabkan kenaikan permukaan laut."},
+{e:"☀️",c:"CLEAN ENERGY",q:"Manakah contoh sumber energi terbarukan?",a:["Batu bara","Minyak bumi","Gas alam","Energi matahari"],k:3,x:"Energi matahari dapat diperbarui secara alami."},
+{e:"🧊",c:"POLAR REGIONS",q:"Apa yang dapat terjadi ketika es di kutub mencair?",a:["Permukaan laut naik","Gunung bertambah tinggi","Air laut menghilang","Bumi berhenti berputar"],k:0,x:"Pencairan es daratan di wilayah kutub dapat menaikkan permukaan laut."},
+{e:"🌾",c:"AGRICULTURE",q:"Bagaimana perubahan iklim dapat memengaruhi pertanian?",a:["Tanaman tidak membutuhkan air","Semua tanaman tumbuh sama","Pola hujan dan suhu berubah","Tanah selalu menjadi subur"],k:2,x:"Perubahan pola hujan dan suhu dapat memengaruhi hasil pertanian."},
+{e:"💡",c:"ENERGY SAVING",q:"Apa tindakan sederhana untuk menghemat energi di rumah?",a:["Menyalakan semua lampu","Mematikan lampu saat tidak digunakan","Membiarkan TV menyala","Mengisi daya tanpa kebutuhan"],k:1,x:"Mematikan perangkat yang tidak digunakan mengurangi pemborosan energi."},
+{e:"♻️",c:"WASTE MANAGEMENT",q:"Mengapa sampah perlu dipilah?",a:["Agar bertambah banyak","Agar mudah dibakar semua","Agar memenuhi tempat sampah","Agar bahan dapat digunakan kembali atau didaur ulang"],k:3,x:"Pemilahan membantu proses daur ulang dan pengelolaan sampah."},
+{e:"🌧️",c:"WEATHER",q:"Apa perbedaan cuaca dan iklim?",a:["Cuaca jangka pendek, iklim pola jangka panjang","Keduanya selalu sama","Iklim berubah setiap menit","Cuaca hanya terjadi saat hujan"],k:0,x:"Cuaca menggambarkan kondisi atmosfer saat ini, sedangkan iklim adalah pola jangka panjang."},
+{e:"🌱",c:"REFORESTATION",q:"Apa manfaat menanam kembali pohon di hutan?",a:["Menambah polusi","Mengurangi habitat","Memulihkan ekosistem","Membuat tanah selalu kering"],k:2,x:"Reboisasi membantu memulihkan habitat dan fungsi ekosistem."},
+{e:"🐾",c:"BIODIVERSITY",q:"Bagaimana perubahan iklim dapat memengaruhi hewan?",a:["Semua hewan langsung punah","Habitat dan sumber makanan dapat berubah","Semua hewan menjadi sama","Hewan tidak terpengaruh"],k:1,x:"Perubahan suhu dan lingkungan dapat mengubah habitat serta ketersediaan makanan."},
+{e:"🌬️",c:"WIND ENERGY",q:"Energi angin dimanfaatkan menggunakan...",a:["Turbin angin","Kompor minyak","Mesin diesel","Panel kaca biasa"],k:0,x:"Turbin angin mengubah energi gerak angin menjadi listrik."},
+{e:"🚰",c:"WATER CONSERVATION",q:"Mengapa kita harus menghemat air bersih?",a:["Air bersih tidak berguna","Air selalu tersedia tanpa batas","Agar air cepat habis","Agar persediaan air tetap terjaga"],k:3,x:"Air bersih penting bagi manusia, hewan, tumbuhan, dan ekosistem."},
+{e:"🏙️",c:"URBAN ENVIRONMENT",q:"Apa yang dapat membantu mengurangi panas di kawasan perkotaan?",a:["Menambah aspal saja","Menebang pohon","Memperbanyak ruang hijau","Menghilangkan taman"],k:2,x:"Ruang hijau dan pepohonan dapat memberikan keteduhan dan membantu menurunkan suhu sekitar."},
+{e:"🔥",c:"GREENHOUSE GASES",q:"Gas berikut yang termasuk gas rumah kaca adalah...",a:["Oksigen saja","Karbon dioksida","Helium saja","Neon saja"],k:1,x:"Karbon dioksida adalah salah satu gas rumah kaca."},
+{e:"🔋",c:"ENERGY STORAGE",q:"Apa fungsi baterai dalam sistem energi surya?",a:["Menyimpan energi listrik","Membuat cahaya matahari","Menghasilkan hujan","Menghilangkan angin"],k:0,x:"Baterai menyimpan listrik agar dapat digunakan ketika dibutuhkan."},
+{e:"🌍",c:"CLIMATE ACTION",q:"Apa yang dimaksud dengan jejak karbon?",a:["Ukuran sepatu seseorang","Bekas kaki di tanah","Jumlah pohon di hutan","Total emisi gas rumah kaca dari aktivitas"],k:3,x:"Jejak karbon mengukur emisi gas rumah kaca yang berkaitan dengan aktivitas seseorang atau organisasi."},
+{e:"🤝",c:"EARTH GUARDIAN",q:"Apa langkah terbaik untuk membantu menjaga bumi?",a:["Mengabaikan lingkungan","Membuang sampah sembarangan","Menghemat energi dan menjaga lingkungan","Menggunakan sumber daya secara boros"],k:2,x:"Kebiasaan ramah lingkungan dan penghematan sumber daya membantu menjaga bumi."}
+];
+
+let index=0,score=0,locked=false,history=[];
+
+function render(){
+ const q=questions[index];
+ document.getElementById("emoji").textContent=q.e;
+ document.getElementById("category").textContent=q.c;
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("number").textContent=(index+1)+"/20";
+ document.getElementById("level").textContent=Math.floor(index/5)+1;
+ document.getElementById("score").textContent=score;
+ document.getElementById("bar").style.width=(index/20*100)+"%";
+ document.getElementById("message").textContent="";
+ document.getElementById("hint").textContent="Pilih satu jawaban yang paling tepat.";
+ q.a.forEach((answer,i)=>{
+  const btn=document.getElementById("a"+i);
+  btn.textContent=answer;
+  btn.disabled=false;
+ });
+ locked=false;
+}
+
+function choose(choice){
+ if(locked)return;
+ locked=true;
+ const q=questions[index];
+ const correct=choice===q.k;
+ if(correct)score+=10;
+ history.push({q:q.q,chosen:q.a[choice],correct:q.a[q.k],ok:correct});
+ document.getElementById("message").textContent=
+ correct?"✅ Benar! +10 poin. "+q.x:"❌ Belum tepat. "+q.x;
+ document.getElementById("score").textContent=score;
+ document.getElementById("hint").textContent="Jawaban sudah dicatat.";
+ for(let i=0;i<4;i++)document.getElementById("a"+i).disabled=true;
+ setTimeout(()=>{
+  index++;
+  if(index>=questions.length){finish();return;}
+  render();
+ },1800);
+}
+
+function finish(){
+ document.getElementById("game").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("bar").style.width="100%";
+ document.getElementById("finalScore").textContent=score+"/200";
+ document.getElementById("finalBar").style.width=(score/200*100)+"%";
+ document.getElementById("finalText").textContent=
+ score===200?"Sempurna! Kamu Guardian of Earth sejati! 🌟":
+ score>=150?"Hebat! Kamu sudah memahami banyak tentang iklim! 🌱":
+ score>=100?"Bagus! Terus tingkatkan pengetahuanmu! 🌍":
+ "Tetap semangat! Pelajari kembali materi dan coba lagi.";
+ document.getElementById("review").innerHTML=history.map((h,i)=>
+ `<div><strong>${i+1}. ${h.q}</strong><br>
+ ${h.ok?"✅ Benar":"❌ Jawabanmu: "+h.chosen}<br>
+ <strong>Jawaban tepat: ${h.correct}</strong></div>`
+ ).join("");
+}
+
+function restart(){
+ index=0;score=0;history=[];
+ document.getElementById("game").style.display="block";
+ document.getElementById("result").style.display="none";
+ render();
+}
+render();
+</script>
+</body>
+  </html>
+  
