@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Panel Simulator — ENERGY SMART</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f8f3;color:#193c30;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#176a43,#39a76b);color:white;padding:28px 6%}
+header a{color:white;text-decoration:none;font-size:13px}
+header h1{font-size:29px;margin:22px 0 8px}
+header p{color:#e2f6e9;font-size:14px}
+main{max-width:950px;margin:25px auto;padding:0 15px}
+.panel{background:white;border:1px solid #e0ebe2;border-radius:17px;padding:20px;margin-bottom:17px}
+.panel h2{font-size:19px;margin:0 0 15px}
+.scene{background:linear-gradient(#bce8ff,#eaf8ff 65%,#b5dfa9 65%);border-radius:15px;padding:25px 12px;text-align:center;overflow:hidden}
+.sun{font-size:65px;transition:.3s}
+.house{font-size:80px;margin:8px}
+.scene p{font-size:12px;color:#365d49}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.control{background:#f5faf6;padding:15px;border-radius:12px}
+.control label{font-weight:bold;font-size:13px;display:block;margin-bottom:12px}
+input[type=range]{width:100%;accent-color:#21875e}
+.value{font-size:24px;font-weight:bold;color:#21875e}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.result{background:#eff7f0;border-radius:12px;padding:15px;text-align:center}
+.result strong{display:block;font-size:23px;color:#21875e;margin-bottom:5px}
+.result span{font-size:11px;color:#71847a}
+.status{padding:16px;border-radius:12px;background:#e8f5eb;line-height:1.6;font-size:14px}
+.bar{height:13px;background:#dceade;border-radius:20px;overflow:hidden;margin-top:12px}
+#energyBar{height:100%;width:0;background:#28a765;transition:.3s}
+.note{font-size:12px;color:#71847a;line-height:1.7}
+button{background:#21875e;color:white;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer}
+.reset{background:#315d45;width:100%;margin-top:14px}
+footer{text-align:center;padding:25px;color:#71847a;font-size:11px}
+@media(max-width:600px){
+.controls{grid-template-columns:1fr}
+.results{gap:6px}
+.result{padding:12px 5px}
+.result strong{font-size:19px}
+header h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html">← ENERGY SMART</a>
+<h1>☀️ Solar Panel Simulator</h1>
+<p>Eksperimen dengan energi matahari dan temukan bagaimana panel surya menghasilkan listrik.</p>
+</header>
+
+<main>
+<section class="panel">
+<h2>🏡 Simulasi Pembangkit Surya</h2>
+<div class="scene">
+<div class="sun" id="sun">☀️</div>
+<div class="house">🏠</div>
+<p id="weather">Cahaya matahari sangat terang</p>
+</div>
+</section>
+
+<section class="panel">
+<h2>⚙️ Atur Kondisi Simulasi</h2>
+<div class="controls">
+<div class="control">
+<label>Intensitas cahaya matahari</label>
+<div class="value"><span id="sunValue">100</span>%</div>
+<input type="range" id="sunlight" min="0" max="100" value="100">
+</div>
+<div class="control">
+<label>Kebutuhan listrik rumah</label>
+<div class="value"><span id="loadValue">3</span> kW</div>
+<input type="range" id="load" min="1" max="8" value="3" step="0.5">
+</div>
+</div>
+<button class="reset" onclick="resetSim()">↻ Reset Simulasi</button>
+</section>
+
+<section class="panel">
+<h2>📊 Hasil Simulasi</h2>
+<div class="results">
+<div class="result">
+<strong id="production">6.0</strong>
+<span>Produksi listrik (kW)</span>
+</div>
+<div class="result">
+<strong id="usage">3.0</strong>
+<span>Kebutuhan rumah (kW)</span>
+</div>
+<div class="result">
+<strong id="difference">+3.0</strong>
+<span>Selisih energi (kW)</span>
+</div>
+</div>
+<div class="bar"><div id="energyBar"></div></div>
+<p class="note">Visualisasi perbandingan produksi energi dan kebutuhan rumah.</p>
+</section>
+
+<section class="panel">
+<h2>💡 Analisis Otomatis</h2>
+<div class="status" id="status">
+Energi yang dihasilkan cukup untuk memenuhi kebutuhan rumah.
+</div>
+</section>
+
+<section class="panel">
+<h2>📚 Apa yang bisa kamu pelajari?</h2>
+<p class="note">
+1. Semakin tinggi intensitas cahaya, semakin besar potensi listrik yang dihasilkan panel surya.<br><br>
+2. Kebutuhan listrik rumah dapat berubah sesuai jumlah peralatan yang digunakan.<br><br>
+3. Jika produksi lebih besar daripada kebutuhan, terdapat kelebihan energi dalam simulasi.<br><br>
+4. Jika produksi lebih kecil daripada kebutuhan, rumah membutuhkan tambahan pasokan listrik.
+</p>
+</section>
+</main>
+
+<footer>ENERGY SMART · INTERACTIVE LAB · BY FIRZHH</footer>
+
+<script>
+const sunlight=document.getElementById("sunlight");
+const load=document.getElementById("load");
+
+function calculate(){
+const sun=Number(sunlight.value);
+const demand=Number(load.value);
+const production=6*sun/100;
+const difference=production-demand;
+
+document.getElementById("sunValue").textContent=sun;
+document.getElementById("loadValue").textContent=demand;
+document.getElementById("production").textContent=production.toFixed(1);
+document.getElementById("usage").textContent=demand.toFixed(1);
+document.getElementById("difference").textContent=(difference>0?"+":"")+difference.toFixed(1);
+
+document.getElementById("energyBar").style.width=
+Math.min(100,production/demand*100)+"%";
+
+document.getElementById("sun").style.opacity=0.35+(sun/100)*0.65;
+
+let weather="";
+if(sun===0)weather="Tidak ada cahaya matahari";
+else if(sun<30)weather="Cahaya matahari sangat redup";
+else if(sun<70)weather="Cahaya matahari sedang";
+else weather="Cahaya matahari sangat terang";
+document.getElementById("weather").textContent=weather;
+
+let message="";
+if(sun===0){
+message="Tidak ada produksi listrik dari panel surya karena tidak ada cahaya matahari dalam simulasi.";
+}else if(difference>0){
+message="Hebat! Produksi listrik lebih besar daripada kebutuhan rumah. Ada kelebihan energi sebesar "+difference.toFixed(1)+" kW.";
+}else if(difference===0){
+message="Seimbang! Produksi listrik sama dengan kebutuhan rumah.";
+}else{
+message="Produksi listrik belum mencukupi. Rumah membutuhkan tambahan pasokan sebesar "+Math.abs(difference).toFixed(1)+" kW.";
+}
+document.getElementById("status").textContent=message;
+}
+
+function resetSim(){
+sunlight.value=100;
+load.value=3;
+calculate();
+}
+
+sunlight.addEventListener("input",calculate);
+load.addEventListener("input",calculate);
+calculate();
+</script>
+</body>
+</html>
+  
