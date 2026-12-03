@@ -61,16 +61,32 @@ footer{text-align:center;padding:30px;color:#718078;font-size:13px}
 <footer>ENERGY SMART — Small Actions, Big Changes 🌍</footer>
 
 <script>
+
 const challenges = [
-{title:"Matikan Lampu",desc:"Matikan lampu di ruangan yang tidak sedang digunakan.",category:"⚡ Hemat Listrik",points:10},
-{title:"Cabut Charger",desc:"Lepaskan charger dari stopkontak setelah selesai digunakan.",category:"⚡ Hemat Listrik",points:10},
-{title:"Hemat Air",desc:"Tutup keran ketika tidak sedang digunakan.",category:"💧 Hemat Air",points:10},
-{title:"Gunakan Cahaya Matahari",desc:"Manfaatkan cahaya matahari pada siang hari.",category:"☀️ Energi Surya",points:15},
-{title:"Kurangi Plastik",desc:"Gunakan botol minum atau wadah pakai ulang.",category:"🌳 Ramah Lingkungan",points:15},
-{title:"Matikan TV",desc:"Matikan televisi jika tidak ada yang menonton.",category:"⚡ Hemat Listrik",points:10},
-{title:"Berjalan Kaki",desc:"Jika jaraknya dekat dan aman, pilih berjalan kaki.",category:"🌳 Ramah Lingkungan",points:15},
-{title:"Hemat Kertas",desc:"Gunakan kedua sisi kertas jika memungkinkan.",category:"🌳 Ramah Lingkungan",points:10}
+{title:"Matikan Lampu",desc:"Matikan lampu di ruangan yang tidak digunakan.",category:"⚡ Hemat Listrik",level:"Mudah",points:10},
+{title:"Cabut Charger",desc:"Lepaskan charger setelah selesai digunakan.",category:"⚡ Hemat Listrik",level:"Mudah",points:10},
+{title:"Hemat Air",desc:"Tutup keran ketika tidak digunakan.",category:"💧 Hemat Air",level:"Mudah",points:10},
+{title:"Cahaya Matahari",desc:"Manfaatkan cahaya matahari pada siang hari.",category:"☀️ Energi Surya",level:"Mudah",points:10},
+{title:"Kurangi Plastik",desc:"Gunakan botol minum yang bisa dipakai ulang.",category:"🌳 Lingkungan",level:"Mudah",points:10},
+{title:"Matikan TV",desc:"Matikan televisi jika tidak ditonton.",category:"⚡ Hemat Listrik",level:"Mudah",points:10},
+{title:"Hemat Kertas",desc:"Gunakan kedua sisi kertas.",category:"🌳 Lingkungan",level:"Mudah",points:10},
+
+{title:"Periksa Lampu Rumah",desc:"Periksa ruangan dan pastikan lampu yang tidak diperlukan sudah mati.",category:"⚡ Hemat Listrik",level:"Sedang",points:20},
+{title:"Kurangi Waktu Mandi",desc:"Gunakan air secukupnya saat mandi.",category:"💧 Hemat Air",level:"Sedang",points:20},
+{title:"Atur Suhu AC",desc:"Gunakan suhu AC yang nyaman dan tidak terlalu rendah.",category:"⚡ Hemat Listrik",level:"Sedang",points:20},
+{title:"Bawa Tas Belanja",desc:"Gunakan tas belanja pakai ulang.",category:"🌳 Lingkungan",level:"Sedang",points:20},
+{title:"Jemur Pakaian",desc:"Manfaatkan sinar matahari untuk mengeringkan pakaian.",category:"☀️ Energi Surya",level:"Sedang",points:20},
+{title:"Gunakan Air Secukupnya",desc:"Hindari membiarkan air mengalir saat mencuci.",category:"💧 Hemat Air",level:"Sedang",points:20},
+{title:"Matikan Komputer",desc:"Matikan komputer setelah selesai digunakan.",category:"⚡ Hemat Listrik",level:"Sedang",points:20},
+
+{title:"Audit Energi Rumah",desc:"Amati penggunaan listrik di rumah dan catat tiga hal yang bisa dihemat.",category:"⚡ Hemat Listrik",level:"Sulit",points:30},
+{title:"Rencana Hemat Energi",desc:"Buat daftar lima kebiasaan hemat energi untuk dilakukan selama seminggu.",category:"🌱 Kebiasaan",level:"Sulit",points:30},
+{title:"Kenali Energi Terbarukan",desc:"Pelajari tiga contoh energi terbarukan dan manfaatnya.",category:"🌍 Pengetahuan",level:"Sulit",points:30},
+{title:"Ajak Keluarga",desc:"Ajak keluarga melakukan satu kebiasaan hemat energi bersama.",category:"🌳 Lingkungan",level:"Sulit",points:30},
+{title:"Amati Penggunaan Air",desc:"Catat tiga kegiatan sehari-hari yang menggunakan air dan cara menghematnya.",category:"💧 Hemat Air",level:"Sulit",points:30},
+{title:"Jadi Agen Perubahan",desc:"Bagikan tiga tips hemat energi kepada teman atau keluarga.",category:"🌱 Kebiasaan",level:"Sulit",points:30}
 ];
+  
 
 const storageKey="ecoChallengeData";
 let data;
