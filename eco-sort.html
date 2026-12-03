@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eco Sort Challenge | ENERGY SMART</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;font-family:Arial,sans-serif;
+ background:linear-gradient(140deg,#e9f8ef,#d9f0ff);
+ color:#174b37;
+}
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:25px 10px}
+.tag{font-size:12px;letter-spacing:2px;color:#198c5b;font-weight:bold}
+h1{font-size:32px;margin:12px 0}
+.card{
+ background:white;padding:22px;border-radius:20px;
+ margin:16px 0;box-shadow:0 7px 25px #205d3510;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#eff9f2;border-radius:14px;padding:14px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#168c58;margin-top:7px}
+.item{text-align:center;padding:25px;background:#f0f9ff;border-radius:18px}
+.item .emoji{font-size:85px}
+.item h2{margin:10px 0}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bin{
+ border:2px solid #dcebe2;background:#f8fcf9;
+ padding:20px 10px;border-radius:17px;cursor:pointer;
+ text-align:center;color:#174b37;font-size:15px;font-weight:bold;
+}
+.bin:hover{background:#e7f6ed;border-color:#54b88a}
+.bin span{display:block;font-size:42px;margin-bottom:9px}
+button{
+ border:0;border-radius:12px;padding:13px 18px;
+ background:#168c58;color:white;font-weight:bold;
+ cursor:pointer;font-size:14px;
+}
+#message{min-height:45px;line-height:1.6;font-weight:bold}
+.progress{height:11px;background:#e6f0e9;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:#21a86b;transition:.3s}
+.center{text-align:center}
+.small{font-size:12px;color:#789083}
+@media(max-width:500px){
+ .stats{grid-template-columns:1fr 1fr}
+ .bins{gap:9px}
+ .bin{font-size:13px}
+ .item .emoji{font-size:65px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <div class="tag">ENERGY SMART • GAME 04</div>
+ <h1>♻️ Eco Sort Challenge</h1>
+ <p>Kenali jenis sampah dan bantu menjaga bumi!</p>
+</header>
+
+<div class="card">
+ <div class="stats">
+  <div class="stat">⭐ Skor<strong id="score">0</strong></div>
+  <div class="stat">🎯 Level<strong id="level">1</strong></div>
+  <div class="stat">📦 Tersisa<strong id="left">10</strong></div>
+ </div>
+</div>
+
+<div class="card">
+ <p class="small">PROGRES PERMAINAN</p>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+</div>
+
+<div class="card center">
+ <p class="tag">PILIH TEMPAT SAMPAH YANG TEPAT</p>
+ <div class="item">
+  <div class="emoji" id="emoji">🍌</div>
+  <h2 id="name">Kulit Pisang</h2>
+  <p id="description">Termasuk jenis sampah apa?</p>
+ </div>
+ <h3>Pilih kategori:</h3>
+ <div class="bins">
+  <button class="bin" onclick="choose('organic')">
+   <span>🍃</span>Organik
+  </button>
+  <button class="bin" onclick="choose('inorganic')">
+   <span>♻️</span>Anorganik
+  </button>
+ </div>
+ <p id="message"></p>
+ <p class="small" id="round">Sampah 1 dari 10</p>
+</div>
+
+<div class="card center" id="result" style="display:none">
+ <h2>🌍 Tantangan Selesai!</h2>
+ <h1 id="finalScore">0</h1>
+ <p id="finalText"></p>
+ <button onclick="restart()">↻ Main Lagi</button>
+</div>
+
+<div class="center">
+ <button onclick="location.href='games.html'">← Kembali ke Game Center</button>
+</div>
+</div>
+
+<script>
+const items=[
+ {e:"🍌",n:"Kulit Pisang",t:"organic",d:"Sisa buah yang dapat terurai secara alami."},
+ {e:"🧴",n:"Botol Plastik",t:"inorganic",d:"Kemasan plastik yang dapat dipilah untuk didaur ulang."},
+ {e:"🥬",n:"Sisa Sayuran",t:"organic",d:"Sisa bahan makanan yang mudah terurai."},
+ {e:"🥫",n:"Kaleng Minuman",t:"inorganic",d:"Bahan logam yang dapat didaur ulang."},
+ {e:"🍂",n:"Daun Kering",t:"organic",d:"Daun dapat diolah menjadi kompos."},
+ {e:"📦",n:"Kardus Bekas",t:"inorganic",d:"Kertas dan kardus dapat dikumpulkan untuk didaur ulang."},
+ {e:"🍎",n:"Sisa Apel",t:"organic",d:"Sisa buah termasuk sampah organik."},
+ {e:"🫙",n:"Botol Kaca",t:"inorganic",d:"Kaca dapat diproses dan digunakan kembali."},
+ {e:"🥚",n:"Cangkang Telur",t:"organic",d:"Cangkang telur dapat diolah menjadi kompos."},
+ {e:"📰",n:"Koran Bekas",t:"inorganic",d:"Kertas bekas dapat dipilah untuk didaur ulang."}
+];
+
+let index=0,score=0,locked=false;
+
+function render(){
+ const x=items[index];
+ document.getElementById("emoji").textContent=x.e;
+ document.getElementById("name").textContent=x.n;
+ document.getElementById("description").textContent="Termasuk jenis sampah apa?";
+ document.getElementById("score").textContent=score;
+ document.getElementById("level").textContent=Math.floor(index/3)+1;
+ document.getElementById("left").textContent=items.length-index;
+ document.getElementById("round").textContent=`Sampah ${index+1} dari ${items.length}`;
+ document.getElementById("bar").style.width=(index/items.length*100)+"%";
+ document.getElementById("message").textContent="";
+ locked=false;
+}
+
+function choose(type){
+ if(locked)return;
+ locked=true;
+ const x=items[index];
+ const correct=type===x.t;
+ if(correct){
+  score+=10;
+  document.getElementById("message").textContent="✅ Benar! "+x.d+" +10 poin";
+ }else{
+  document.getElementById("message").textContent="❌ Belum tepat. "+x.d;
+ }
+ document.getElementById("score").textContent=score;
+ document.getElementById("description").textContent=x.d;
+ setTimeout(()=>{
+  index++;
+  if(index>=items.length){finish();return;}
+  render();
+ },1500);
+}
+
+function finish(){
+ document.querySelectorAll(".card")[2].style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("bar").style.width="100%";
+ document.getElementById("finalScore").textContent=score+" / 100";
+ document.getElementById("finalText").textContent=
+ score===100?"Sempurna! Kamu Eco Hero sejati! 🌟":
+ score>=70?"Hebat! Kamu sudah memahami pemilahan sampah! 🌱":
+ "Terus belajar! Kamu bisa menjadi penjaga bumi yang lebih baik.";
+}
+
+function restart(){
+ index=0;score=0;
+ document.querySelectorAll(".card")[2].style.display="block";
+ document.getElementById("result").style.display="none";
+ render();
+}
+render();
+</script>
+</body>
+</html>
