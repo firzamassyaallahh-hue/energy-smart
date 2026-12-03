@@ -267,6 +267,128 @@
   transform: scale(1.08) rotate(-4deg);
   transition: .25s;
 }
+    .energy-explorer {
+  margin: 55px 0;
+}
+
+.explorer-heading {
+  margin-bottom: 25px;
+}
+
+.explorer-heading span {
+  display: inline-block;
+  color: #16804c;
+  background: #e5f7ec;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.explorer-heading h2 {
+  color: #174d35;
+  font-size: 30px;
+  margin: 13px 0 8px;
+}
+
+.explorer-heading p {
+  color: #64756a;
+  line-height: 1.7;
+}
+
+.explorer-panel {
+  overflow: hidden;
+  border: 1px solid #dcebe1;
+  border-radius: 25px;
+  background: white;
+  box-shadow: 0 15px 40px #174d3510;
+}
+
+.explorer-visual {
+  text-align: center;
+  padding: 45px 20px;
+  background:
+    radial-gradient(circle at center, #ffffff 0, transparent 60%),
+    linear-gradient(135deg, #dff8e9, #e5f3ff);
+}
+
+.explorer-symbol {
+  font-size: 75px;
+  margin-bottom: 15px;
+  animation: explorerFloat 3s ease-in-out infinite;
+}
+
+.explorer-visual h3 {
+  color: #174d35;
+  font-size: 23px;
+}
+
+.explorer-visual p {
+  color: #52665a;
+  line-height: 1.7;
+  max-width: 500px;
+  margin: 10px auto 0;
+}
+
+@keyframes explorerFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.explorer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px;
+  border-bottom: 1px solid #e5eee8;
+}
+
+.explorer-button {
+  border: 1px solid #dcebe1;
+  background: #f7fbf8;
+  color: #315b43;
+  border-radius: 13px;
+  padding: 12px 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.explorer-button.active {
+  background: #176b43;
+  border-color: #176b43;
+  color: white;
+}
+
+.explorer-info {
+  padding: 25px;
+}
+
+.explorer-info h3 {
+  color: #174d35;
+  margin-bottom: 10px;
+}
+
+.explorer-info p {
+  color: #64756a;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .explorer-heading h2 {
+    font-size: 25px;
+  }
+
+  .explorer-controls {
+    padding: 16px;
+  }
+
+  .explorer-button {
+    flex: 1;
+    min-width: 100px;
+  }
+    }
   </style>
 </head>
 <body>
@@ -287,7 +409,32 @@
         manfaatnya, serta cara menggunakannya dengan bijak.
       </p>
     </section>
+<section class="energy-explorer">
+  <div class="explorer-heading">
+    <span>INTERACTIVE LEARNING</span>
+    <h2>ENERGY EXPLORER</h2>
+    <p>Jelajahi bagaimana energi alam dapat dimanfaatkan dalam kehidupan.</p>
+  </div>
 
+  <div class="explorer-panel">
+    <div class="explorer-visual" id="explorerVisual">
+      <div class="explorer-symbol" id="explorerSymbol">☀️</div>
+      <h3 id="explorerTitle">Energi Matahari</h3>
+      <p id="explorerDescription">Cahaya matahari dapat diubah menjadi energi listrik.</p>
+    </div>
+
+    <div class="explorer-controls">
+      <button class="explorer-button active" data-energy="solar">☀️ Matahari</button>
+      <button class="explorer-button" data-energy="wind">🌬️ Angin</button>
+      <button class="explorer-button" data-energy="water">💧 Air</button>
+    </div>
+
+    <div class="explorer-info" id="explorerInfo">
+      <h3>Bagaimana Cara Kerjanya?</h3>
+      <p>Cahaya matahari ditangkap panel surya, lalu diubah menjadi energi listrik.</p>
+    </div>
+  </div>
+</section>
     <section class="knowledge-topics">
       <h2>Materi Pembelajaran</h2>
       <p>Pilih topik untuk mulai belajar.</p>
@@ -494,6 +641,48 @@ document.getElementById("closeKnowledge").addEventListener("click", () => {
   knowledgeDetail.hidden = true;
   knowledgeGrid.parentElement.hidden = false;
   knowledgeGrid.parentElement.scrollIntoView({ behavior: "smooth" });
+});
+  const explorerData = {
+  solar: {
+    icon: "☀️",
+    title: "Energi Matahari",
+    description: "Cahaya matahari dapat dimanfaatkan sebagai sumber energi.",
+    heading: "Bagaimana Panel Surya Bekerja?",
+    detail: "Panel surya menangkap cahaya matahari menggunakan sel fotovoltaik. Energi cahaya tersebut diubah menjadi energi listrik yang dapat digunakan untuk berbagai kebutuhan."
+  },
+  wind: {
+    icon: "🌬️",
+    title: "Energi Angin",
+    description: "Gerakan udara dapat dimanfaatkan untuk menghasilkan listrik.",
+    heading: "Bagaimana Turbin Angin Bekerja?",
+    detail: "Angin mendorong bilah turbin hingga berputar. Putaran tersebut menggerakkan generator yang menghasilkan energi listrik."
+  },
+  water: {
+    icon: "💧",
+    title: "Energi Air",
+    description: "Aliran air dapat dimanfaatkan untuk menghasilkan listrik.",
+    heading: "Bagaimana PLTA Bekerja?",
+    detail: "Aliran air menggerakkan turbin. Turbin kemudian memutar generator untuk menghasilkan energi listrik."
+  }
+};
+
+const explorerButtons = document.querySelectorAll(".explorer-button");
+
+explorerButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const energy = explorerData[button.dataset.energy];
+
+    if (!energy) return;
+
+    document.getElementById("explorerSymbol").textContent = energy.icon;
+    document.getElementById("explorerTitle").textContent = energy.title;
+    document.getElementById("explorerDescription").textContent = energy.description;
+    document.querySelector("#explorerInfo h3").textContent = energy.heading;
+    document.querySelector("#explorerInfo p").textContent = energy.detail;
+
+    explorerButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+  });
 });
   </script>
 </body>
