@@ -161,11 +161,11 @@ render();
 }
   function updateLevel(){
 const levels=[
-{min:0,name:"🌱 Energy Beginner",next:100},
-{min:100,name:"🌿 Eco Explorer",next:250},
-{min:250,name:"🌳 Earth Protector",next:450},
-{min:450,name:"🌍 Planet Guardian",next:650},
-{min:650,name:"🏆 Energy Master",next:Infinity}
+{min:0,name:"🌱 Energy Beginner",next:50},
+{min:50,name:"🌿 Eco Explorer",next:120},
+{min:120,name:"🌳 Earth Protector",next:220},
+{min:220,name:"🌍 Planet Guardian",next:320},
+{min:320,name:"🏆 Energy Master",next:Infinity}
 ];
 
 const current=levels.slice().reverse().find(l=>data.points>=l.min);
