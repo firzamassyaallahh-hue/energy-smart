@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renewable Energy Quest | ENERGY SMART</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;font-family:Arial,sans-serif;
+ color:#164267;
+ background:linear-gradient(140deg,#e7f5ff,#d9edff);
+}
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:25px 10px}
+.tag{font-size:12px;letter-spacing:2px;color:#168dc5;font-weight:bold}
+h1{font-size:31px;margin:12px 0}
+.card{
+ background:white;padding:22px;border-radius:20px;
+ margin:16px 0;box-shadow:0 7px 25px #2876a510;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#eef8ff;padding:14px;border-radius:14px;text-align:center}
+.stat strong{display:block;font-size:24px;color:#168bc2;margin-top:7px}
+.progress{height:11px;background:#e7f0f6;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:#168fc9;transition:.3s}
+.question{
+ text-align:center;padding:25px 12px;
+ background:#eff8ff;border-radius:18px;
+}
+.emoji{font-size:75px}
+.question h2{font-size:23px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.answer{
+ padding:16px;border:2px solid #d9ebf6;
+ background:white;border-radius:13px;
+ color:#17517b;font-weight:bold;font-size:14px;
+ cursor:pointer;
+}
+.answer:hover{background:#eaf7ff;border-color:#55a9d7}
+button{
+ border:0;border-radius:12px;padding:14px 20px;
+ background:#168fc9;color:white;font-weight:bold;cursor:pointer;
+}
+#message{min-height:45px;line-height:1.6;font-weight:bold}
+.center{text-align:center}
+.small{font-size:12px;color:#7690a2}
+@media(max-width:500px){
+ .stats{grid-template-columns:1fr 1fr}
+ .answers{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <div class="tag">ENERGY SMART • GAME 05</div>
+ <h1>⚡ Renewable Energy Quest</h1>
+ <p>Jelajahi sumber energi terbarukan dan bangun masa depan yang lebih baik!</p>
+</header>
+
+<div class="card">
+ <div class="stats">
+  <div class="stat">⭐ Skor<strong id="score">0</strong></div>
+  <div class="stat">🎯 Level<strong id="level">1</strong></div>
+  <div class="stat">📝 Soal<strong id="number">1/10</strong></div>
+ </div>
+</div>
+
+<div class="card">
+ <p class="small">PROGRES PETUALANGAN</p>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+</div>
+
+<div class="card">
+ <div class="question">
+  <div class="emoji" id="emoji">☀️</div>
+  <p class="tag" id="category">SOLAR ENERGY</p>
+  <h2 id="question">Memuat pertanyaan...</h2>
+ </div>
+ <div class="answers">
+  <button class="answer" id="a0" onclick="choose(0)"></button>
+  <button class="answer" id="a1" onclick="choose(1)"></button>
+  <button class="answer" id="a2" onclick="choose(2)"></button>
+  <button class="answer" id="a3" onclick="choose(3)"></button>
+ </div>
+ <p id="message"></p>
+ <p class="small center" id="hint">Pilih satu jawaban yang paling tepat.</p>
+</div>
+
+<div class="card center" id="result" style="display:none">
+ <h2>🏆 Quest Completed!</h2>
+ <div style="font-size:55px">🌍</div>
+ <h1 id="finalScore">0/100</h1>
+ <p id="finalText"></p>
+ <button onclick="restart()">↻ Main Lagi</button>
+</div>
+
+<div class="center">
+ <button onclick="location.href='games.html'">← Kembali ke Game Center</button>
+</div>
+</div>
+
+<script>
+const questions=[
+ {e:"☀️",c:"SOLAR ENERGY",q:"Energi matahari dapat diubah menjadi listrik menggunakan...",a:["Panel surya","Kipas angin","Baterai biasa","Lampu LED"],correct:0,ex:"Panel surya mengubah cahaya matahari menjadi energi listrik."},
+ {e:"🌬️",c:"WIND ENERGY",q:"Apa yang digunakan untuk memanfaatkan energi angin?",a:["Kompor","Turbin angin","Panel surya","Pompa manual"],correct:1,ex:"Turbin angin memanfaatkan gerakan angin untuk menghasilkan listrik."},
+ {e:"💧",c:"HYDRO ENERGY",q:"Energi air dapat dimanfaatkan melalui...",a:["Batu bara","Minyak bumi","Aliran air","Gas alam"],correct:2,ex:"Aliran air dapat menggerakkan turbin pembangkit listrik."},
+ {e:"🌱",c:"RENEWABLE ENERGY",q:"Apa arti energi terbarukan?",a:["Energi yang cepat habis","Energi yang hanya dari minyak","Energi buatan pabrik","Energi dari sumber yang dapat diperbarui"],correct:3,ex:"Energi terbarukan berasal dari sumber alam yang dapat pulih secara alami."},
+ {e:"☀️",c:"SOLAR ENERGY",q:"Kapan panel surya biasanya menghasilkan listrik paling banyak?",a:["Saat malam","Saat mendapat sinar matahari kuat","Saat hujan deras","Saat tidak terkena cahaya"],correct:1,ex:"Panel surya bekerja dengan memanfaatkan cahaya matahari."},
+ {e:"🌍",c:"ENVIRONMENT",q:"Salah satu manfaat energi terbarukan adalah...",a:["Mengurangi ketergantungan pada bahan bakar fosil","Menambah polusi udara","Mempercepat habisnya minyak","Menghasilkan lebih banyak sampah"],correct:0,ex:"Energi terbarukan dapat membantu mengurangi penggunaan bahan bakar fosil."},
+ {e:"🌋",c:"GEOTHERMAL ENERGY",q:"Energi panas bumi berasal dari...",a:["Awan","Lautan saja","Panas dari dalam bumi","Cahaya bulan"],correct:2,ex:"Energi panas bumi memanfaatkan panas alami dari dalam bumi."},
+ {e:"🌊",c:"OCEAN ENERGY",q:"Energi laut dapat diperoleh dari...",a:["Pasir pantai","Sampah plastik","Batu karang","Gerakan ombak dan pasang surut"],correct:3,ex:"Gerakan ombak dan pasang surut dapat dimanfaatkan untuk menghasilkan energi."},
+ {e:"🔋",c:"ENERGY STORAGE",q:"Apa fungsi baterai dalam sistem energi surya?",a:["Menghasilkan angin","Menyimpan energi listrik","Membuat hujan","Menghasilkan sinar matahari"],correct:1,ex:"Baterai menyimpan listrik agar dapat digunakan saat dibutuhkan."},
+ {e:"🌳",c:"GREEN FUTURE",q:"Kebiasaan mana yang mendukung masa depan ramah lingkungan?",a:["Membiarkan lampu menyala","Membuang sampah ke sungai","Menghemat listrik dan memanfaatkan energi bersih","Menggunakan energi secara boros"],correct:2,ex:"Menghemat energi dan menggunakan sumber energi bersih membantu menjaga lingkungan."}
+];
+
+let index=0,score=0,locked=false;
+
+function render(){
+ const q=questions[index];
+ document.getElementById("emoji").textContent=q.e;
+ document.getElementById("category").textContent=q.c;
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("number").textContent=(index+1)+"/10";
+ document.getElementById("level").textContent=Math.floor(index/3)+1;
+ document.getElementById("score").textContent=score;
+ document.getElementById("bar").style.width=(index/10*100)+"%";
+ document.getElementById("message").textContent="";
+ document.getElementById("hint").textContent="Pilih satu jawaban yang paling tepat.";
+ q.a.forEach((answer,i)=>{
+  const btn=document.getElementById("a"+i);
+  btn.textContent=answer;
+  btn.disabled=false;
+ });
+ locked=false;
+}
+
+function choose(choice){
+ if(locked)return;
+ locked=true;
+ const q=questions[index];
+ const correct=choice===q.correct;
+ if(correct){
+  score+=10;
+  document.getElementById("message").textContent="✅ Benar! +10 poin. "+q.ex;
+ }else{
+  document.getElementById("message").textContent="❌ Belum tepat. "+q.ex;
+ }
+ document.getElementById("score").textContent=score;
+ document.getElementById("hint").textContent="Lanjut ke pertanyaan berikutnya...";
+ for(let i=0;i<4;i++)document.getElementById("a"+i).disabled=true;
+ setTimeout(()=>{
+  index++;
+  if(index>=questions.length){finish();return;}
+  render();
+ },1800);
+}
+
+function finish(){
+ document.querySelectorAll(".card")[2].style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("bar").style.width="100%";
+ document.getElementById("finalScore").textContent=score+"/100";
+ document.getElementById("finalText").textContent=
+ score===100?"Sempurna! Kamu ahli energi terbarukan! 🌟":
+ score>=70?"Hebat! Pengetahuan energimu semakin berkembang! 🌱":
+ "Tetap semangat! Pelajari lagi energi terbarukan dan coba kembali.";
+}
+
+function restart(){
+ index=0;score=0;
+ document.querySelectorAll(".card")[2].style.display="block";
+ document.getElementById("result").style.display="none";
+ render();
+}
+render();
+</script>
+</body>
+   </html>
+   
