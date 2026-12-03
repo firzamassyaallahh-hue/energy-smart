@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Saver Challenge | ENERGY SMART</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#e8f7ff,#c5eaff);
+ color:#123b5a;padding:20px;
+}
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:25px 10px}
+.tag{color:#168bc5;font-weight:bold;letter-spacing:2px}
+h1{font-size:32px;margin:12px 0}
+.card{
+ background:white;padding:22px;border-radius:20px;
+ margin:15px 0;box-shadow:0 6px 20px #4a9dc522;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#eaf7ff;padding:15px;border-radius:14px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#138bc4;margin-top:7px}
+button{
+ border:0;border-radius:12px;padding:14px 18px;
+ background:#168fca;color:white;font-weight:bold;
+ cursor:pointer;font-size:15px;
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions button{background:#e6f5ff;color:#126b9b;border:2px solid #c5eaff}
+.actions button:hover{background:#ccecff}
+.progress{height:12px;background:#e5f1f7;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:100%;background:#16a3dc;transition:.3s}
+#message{font-weight:bold;line-height:1.6;min-height:48px}
+.center{text-align:center}
+.small{font-size:13px;color:#66869a}
+@media(max-width:500px){.stats{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <div class="tag">ENERGY SMART • GAME 03</div>
+ <h1>💧 Water Saver Challenge</h1>
+ <p>Gunakan air dengan bijak. Selamatkan persediaan air!</p>
+</header>
+
+<div class="card">
+ <div class="stats">
+  <div class="stat">💧 Persediaan Air<strong id="water">100</strong></div>
+  <div class="stat">⭐ Skor<strong id="score">0</strong></div>
+  <div class="stat">🎯 Level<strong id="level">1</strong></div>
+ </div>
+</div>
+
+<div class="card">
+ <h3>📊 Kondisi Persediaan Air</h3>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <p class="small">Jaga persediaan air agar tidak habis!</p>
+</div>
+
+<div class="card">
+ <h3 id="question">Tantangan pertama!</h3>
+ <p id="description">Pilih tindakan yang paling hemat air.</p>
+ <div class="actions">
+  <button onclick="answer(0)" id="a0"></button>
+  <button onclick="answer(1)" id="a1"></button>
+ </div>
+ <p id="message"></p>
+ <p class="small" id="round">Tantangan 1 dari 5</p>
+</div>
+
+<div class="card center" id="result" style="display:none">
+ <h2>🏆 Permainan Selesai!</h2>
+ <h1 id="finalScore">0</h1>
+ <p id="finalText"></p>
+ <button onclick="restart()">↻ Main Lagi</button>
+</div>
+
+<div class="center">
+ <button onclick="location.href='index.html'">← Kembali ke ENERGY SMART</button>
+</div>
+</div>
+
+<script>
+const questions=[
+ {q:"Saat menyikat gigi, apa yang sebaiknya dilakukan?",d:"Pilih kebiasaan yang lebih hemat air.",a:"Matikan keran saat menyikat",b:"Biarkan keran terus mengalir",good:0},
+ {q:"Bagaimana cara mencuci kendaraan?",d:"Gunakan air secara bijak.",a:"Gunakan selang terus-menerus",b:"Gunakan ember secukupnya",good:1},
+ {q:"Bagaimana jika menemukan keran bocor?",d:"Air terus terbuang jika dibiarkan.",a:"Segera perbaiki atau laporkan",b:"Biarkan saja",good:0},
+ {q:"Saat mandi, kebiasaan mana yang lebih baik?",d:"Pilih cara yang mengurangi pemborosan.",a:"Mandi terlalu lama",b:"Mandi secukupnya",good:1},
+ {q:"Apa yang bisa dilakukan untuk menyiram tanaman?",d:"Gunakan air dengan lebih efisien.",a:"Siram secukupnya sesuai kebutuhan",b:"Siram berlebihan setiap saat",good:0}
+];
+
+let index=0,water=100,score=0,level=1,finished=false;
+
+function render(){
+ document.getElementById("water").textContent=water;
+ document.getElementById("score").textContent=score;
+ document.getElementById("level").textContent=level;
+ document.getElementById("bar").style.width=water+"%";
+ document.getElementById("question").textContent=questions[index].q;
+ document.getElementById("description").textContent=questions[index].d;
+ document.getElementById("a0").textContent=questions[index].a;
+ document.getElementById("a1").textContent=questions[index].b;
+ document.getElementById("round").textContent=`Tantangan ${index+1} dari 5`;
+ document.getElementById("message").textContent="";
+}
+
+function answer(choice){
+ if(finished)return;
+ const q=questions[index];
+ if(choice===q.good){
+  score+=20;
+  water=Math.min(100,water+5);
+  document.getElementById("message").textContent="✅ Tepat! Kamu memilih tindakan hemat air. +20 skor";
+ }else{
+  water=Math.max(0,water-15);
+  document.getElementById("message").textContent="❌ Belum tepat. Coba ingat kembali cara menghemat air.";
+ }
+ document.getElementById("score").textContent=score;
+ document.getElementById("water").textContent=water;
+ document.getElementById("bar").style.width=water+"%";
+ document.getElementById("a0").disabled=true;
+ document.getElementById("a1").disabled=true;
+ setTimeout(()=>{
+  index++;
+  if(index>=5){endGame();return;}
+  level=Math.floor(index/2)+1;
+  document.getElementById("a0").disabled=false;
+  document.getElementById("a1").disabled=false;
+  render();
+ },1100);
+}
+
+function endGame(){
+ finished=true;
+ document.querySelector(".card:nth-of-type(3)").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("finalScore").textContent=score+" / 100";
+ document.getElementById("finalText").textContent=
+ score>=80?"Hebat! Kamu ahli menghemat air! 🌟":
+ score>=60?"Bagus! Terus tingkatkan kebiasaan hemat air! 💧":
+ "Tetap semangat! Pelajari lagi kebiasaan hemat air. 🌱";
+}
+
+function restart(){
+ index=0;water=100;score=0;level=1;finished=false;
+ document.querySelector(".card:nth-of-type(3)").style.display="block";
+ document.getElementById("result").style.display="none";
+ document.getElementById("a0").disabled=false;
+ document.getElementById("a1").disabled=false;
+ render();
+}
+render();
+</script>
+</body>
+                     </html>
+                     
