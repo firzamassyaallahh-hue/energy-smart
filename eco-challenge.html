@@ -16,6 +16,22 @@ header p{line-height:1.6}
 main{max-width:850px;margin:auto;padding:20px}
 .score{background:white;padding:20px;border-radius:18px;display:flex;justify-content:space-between;gap:10px;box-shadow:0 4px 18px #164b2410}
 .score strong{font-size:25px;color:#20834a}
+  .level-card{
+background:linear-gradient(135deg,#145c39,#42a66a);
+color:white;
+padding:22px;
+border-radius:18px;
+margin-top:15px;
+box-shadow:0 4px 18px #164b2410;
+}
+.level-card h2{
+margin:10px 0;
+color:white;
+}
+.level-card p{
+margin-bottom:0;
+color:#e1f5e7;
+}
 h2{margin-top:30px}
 .challenge{background:white;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #164b2410}
 .challenge h3{margin:0 0 8px}
@@ -69,7 +85,11 @@ footer{text-align:center;padding:30px;color:#718078;font-size:13px}
 <strong id="completed">0</strong>
 </div>
 </section>
-
+<section class="level-card">
+  <div>🏆 Level Kamu</div>
+  <h2 id="userLevel">🌱 Energy Beginner</h2>
+  <p id="levelInfo">Kumpulkan poin untuk naik level!</p>
+</section>
 <h2>🎯 Tantangan Hari Ini</h2>
 <p>Selesaikan tantangan berikut untuk mengumpulkan poin!</p>
 <div class="filters">
@@ -139,8 +159,27 @@ function filterChallenges(level){
 activeFilter=level;
 render();
 }
+  function updateLevel(){
+const levels=[
+{min:0,name:"🌱 Energy Beginner",next:100},
+{min:100,name:"🌿 Eco Explorer",next:250},
+{min:250,name:"🌳 Earth Protector",next:450},
+{min:450,name:"🌍 Planet Guardian",next:650},
+{min:650,name:"🏆 Energy Master",next:Infinity}
+];
+
+const current=levels.slice().reverse().find(l=>data.points>=l.min);
+
+document.getElementById("userLevel").textContent=current.name;
+
+document.getElementById("levelInfo").textContent=
+current.next===Infinity
+?"Level maksimum tercapai! Hebat!"
+:`${data.points} poin • Butuh ${current.next-data.points} poin lagi untuk naik level`;
+  }
 function render(){
 document.getElementById("points").textContent=data.points;
+  updateLevel();
 document.getElementById("completed").textContent=data.done.length;
 const percent=Math.round(data.done.length/challenges.length*100);
 document.getElementById("progressText").textContent=percent+"% selesai";
