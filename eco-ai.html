@@ -302,125 +302,348 @@ ENERGY SMART — BY FIRZHH
 
 <script>
 
+
 const messages = document.getElementById('messages');
 const input = document.getElementById('question');
 const hint = document.getElementById('hint');
+const micButton = document.getElementById('mic');
 
 let voiceEnabled = true;
 let recognition = null;
 
-function speak(text) {
-  if (!voiceEnabled || !('speechSynthesis' in window)) return;
+const knowledge = [
+{
+keys:['energi surya','panel surya','matahari','solar panel'],
+answer:`☀️ ENERGI SURYA
 
-  window.speechSynthesis.cancel();
+Energi surya adalah energi yang berasal dari cahaya matahari.
 
-  const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = 'id-ID';
-  speech.rate = 1;
-  speech.pitch = 1;
+Cara kerjanya:
+1. Panel surya menangkap cahaya matahari.
+2. Sel fotovoltaik mengubah cahaya menjadi listrik.
+3. Inverter mengubah listrik DC menjadi AC agar dapat digunakan oleh peralatan rumah.
 
-  window.speechSynthesis.speak(speech);
+Keunggulannya:
+• Sumber energi terbarukan.
+• Tidak menghasilkan emisi langsung saat menghasilkan listrik.
+• Dapat mengurangi penggunaan listrik dari jaringan.
+
+Fakta: Panel surya tetap dapat menghasilkan listrik saat cuaca mendung, tetapi biasanya dengan daya lebih rendah.`
+},
+{
+keys:['energi angin','kincir angin','turbin angin'],
+answer:`🌬️ ENERGI ANGIN
+
+Energi angin memanfaatkan gerakan udara untuk menghasilkan listrik.
+
+Cara kerjanya:
+1. Angin memutar baling-baling turbin.
+2. Putaran menggerakkan generator.
+3. Generator menghasilkan energi listrik.
+
+Keunggulannya:
+• Terbarukan.
+• Tidak membutuhkan bahan bakar untuk menghasilkan listrik.
+• Tidak menghasilkan emisi langsung saat beroperasi.
+
+Kekurangannya: Produksi listrik bergantung pada kondisi angin.`
+},
+{
+keys:['energi air','plta','tenaga air','hydropower'],
+answer:`💧 ENERGI AIR
+
+Energi air memanfaatkan aliran atau jatuhan air untuk menghasilkan listrik.
+
+Cara kerjanya:
+1. Air mengalir menuju turbin.
+2. Aliran air memutar turbin.
+3. Turbin menggerakkan generator.
+4. Generator menghasilkan listrik.
+
+Pembangkit listrik tenaga air disebut PLTA.
+
+Energi air termasuk energi terbarukan, tetapi pembangunan bendungan dapat memengaruhi ekosistem sekitar.`
+},
+{
+keys:['hemat listrik','menghemat listrik','menghemat energi','hemat energi','listrik boros'],
+answer:`💡 CARA MENGHEMAT LISTRIK
+
+Berikut beberapa kebiasaan yang bisa dilakukan:
+
+1. Matikan lampu ketika tidak diperlukan.
+2. Cabut charger setelah selesai digunakan.
+3. Gunakan lampu LED.
+4. Atur AC pada suhu yang nyaman dan efisien.
+5. Manfaatkan cahaya matahari pada siang hari.
+6. Matikan televisi dan komputer jika tidak digunakan.
+
+Tips: Penghematan kecil yang dilakukan setiap hari dapat mengurangi penggunaan listrik secara keseluruhan.`
+},
+{
+keys:['energi terbarukan','renewable energy'],
+answer:`🌱 ENERGI TERBARUKAN
+
+Energi terbarukan adalah energi yang berasal dari sumber alam yang dapat diperbarui secara alami.
+
+Contohnya:
+• Matahari: energi surya.
+• Angin: turbin angin.
+• Air: PLTA.
+• Panas bumi: geothermal.
+• Biomassa: bahan organik.
+
+Energi terbarukan dapat membantu mengurangi ketergantungan pada bahan bakar fosil.`
+},
+{
+keys:['energi fosil','batu bara','minyak bumi','gas alam','bahan bakar fosil'],
+answer:`⛽ ENERGI FOSIL
+
+Energi fosil berasal dari sisa organisme purba yang mengalami proses alam selama jutaan tahun.
+
+Contohnya:
+• Batu bara.
+• Minyak bumi.
+• Gas alam.
+
+Energi fosil termasuk sumber energi tidak terbarukan karena membutuhkan waktu sangat lama untuk terbentuk.
+
+Pembakarannya menghasilkan gas rumah kaca seperti karbon dioksida.`
+},
+{
+keys:['energi listrik','listrik berasal','asal listrik'],
+answer:`⚡ DARI MANA LISTRIK BERASAL?
+
+Listrik dapat dihasilkan dari berbagai sumber energi.
+
+Contohnya:
+• Batu bara melalui pembangkit listrik tenaga uap.
+• Air melalui PLTA.
+• Matahari melalui panel surya.
+• Angin melalui turbin angin.
+• Panas bumi melalui pembangkit geothermal.
+
+Setiap pembangkit memiliki cara kerja dan dampak lingkungan yang berbeda.`
+},
+{
+keys:['energi adalah','pengertian energi','apa itu energi'],
+answer:`⚡ APA ITU ENERGI?
+
+Energi adalah kemampuan untuk melakukan usaha atau menyebabkan perubahan.
+
+Energi memiliki berbagai bentuk, seperti:
+1. Energi listrik.
+2. Energi panas.
+3. Energi cahaya.
+4. Energi gerak.
+5. Energi kimia.
+6. Energi bunyi.
+
+Energi dapat berubah dari satu bentuk ke bentuk lainnya. Contohnya, lampu mengubah energi listrik menjadi cahaya dan panas.`
+},
+{
+keys:['hemat air','menghemat air','air bersih'],
+answer:`💧 CARA MENGHEMAT AIR
+
+1. Matikan keran ketika tidak digunakan.
+2. Gunakan air secukupnya.
+3. Perbaiki keran yang bocor.
+4. Gunakan kembali air yang masih layak untuk keperluan yang sesuai.
+5. Hindari membiarkan air mengalir tanpa kebutuhan.
+
+Menghemat air juga dapat menghemat energi yang digunakan untuk memompa dan mengolah air.`
+},
+{
+keys:['rumah tangga','alat elektronik','menggunakan listrik','penggunaan listrik'],
+answer:`🏠 PENGGUNAAN LISTRIK YANG BENAR
+
+• Gunakan peralatan listrik sesuai petunjuk.
+• Jangan menyentuh peralatan listrik dengan tangan basah.
+• Jangan menggunakan stopkontak secara berlebihan.
+• Matikan peralatan setelah selesai digunakan.
+• Jauhkan peralatan listrik dari air.
+• Minta bantuan orang dewasa jika ada kabel atau perangkat yang rusak.
+
+Keselamatan listrik harus selalu menjadi prioritas.`
+},
+{
+keys:['efek rumah kaca','pemanasan global','global warming','perubahan iklim'],
+answer:`🌍 PEMANASAN GLOBAL
+
+Pemanasan global adalah peningkatan suhu rata-rata bumi dalam jangka panjang.
+
+Salah satu penyebab utamanya adalah meningkatnya gas rumah kaca akibat aktivitas manusia.
+
+Dampaknya dapat meliputi:
+• Perubahan pola cuaca.
+• Peningkatan suhu.
+• Pencairan es.
+• Kenaikan permukaan laut.
+
+Menghemat energi dan menggunakan sumber energi rendah emisi merupakan beberapa upaya untuk membantu mengurangi penyebabnya.`
+}
+];
+
+function addMessage(text,type){
+const div=document.createElement('div');
+div.className='msg '+type;
+div.textContent=text;
+messages.appendChild(div);
+messages.scrollTop=messages.scrollHeight;
+
+if(type==='bot') speak(text);
 }
 
-function addMessage(text, type) {
-  const div = document.createElement('div');
-  div.className = 'msg ' + type;
-  div.textContent = text;
-  messages.appendChild(div);
-  messages.scrollTop = messages.scrollHeight;
+function speak(text){
+if(!voiceEnabled || !('speechSynthesis' in window)) return;
 
-  if (type === 'bot') speak(text);
+window.speechSynthesis.cancel();
+
+const speech=new SpeechSynthesisUtterance(text);
+speech.lang='id-ID';
+speech.rate=1;
+speech.pitch=1;
+
+window.speechSynthesis.speak(speech);
 }
 
-// Tombol pengaturan suara
-const soundButton = document.createElement('button');
-soundButton.textContent = '🔊';
-soundButton.title = 'Aktifkan atau matikan suara';
-soundButton.style.cssText =
-  'margin-left:auto;border:0;background:#e5f6eb;' +
-  'border-radius:12px;padding:10px;cursor:pointer;font-size:18px;';
+function getAnswer(question){
+const q=question.toLowerCase()
+.normalize('NFD')
+.replace(/[\u0300-\u036f]/g,'');
+
+if(/^(hai|halo|hello|hi|hey|assalamualaikum)[!. ]*$/.test(q)){
+return 'Halo! 👋 Aku ECO AI, asisten belajar ENERGY SMART. Kamu bisa bertanya tentang energi, listrik, lingkungan, dan teknologi terbarukan. Ada yang ingin kamu pelajari?';
+}
+
+if(q.includes('terima kasih') || q.includes('makasih')){
+return 'Sama-sama! 🌱 Senang bisa membantu kamu belajar. Ada topik energi lain yang ingin kamu ketahui?';
+}
+
+let best=null;
+let bestScore=0;
+
+for(const item of knowledge){
+let score=0;
+
+for(const key of item.keys){
+if(q.includes(key)) score+=key.includes(' ')?3:2;
+}
+
+if(score>bestScore){
+bestScore=score;
+best=item;
+}
+}
+
+if(best && bestScore>=2) return best.answer;
+
+return `Maaf, aku belum menemukan materi yang cukup sesuai untuk pertanyaan itu. 
+
+Coba tanyakan dengan topik yang lebih spesifik, misalnya:
+• Bagaimana panel surya bekerja?
+• Apa itu energi terbarukan?
+• Bagaimana cara menghemat listrik?
+• Apa penyebab pemanasan global?
+
+Aku tidak ingin memberikan jawaban yang asal atau belum terverifikasi. 🌱`;
+}
+
+function sendMessage(){
+const text=input.value.trim();
+if(!text)return;
+
+addMessage(text,'user');
+input.value='';
+
+hint.textContent='ECO AI sedang mencari materi...';
+
+setTimeout(()=>{
+const answer=getAnswer(text);
+addMessage(answer,'bot');
+hint.textContent='ECO AI Knowledge Mode • Materi edukasi';
+},250);
+}
+
+function suggest(text){
+input.value=text;
+input.focus();
+}
+
+document.getElementById('send').onclick=sendMessage;
+
+input.addEventListener('keydown',e=>{
+if(e.key==='Enter')sendMessage();
+});
+
+// Tombol suara
+const soundButton=document.createElement('button');
+
+soundButton.textContent='🔊';
+soundButton.title='Aktifkan atau matikan suara';
+soundButton.style.cssText=
+'margin-left:auto;border:0;background:#e5f6eb;' +
+'border-radius:12px;padding:10px;cursor:pointer;font-size:18px;';
 
 document.querySelector('.chat-head').appendChild(soundButton);
 
-soundButton.onclick = () => {
-  voiceEnabled = !voiceEnabled;
+soundButton.onclick=()=>{
+voiceEnabled=!voiceEnabled;
+soundButton.textContent=voiceEnabled?'🔊':'🔇';
 
-  soundButton.textContent = voiceEnabled ? '🔊' : '🔇';
-
-  if (!voiceEnabled) {
-    window.speechSynthesis.cancel();
-    hint.textContent = 'Suara ECO AI dimatikan';
-  } else {
-    hint.textContent = 'Suara ECO AI diaktifkan';
-    speak('Halo, aku ECO AI. Suara berhasil diaktifkan.');
-  }
+if(!voiceEnabled){
+window.speechSynthesis?.cancel();
+hint.textContent='Suara dimatikan';
+}else{
+hint.textContent='Suara diaktifkan';
+speak('Halo, suara ECO AI aktif.');
+}
 };
 
-// Kirim pesan
-function sendMessage() {
-  const text = input.value.trim();
-  if (!text) return;
+// Mikrofon
+const SpeechRecognition=
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
 
-  addMessage(text, 'user');
-  input.value = '';
+if(SpeechRecognition){
+recognition=new SpeechRecognition();
+recognition.lang='id-ID';
+recognition.interimResults=false;
+recognition.continuous=false;
 
-  addMessage(
-    'Pesan berhasil diterima. Mesin AI sungguhan masih dalam tahap integrasi. Fitur suara ECO AI sudah tersedia.',
-    'bot'
-  );
+recognition.onstart=()=>{
+hint.textContent='🎙 Sedang mendengarkan...';
+micButton.disabled=true;
+};
+
+recognition.onresult=e=>{
+input.value=e.results[0][0].transcript;
+hint.textContent='Ucapan berhasil dikenali';
+sendMessage();
+};
+
+recognition.onerror=()=>{
+hint.textContent='Mikrofon gagal. Periksa izin browser.';
+};
+
+recognition.onend=()=>{
+micButton.disabled=false;
+};
+
+micButton.onclick=()=>{
+try{
+recognition.start();
+}catch(e){
+hint.textContent='Mikrofon sedang digunakan.';
+}
+};
+}else{
+micButton.onclick=()=>{
+hint.textContent='Browser belum mendukung voice input.';
+};
 }
 
-document.getElementById('send').onclick = sendMessage;
-
-input.addEventListener('keydown', e => {
-  if (e.key === 'Enter') sendMessage();
-});
-
-// Voice input
-const SpeechRecognition =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
-
-const micButton = document.getElementById('mic');
-
-if (SpeechRecognition) {
-  recognition = new SpeechRecognition();
-  recognition.lang = 'id-ID';
-  recognition.interimResults = false;
-  recognition.continuous = false;
-
-  recognition.onstart = () => {
-    hint.textContent = '🎙 Sedang mendengarkan...';
-    micButton.disabled = true;
-  };
-
-  recognition.onresult = event => {
-    input.value = event.results[0][0].transcript;
-    hint.textContent = 'Ucapan dikenali. Mengirim pesan...';
-    sendMessage();
-  };
-
-  recognition.onerror = () => {
-    hint.textContent = 'Mikrofon gagal digunakan. Periksa izin mikrofon.';
-  };
-
-  recognition.onend = () => {
-    micButton.disabled = false;
-  };
-
-  micButton.onclick = () => {
-    try {
-      recognition.start();
-    } catch (error) {
-      hint.textContent = 'Mikrofon sedang digunakan. Coba lagi.';
-    }
-  };
-} else {
-  micButton.onclick = () => {
-    hint.textContent =
-      'Browser belum mendukung pengenalan suara. Coba browser lain.';
-  };
-}
+hint.textContent='ECO AI Knowledge Mode • Siap membantu';
+  
   
 </script>
 
