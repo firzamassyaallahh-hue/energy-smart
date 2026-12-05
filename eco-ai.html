@@ -974,10 +974,12 @@ speech.pitch=1;
 window.speechSynthesis.speak(speech);
 }
 
+
 function getAnswer(question){
 const q=question.toLowerCase()
 .normalize('NFD')
-.replace(/[\u0300-\u036f]/g,'');
+.replace(/[\u0300-\u036f]/g,'')
+.trim();
 
 if(/^(hai|halo|hello|hi|hey|assalamualaikum)[!. ]*$/.test(q)){
 return 'Halo! 👋 Aku ECO AI, asisten belajar ENERGY SMART. Kamu bisa bertanya tentang energi, listrik, lingkungan, dan teknologi terbarukan. Ada yang ingin kamu pelajari?';
@@ -986,11 +988,50 @@ return 'Halo! 👋 Aku ECO AI, asisten belajar ENERGY SMART. Kamu bisa bertanya 
 if(q.includes('terima kasih') || q.includes('makasih')){
 return 'Sama-sama! 🌱 Senang bisa membantu kamu belajar. Ada topik energi lain yang ingin kamu ketahui?';
 }
-// Prioritas pertanyaan spesifik
-if(q.includes('energi nuklir') || q.includes('pembangkit nuklir') || q.includes('reaksi nuklir')){
-return knowledge.find(item => item.keys.includes('energi nuklir')).answer;
-   }
-   
+
+const specialTopics = [
+{
+keys:['perbedaan energi potensial dan kinetik','beda energi potensial dan kinetik','energi potensial dan kinetik'],
+answer:`⚡ PERBEDAAN ENERGI POTENSIAL DAN KINETIK
+
+Energi potensial adalah energi yang dimiliki benda karena posisi atau keadaannya.
+
+Energi kinetik adalah energi yang dimiliki benda karena gerakannya.
+
+Contoh:
+• Buah diam di atas pohon memiliki energi potensial.
+• Buah yang jatuh memiliki energi kinetik.
+
+Jadi, energi potensial berkaitan dengan posisi, sedangkan energi kinetik berkaitan dengan gerakan.`
+},
+{
+keys:['perubahan iklim','climate change','dampak perubahan iklim','penyebab perubahan iklim'],
+answer:`🌍 PERUBAHAN IKLIM
+
+Perubahan iklim adalah perubahan pola suhu dan cuaca dalam jangka panjang.
+
+Penyebab utamanya saat ini adalah peningkatan gas rumah kaca akibat aktivitas manusia.
+
+Dampaknya dapat berupa:
+1. Perubahan pola hujan.
+2. Cuaca ekstrem.
+3. Kenaikan permukaan laut.
+4. Gangguan ekosistem.
+
+Menghemat energi dan mengurangi emisi dapat membantu mengurangi dampaknya.`
+},
+{
+keys:['energi potensial','potential energy','energi karena posisi'],
+answer:knowledge.find(item => item.keys.includes('energi potensial')).answer
+}
+];
+
+for(const topic of specialTopics){
+if(topic.keys.some(key => q.includes(key))){
+return topic.answer;
+}
+}
+
 let best=null;
 let bestScore=0;
 
@@ -998,7 +1039,9 @@ for(const item of knowledge){
 let score=0;
 
 for(const key of item.keys){
-if(q.includes(key)) score+=key.includes(' ')?3:2;
+if(q.includes(key)){
+score+=key.split(' ').reduce((sum,word)=>sum+word.length*word.length,0);
+}
 }
 
 if(score>bestScore){
@@ -1007,21 +1050,20 @@ best=item;
 }
 }
 
-if(best && bestScore>=2) {
-  const jokes = [
-    "WKWK, semoga sekarang makin paham ya! 😂",
-    "Nah, sekarang kamu sudah naik level pengetahuan! 🧠",
-    "Ilmu bertambah, bumi pun ikut bahagia! 🌍",
-    "Jangan cuma dibaca, ilmunya dipakai juga ya! 😎",
-    "ECO AI approved! 🌱✨"
-  ];
+if(best && bestScore>=2){
+const jokes = [
+"WKWK, semoga sekarang makin paham ya! 😂",
+"Nah, sekarang kamu sudah naik level pengetahuan! 🧠",
+"Ilmu bertambah, bumi pun ikut bahagia! 🌍",
+"Jangan cuma dibaca, ilmunya dipakai juga ya! 😎",
+"ECO AI approved! 🌱✨"
+];
 
-  const joke = jokes[Math.floor(Math.random()*jokes.length)];
-
-  return best.answer + "\n\n" + joke;
+const joke=jokes[Math.floor(Math.random()*jokes.length)];
+return best.answer+"\n\n"+joke;
 }
 
-return `Maaf, aku belum menemukan materi yang cukup sesuai untuk pertanyaan itu. 
+return `Maaf, aku belum menemukan materi yang cukup sesuai untuk pertanyaan itu.
 
 Coba tanyakan dengan topik yang lebih spesifik, misalnya:
 • Bagaimana panel surya bekerja?
@@ -1030,7 +1072,8 @@ Coba tanyakan dengan topik yang lebih spesifik, misalnya:
 • Apa penyebab pemanasan global?
 
 Aku tidak ingin memberikan jawaban yang asal atau belum terverifikasi. 🌱`;
-}
+   }
+   
 
 function sendMessage(){
 const text=input.value.trim();
