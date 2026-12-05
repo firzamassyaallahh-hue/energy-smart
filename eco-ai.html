@@ -301,77 +301,127 @@ ENERGY SMART — BY FIRZHH
 </footer>
 
 <script>
-const messages=document.getElementById('messages');
-const input=document.getElementById('question');
-const hint=document.getElementById('hint');
 
-function addMessage(text,type){
-const div=document.createElement('div');
-div.className='msg '+type;
-div.textContent=text;
-messages.appendChild(div);
-messages.scrollTop=messages.scrollHeight;
+const messages = document.getElementById('messages');
+const input = document.getElementById('question');
+const hint = document.getElementById('hint');
+
+let voiceEnabled = true;
+let recognition = null;
+
+function speak(text) {
+  if (!voiceEnabled || !('speechSynthesis' in window)) return;
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = 'id-ID';
+  speech.rate = 1;
+  speech.pitch = 1;
+
+  window.speechSynthesis.speak(speech);
 }
 
-function suggest(text){
-input.value=text;
-input.focus();
+function addMessage(text, type) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + type;
+  div.textContent = text;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+
+  if (type === 'bot') speak(text);
 }
 
-document.getElementById('send').onclick=()=>{
-const text=input.value.trim();
-if(!text)return;
+// Tombol pengaturan suara
+const soundButton = document.createElement('button');
+soundButton.textContent = '🔊';
+soundButton.title = 'Aktifkan atau matikan suara';
+soundButton.style.cssText =
+  'margin-left:auto;border:0;background:#e5f6eb;' +
+  'border-radius:12px;padding:10px;cursor:pointer;font-size:18px;';
 
-addMessage(text,'user');
-input.value='';
+document.querySelector('.chat-head').appendChild(soundButton);
 
-addMessage(
-'Pesan kamu sudah siap. Mesin AI ECO AI belum dihubungkan ke layanan AI, jadi aku belum bisa menghasilkan jawaban sungguhan. Fitur ini akan diaktifkan setelah integrasi backend selesai.',
-'bot'
-);
+soundButton.onclick = () => {
+  voiceEnabled = !voiceEnabled;
+
+  soundButton.textContent = voiceEnabled ? '🔊' : '🔇';
+
+  if (!voiceEnabled) {
+    window.speechSynthesis.cancel();
+    hint.textContent = 'Suara ECO AI dimatikan';
+  } else {
+    hint.textContent = 'Suara ECO AI diaktifkan';
+    speak('Halo, aku ECO AI. Suara berhasil diaktifkan.');
+  }
 };
 
-input.addEventListener('keydown',e=>{
-if(e.key==='Enter'){
-document.getElementById('send').click();
+// Kirim pesan
+function sendMessage() {
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, 'user');
+  input.value = '';
+
+  addMessage(
+    'Pesan berhasil diterima. Mesin AI sungguhan masih dalam tahap integrasi. Fitur suara ECO AI sudah tersedia.',
+    'bot'
+  );
 }
+
+document.getElementById('send').onclick = sendMessage;
+
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendMessage();
 });
 
-const SpeechRecognition=
-window.SpeechRecognition ||
-window.webkitSpeechRecognition;
+// Voice input
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
 
-if(SpeechRecognition){
-const recognition=new SpeechRecognition();
-recognition.lang='id-ID';
-recognition.interimResults=false;
+const micButton = document.getElementById('mic');
 
-recognition.onstart=()=>{
-hint.textContent='Mendengarkan... Silakan bicara';
-};
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = 'id-ID';
+  recognition.interimResults = false;
+  recognition.continuous = false;
 
-recognition.onresult=e=>{
-input.value=e.results[0][0].transcript;
-hint.textContent='Ucapan berhasil dikenali. Tekan kirim.';
-};
+  recognition.onstart = () => {
+    hint.textContent = '🎙 Sedang mendengarkan...';
+    micButton.disabled = true;
+  };
 
-recognition.onerror=()=>{
-hint.textContent='Mikrofon gagal digunakan. Coba lagi.';
-};
+  recognition.onresult = event => {
+    input.value = event.results[0][0].transcript;
+    hint.textContent = 'Ucapan dikenali. Mengirim pesan...';
+    sendMessage();
+  };
 
-recognition.onend=()=>{
-document.getElementById('mic').disabled=false;
-};
+  recognition.onerror = () => {
+    hint.textContent = 'Mikrofon gagal digunakan. Periksa izin mikrofon.';
+  };
 
-document.getElementById('mic').onclick=()=>{
-document.getElementById('mic').disabled=true;
-recognition.start();
-};
-}else{
-document.getElementById('mic').onclick=()=>{
-hint.textContent='Browser ini belum mendukung voice input.';
-};
+  recognition.onend = () => {
+    micButton.disabled = false;
+  };
+
+  micButton.onclick = () => {
+    try {
+      recognition.start();
+    } catch (error) {
+      hint.textContent = 'Mikrofon sedang digunakan. Coba lagi.';
+    }
+  };
+} else {
+  micButton.onclick = () => {
+    hint.textContent =
+      'Browser belum mendukung pengenalan suara. Coba browser lain.';
+  };
 }
+  
 </script>
 
 </body>
