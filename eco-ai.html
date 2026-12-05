@@ -975,20 +975,50 @@ window.speechSynthesis.speak(speech);
 }
 
 
+
 function getAnswer(question){
 const q=question.toLowerCase()
 .normalize('NFD')
 .replace(/[\u0300-\u036f]/g,'')
 .trim();
 
+const hasAny = patterns => patterns.some(pattern => pattern.test(q));
+
+// SAPAAN
 if(/^(hai|halo|hello|hi|hey|assalamualaikum)[!. ]*$/.test(q)){
 return 'Halo! 👋 Aku ECO AI, asisten belajar ENERGY SMART. Kamu bisa bertanya tentang energi, listrik, lingkungan, dan teknologi terbarukan. Ada yang ingin kamu pelajari?';
 }
 
+// TERIMA KASIH
 if(q.includes('terima kasih') || q.includes('makasih')){
-return 'Sama-sama! 🌱 Senang bisa membantu kamu belajar. Ada topik energi lain yang ingin kamu ketahui?';
+return 'Sama-samaaa! 🌱 Senang bisa membantu kamu belajar. Jangan lupa mampir lagi ya! 🤍';
 }
 
+// KATA-KATA KESAL / MARAH
+const angryWords = [
+/\b(?:g\s*bcus|ga\s*becus|gak\s*becus|nggak\s*becus|enggak\s*becus|tidak\s*becus)\b/,
+/\b(?:bodoh|tolol|goblok|bego|dungu)\b/,
+/\b(?:anj|anjir|anjay|bangsat)\b/,
+/\b(?:ga\s*guna|gak\s*guna|nggak\s*guna)\b/,
+/\b(?:payah|parah|menyebalkan|nyebelin)\b/
+];
+
+const isAngry=hasAny(angryWords);
+
+// KATA-KATA GAUL / LUCU
+const funnyWords = [
+/(^|[^a-z0-9])p([^a-z0-9]|$)/,
+/\b(?:woy|woi|woii|woyy|euy|yeu|yeuu|dih|ih|cie|cuy|cuys)\b/,
+/\b(?:wkwk|wk|wkwkwk|awokawok|awokwok|haha|hahaha|hehe|hihi|xixi)\b/,
+/\b(?:lah|loh|lu|loe|weh|wew|buset|waduh|weleh)\b/,
+/\b(?:jir|njir|njay|njayy|bjir|bjayy)\b/,
+/\b(?:bro|bruh|bestie|kocak|ngakak|receh)\b/,
+/\b(?:serius|seriusan|masa|kok|apaan|apasi|apaan sih)\b/
+];
+
+const isFunny=hasAny(funnyWords);
+
+// TOPIK KHUSUS
 const specialTopics = [
 {
 keys:['perbedaan energi potensial dan kinetik','beda energi potensial dan kinetik','energi potensial dan kinetik'],
@@ -1026,12 +1056,18 @@ answer:knowledge.find(item => item.keys.includes('energi potensial')).answer
 }
 ];
 
+// CARI JAWABAN TOPIK
+let answer=null;
+
 for(const topic of specialTopics){
 if(topic.keys.some(key => q.includes(key))){
-return topic.answer;
+answer=topic.answer;
+break;
 }
 }
 
+// CARI DI DATABASE PENGETAHUAN
+if(!answer){
 let best=null;
 let bestScore=0;
 
@@ -1051,18 +1087,65 @@ best=item;
 }
 
 if(best && bestScore>=2){
-const jokes = [
-"WKWK, semoga sekarang makin paham ya! 😂",
-"Nah, sekarang kamu sudah naik level pengetahuan! 🧠",
-"Ilmu bertambah, bumi pun ikut bahagia! 🌍",
-"Jangan cuma dibaca, ilmunya dipakai juga ya! 😎",
-"ECO AI approved! 🌱✨"
-];
-
-const joke=jokes[Math.floor(Math.random()*jokes.length)];
-return best.answer+"\n\n"+joke;
+answer=best.answer;
+}
 }
 
+// VARIASI RESPONS LUCU
+const funnyReplies = [
+"WOYYY 😭 ada apa nih? Aku siap menyimak!",
+"WKWKWK 😭 tiba-tiba banget, ada misi apa?",
+"ECO AI hadirrr! 😎 Silakan lanjutkan, manusia penuh misteri.",
+"Lahhh 😭 aku dipanggil lagi. Ada yang bisa kubantu?",
+"YEUUU 😂 kok seru banget suasananya?",
+"HAHAHA 😭 baiklah, aku ikut meramaikan suasana!",
+"Euyyy! 🤣 Ada cerita apa hari ini?",
+"BUSYET 😭 aku sampai harus memproses suasana dulu.",
+"Siap, komandan! 🫡 Ada perintah apa?",
+"Waduhhh, sepertinya ada sesuatu nih. Ceritakan!"
+];
+
+// RESPONS KETIKA PENGGUNA KESAL
+const apologyReplies = [
+"Maaf ya kalau jawabanku kurang memuaskan. 😔 Ada bagian yang perlu aku perbaiki?",
+"Aduh, maaf ya! Aku mungkin salah memahami maksudmu. Coba kasih tahu bagian yang keliru.",
+"Maaf kalau aku bikin kesal. 😭 Aku akan coba memberikan jawaban yang lebih tepat.",
+"Waduh, sepertinya aku melakukan kesalahan. Maaf ya! Bagian mana yang harus diperbaiki?",
+"Maaf yaa. Aku masih bisa mencoba lagi supaya jawabannya lebih membantu."
+];
+
+// JIKA ADA KATA MARAH
+if(isAngry){
+const apology=apologyReplies[Math.floor(Math.random()*apologyReplies.length)];
+
+if(answer){
+return apology+"\n\n"+answer;
+}
+
+return apology;
+}
+
+// JIKA ADA TOPIK YANG DIKENALI
+if(answer){
+if(isFunny){
+const intro=funnyReplies[Math.floor(Math.random()*funnyReplies.length)];
+return intro+"\n\n"+answer;
+}
+
+return answer;
+}
+
+// JIKA ADA KATA LUCU TAPI TIDAK ADA TOPIK
+if(isFunny){
+return funnyReplies[Math.floor(Math.random()*funnyReplies.length)];
+}
+
+// JAWABAN RANDOM UNTUK TOPIK YANG DIKENALI
+if(answer){
+return answer;
+}
+
+// JIKA PERTANYAAN BELUM DIKENALI
 return `Maaf, aku belum menemukan materi yang cukup sesuai untuk pertanyaan itu.
 
 Coba tanyakan dengan topik yang lebih spesifik, misalnya:
@@ -1072,7 +1155,7 @@ Coba tanyakan dengan topik yang lebih spesifik, misalnya:
 • Apa penyebab pemanasan global?
 
 Aku tidak ingin memberikan jawaban yang asal atau belum terverifikasi. 🌱`;
-   }
+}
    
 
 function sendMessage(){
