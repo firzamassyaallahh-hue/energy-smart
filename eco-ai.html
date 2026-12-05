@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f1faf5">
+<title>ECO AI — ENERGY SMART</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:#f3faf5;
+color:#15372e;
+min-height:100vh;
+}
+
+header{
+height:72px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 6%;
+background:#fff;
+border-bottom:1px solid #e5eee8;
+}
+
+.brand{
+font-family:Manrope,sans-serif;
+font-weight:800;
+font-size:21px;
+color:#14794f;
+}
+
+.brand span{color:#183c30}
+
+.back{
+text-decoration:none;
+color:#466356;
+font-size:14px;
+font-weight:600;
+}
+
+main{
+max-width:900px;
+margin:35px auto;
+padding:0 18px;
+}
+
+.hero{text-align:center;margin-bottom:28px}
+
+.logo{
+width:65px;height:65px;
+margin:0 auto 14px;
+border-radius:22px;
+background:linear-gradient(145deg,#1ca66b,#08744b);
+display:grid;place-items:center;
+color:white;font-size:30px;
+box-shadow:0 9px 25px #15945c35;
+}
+
+h1{
+font-family:Manrope,sans-serif;
+font-size:30px;
+font-weight:800;
+}
+
+.hero p{
+color:#72867b;
+font-size:14px;
+margin-top:7px;
+}
+
+.status{
+display:inline-flex;
+align-items:center;
+gap:7px;
+margin-top:13px;
+background:#e3f6e9;
+color:#18824e;
+padding:7px 13px;
+border-radius:30px;
+font-size:12px;
+font-weight:700;
+}
+
+.dot{
+width:7px;height:7px;
+background:#22ae65;
+border-radius:50%;
+}
+
+.chat{
+background:white;
+border:1px solid #e3eee6;
+border-radius:22px;
+overflow:hidden;
+box-shadow:0 12px 40px #173b2910;
+}
+
+.chat-head{
+padding:18px 21px;
+border-bottom:1px solid #edf2ee;
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.mini-logo{
+width:40px;height:40px;
+border-radius:13px;
+background:#e5f6eb;
+display:grid;place-items:center;
+font-size:21px;
+}
+
+.chat-head strong{font-size:14px}
+.chat-head small{
+display:block;color:#84958a;
+font-size:11px;margin-top:3px;
+}
+
+.messages{
+min-height:310px;
+max-height:470px;
+overflow-y:auto;
+padding:22px;
+display:flex;
+flex-direction:column;
+gap:17px;
+}
+
+.msg{
+max-width:83%;
+padding:13px 16px;
+border-radius:16px;
+font-size:14px;
+line-height:1.65;
+white-space:pre-wrap;
+}
+
+.bot{
+align-self:flex-start;
+background:#eff7f1;
+border-bottom-left-radius:4px;
+}
+
+.user{
+align-self:flex-end;
+background:#168451;
+color:white;
+border-bottom-right-radius:4px;
+}
+
+.suggestions{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+padding:0 20px 18px;
+}
+
+.suggestion{
+border:1px solid #dcebe0;
+background:#fff;
+color:#36704e;
+padding:9px 13px;
+border-radius:20px;
+font-size:12px;
+cursor:pointer;
+}
+
+.suggestion:active{background:#eaf6ed}
+
+.input-area{
+padding:16px;
+border-top:1px solid #edf2ee;
+}
+
+.input-box{
+display:flex;
+align-items:center;
+gap:9px;
+background:#f5f9f6;
+border:1px solid #e2ece4;
+border-radius:16px;
+padding:8px;
+}
+
+input{
+flex:1;
+min-width:0;
+border:0;
+outline:0;
+background:transparent;
+padding:11px 8px;
+font:inherit;
+font-size:14px;
+color:#183c30;
+}
+
+.action{
+width:43px;height:43px;
+border:0;border-radius:13px;
+cursor:pointer;
+display:grid;place-items:center;
+font-size:18px;
+}
+
+.mic{background:#e3f4e8;color:#18824e}
+.send{background:#168451;color:white}
+
+.action:disabled{opacity:.5}
+
+.input-hint{
+text-align:center;
+font-size:11px;
+color:#99a79d;
+margin-top:11px;
+}
+
+footer{
+text-align:center;
+font-size:11px;
+color:#91a197;
+padding:20px;
+}
+
+@media(max-width:600px){
+header{height:62px;padding:0 17px}
+main{margin:25px auto}
+h1{font-size:26px}
+.messages{min-height:300px;padding:17px}
+.msg{max-width:92%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">ENERGY <span>SMART</span></div>
+<a class="back" href="index.html">← Kembali</a>
+</header>
+
+<main>
+<section class="hero">
+<div class="logo">✦</div>
+<h1>ECO AI</h1>
+<p>Your Smart Energy & Environmental Assistant</p>
+<div class="status">
+<span class="dot"></span>
+Interface Ready
+</div>
+</section>
+
+<section class="chat">
+<div class="chat-head">
+<div class="mini-logo">✦</div>
+<div>
+<strong>ECO AI Assistant</strong>
+<small>Energy Smart Intelligence</small>
+</div>
+</div>
+
+<div class="messages" id="messages">
+<div class="msg bot">
+Halo! 👋 Aku ECO AI.
+
+Aku siap menjadi asisten belajar tentang energi, teknologi, sains, dan lingkungan.
+
+Kamu bisa mengetik pertanyaan atau mencoba fitur mikrofon!
+</div>
+</div>
+
+<div class="suggestions">
+<button class="suggestion" onclick="suggest('Bagaimana energi surya bekerja?')">☀️ Energi surya</button>
+<button class="suggestion" onclick="suggest('Bagaimana cara menghemat listrik?')">💡 Hemat listrik</button>
+<button class="suggestion" onclick="suggest('Apa itu energi terbarukan?')">🌱 Energi terbarukan</button>
+</div>
+
+<div class="input-area">
+<div class="input-box">
+<button class="action mic" id="mic" title="Voice input">🎙</button>
+<input id="question" placeholder="Tanyakan sesuatu kepada ECO AI..." autocomplete="off">
+<button class="action send" id="send">➤</button>
+</div>
+<div class="input-hint" id="hint">
+Antarmuka siap • Mesin AI belum terhubung
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+ENERGY SMART — BY FIRZHH
+<br>Learn Today, Save Tomorrow.
+</footer>
+
+<script>
+const messages=document.getElementById('messages');
+const input=document.getElementById('question');
+const hint=document.getElementById('hint');
+
+function addMessage(text,type){
+const div=document.createElement('div');
+div.className='msg '+type;
+div.textContent=text;
+messages.appendChild(div);
+messages.scrollTop=messages.scrollHeight;
+}
+
+function suggest(text){
+input.value=text;
+input.focus();
+}
+
+document.getElementById('send').onclick=()=>{
+const text=input.value.trim();
+if(!text)return;
+
+addMessage(text,'user');
+input.value='';
+
+addMessage(
+'Pesan kamu sudah siap. Mesin AI ECO AI belum dihubungkan ke layanan AI, jadi aku belum bisa menghasilkan jawaban sungguhan. Fitur ini akan diaktifkan setelah integrasi backend selesai.',
+'bot'
+);
+};
+
+input.addEventListener('keydown',e=>{
+if(e.key==='Enter'){
+document.getElementById('send').click();
+}
+});
+
+const SpeechRecognition=
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+if(SpeechRecognition){
+const recognition=new SpeechRecognition();
+recognition.lang='id-ID';
+recognition.interimResults=false;
+
+recognition.onstart=()=>{
+hint.textContent='Mendengarkan... Silakan bicara';
+};
+
+recognition.onresult=e=>{
+input.value=e.results[0][0].transcript;
+hint.textContent='Ucapan berhasil dikenali. Tekan kirim.';
+};
+
+recognition.onerror=()=>{
+hint.textContent='Mikrofon gagal digunakan. Coba lagi.';
+};
+
+recognition.onend=()=>{
+document.getElementById('mic').disabled=false;
+};
+
+document.getElementById('mic').onclick=()=>{
+document.getElementById('mic').disabled=true;
+recognition.start();
+};
+}else{
+document.getElementById('mic').onclick=()=>{
+hint.textContent='Browser ini belum mendukung voice input.';
+};
+}
+</script>
+
+</body>
+  </html>
+  
