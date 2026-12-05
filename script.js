@@ -276,44 +276,77 @@ function getFunnyAIResponse(message) {
 // ENERGY SMART AI CHATBOT
 // ========================================
 
+
 (function () {
+  document.getElementById("energyChatButton")?.remove();
+  document.getElementById("energyChatPanel")?.remove();
+
+  const oldStyle = document.querySelector("#energyChatFullStyle");
+  oldStyle?.remove();
+
   const style = document.createElement("style");
+  style.id = "energyChatFullStyle";
   style.textContent = `
     #energyChatButton {
       position:fixed;right:20px;bottom:20px;z-index:9999;
-      border:0;border-radius:50px;padding:15px 22px;
-      background:#16845c;color:white;font-weight:700;
-      box-shadow:0 5px 20px #0002;cursor:pointer;
+      border:0;border-radius:30px;padding:15px 22px;
+      background:#16845c;color:white;font-weight:700;cursor:pointer;
     }
     #energyChatPanel {
-      position:fixed;right:20px;bottom:85px;z-index:9999;
-      width:min(360px,calc(100vw - 30px));height:460px;
-      background:white;border-radius:20px;overflow:hidden;
-      box-shadow:0 10px 40px #0003;display:none;
+      position:fixed;inset:0;z-index:10000;
+      width:100%;height:100%;height:100dvh;
+      background:#f5faf7;display:none;
       flex-direction:column;font-family:Arial,sans-serif;
     }
     #energyChatHeader {
-      background:#16845c;color:white;padding:18px;
-      font-weight:bold;display:flex;justify-content:space-between;
+      flex-shrink:0;background:white;padding:17px 20px;
+      display:flex;align-items:center;gap:14px;
+      border-bottom:1px solid #e3eee7;
+    }
+    #energyChatBack {
+      border:0;background:#eaf6ef;color:#16845c;
+      width:42px;height:42px;border-radius:14px;
+      font-size:23px;cursor:pointer;
     }
     #energyChatMessages {
-      flex:1;padding:14px;overflow-y:auto;background:#f5faf7;
+      flex:1;min-height:0;overflow-y:auto;
+      padding:22px max(18px,calc((100% - 850px)/2));
     }
     .energyChatBubble {
-      padding:11px 14px;border-radius:14px;margin:8px 0;
-      max-width:85%;font-size:14px;line-height:1.5;
+      padding:14px 17px;border-radius:18px;
+      margin:12px 0;max-width:min(80%,650px);
+      font-size:15px;line-height:1.65;
       white-space:pre-wrap;overflow-wrap:anywhere;
     }
-    .energyUser {background:#d9f4e7;margin-left:auto;}
-    .energyBot {background:white;border:1px solid #e5eee8;}
-    #energyChatForm {display:flex;padding:10px;gap:8px;border-top:1px solid #eee;}
+    .energyUser {
+      background:#16845c;color:white;
+      margin-left:auto;border-bottom-right-radius:5px;
+    }
+    .energyBot {
+      background:white;color:#234536;
+      border:1px solid #e3eee7;
+      margin-right:auto;border-bottom-left-radius:5px;
+    }
+    #energyChatComposer {
+      flex-shrink:0;background:white;
+      padding:14px 18px calc(14px + env(safe-area-inset-bottom));
+      border-top:1px solid #e3eee7;
+    }
+    #energyChatForm {
+      display:flex;gap:10px;max-width:850px;margin:auto;
+    }
     #energyChatInput {
-      flex:1;min-width:0;border:1px solid #ddd;border-radius:20px;
-      padding:12px;outline:none;
+      flex:1;min-width:0;border:1px solid #dce9e0;
+      border-radius:16px;padding:15px;font-size:15px;
+      outline:none;background:#f8fbf9;
     }
     #energyChatForm button {
-      border:0;border-radius:20px;background:#16845c;
-      color:white;padding:0 16px;font-weight:bold;
+      border:0;border-radius:15px;background:#16845c;
+      color:white;padding:0 22px;font-weight:bold;
+    }
+    @media(min-width:700px) {
+      #energyChatMessages {padding-top:35px;padding-bottom:35px;}
+      .energyChatBubble {font-size:16px;}
     }
   `;
   document.head.appendChild(style);
@@ -322,14 +355,19 @@ function getFunnyAIResponse(message) {
     <button id="energyChatButton">✦ Tanya AI</button>
     <section id="energyChatPanel">
       <header id="energyChatHeader">
-        <span>✦ ENERGY SMART AI</span>
-        <button id="energyChatClose" style="background:none;border:0;color:white;font-size:20px">×</button>
+        <button id="energyChatBack" aria-label="Kembali">‹</button>
+        <div>
+          <strong style="display:block;color:#174b36;font-size:17px">ENERGY SMART AI</strong>
+          <small style="color:#16845c">● Asisten edukasi energi</small>
+        </div>
       </header>
       <div id="energyChatMessages"></div>
-      <form id="energyChatForm">
-        <input id="energyChatInput" placeholder="Tulis pertanyaan..." autocomplete="off">
-        <button type="submit">Kirim</button>
-      </form>
+      <div id="energyChatComposer">
+        <form id="energyChatForm">
+          <input id="energyChatInput" placeholder="Tanyakan sesuatu..." autocomplete="off">
+          <button type="submit">Kirim</button>
+        </form>
+      </div>
     </section>
   `);
 
@@ -373,22 +411,23 @@ function getFunnyAIResponse(message) {
   }
 
   addMessage(
-    "Halo! Aku ENERGY SMART AI 🌱\nMau belajar energi atau sekadar ngobrol? Silakan tanya!",
+    "Halo! Aku ENERGY SMART AI 🌱\nSenang bertemu denganmu! Tanyakan apa saja seputar energi dan lingkungan.",
     "energyBot"
   );
 
   document.getElementById("energyChatButton").onclick = () => {
     panel.style.display = "flex";
+    document.body.style.overflow = "hidden";
     input.focus();
   };
 
-  document.getElementById("energyChatClose").onclick = () => {
+  document.getElementById("energyChatBack").onclick = () => {
     panel.style.display = "none";
+    document.body.style.overflow = "";
   };
 
   document.getElementById("energyChatForm").onsubmit = (event) => {
     event.preventDefault();
-
     const message = input.value.trim();
     if (!message) return;
 
@@ -403,4 +442,5 @@ function getFunnyAIResponse(message) {
     addMessage(reply, "energyBot");
   };
 })();
+
   
