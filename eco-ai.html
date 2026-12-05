@@ -1008,12 +1008,32 @@ const isAngry=hasAny(angryWords);
 // KATA-KATA GAUL / LUCU
 const funnyWords = [
 /(^|[^a-z0-9])p([^a-z0-9]|$)/,
-/\b(?:woy|woi|woii|woyy|euy|yeu|yeuu|dih|ih|cie|cuy|cuys)\b/,
-/\b(?:wkwk|wk|wkwkwk|awokawok|awokwok|haha|hahaha|hehe|hihi|xixi)\b/,
-/\b(?:lah|loh|lu|loe|weh|wew|buset|waduh|weleh)\b/,
-/\b(?:jir|njir|njay|njayy|bjir|bjayy)\b/,
-/\b(?:bro|bruh|bestie|kocak|ngakak|receh)\b/,
-/\b(?:serius|seriusan|masa|kok|apaan|apasi|apaan sih)\b/
+
+/\b(?:woy|woi|woii|woyy|euy|euyy|yeu|yeuu|dih|ih|cie|cuy|cuys|cuyy|cuyyy)\b/,
+
+/\b(?:wkwk|wk|wkwkwk|wkwkwkwk|awokawok|awokwok|awokwokwok|awokwowk|haha|hahaha|hehe|hihi|xixi|yahaha|huehue)\b/,
+
+/\b(?:lah|loh|lu|loe|weh|wew|wih|waww|atuh|mah|dong|deh|sih|nih|tuh|kan|kok|sok|yah|yaah)\b/,
+
+/\b(?:jir|njir|njay|njayy|bjir|bjayy|gils|gila|buset|busett|bejir|anjay|anjir|jirrr|jirr|bjirr)\b/,
+
+/\b(?:bro|bruh|bestie|kocak|ngakak|receh|random|kepo|bos|min|minn|bang|kak|guys|rek|lur)\b/,
+
+/\b(?:serius|seriusan|masa|apaan|apasi|apaan sih|yaelah|hadeh|haduh|waduh|weleh|walah|alah|halah|elah)\b/,
+
+/\b(?:yoi|yoii|kuy|gas|gaskeun|sabi|mantul|gercep|satset|gercep|gass|gasss|otw|sikat|cus|cuzz)\b/,
+
+/\b(?:gue|gua|gw|lu|lo|elo|ane|ente|aku|kamu|dirimu)\b/,
+
+/\b(?:capek|cape|mager|gabut|bosen|bosan|rebahan|santuy|santai|healing|salting|cringe|relate|valid|fix|auto)\b/,
+
+/\b(?:mantap|mantapp|keren|kereen|gokil|gokill|parah|pecah|legend|legenda|epic|wow|waw|anjayyy)\b/,
+
+/\b(?:plis|please|pls|pliss|tolong|woalah|astaga|yaampun|ampun|wadidaw|wadidawww|duh|hmmm|hmm)\b/,
+
+/\b(?:ngadi-ngadi|ngadi|ngaco|ngawur|ngawurrr|recehan|lawak|komedi|humor|candaan|becanda|bercanda)\b/,
+
+/\b(?:yapping|yap|yappp|skibidi|sigma|rizz|slay|spill|flexing|vibes|vibe|plot twist|no debat)\b/
 ];
 
 const isFunny=hasAny(funnyWords);
@@ -1093,16 +1113,51 @@ answer=best.answer;
 
 // VARIASI RESPONS LUCU
 const funnyReplies = [
-"WOYYY 😭 ada apa nih? Aku siap menyimak!",
-"WKWKWK 😭 tiba-tiba banget, ada misi apa?",
-"ECO AI hadirrr! 😎 Silakan lanjutkan, manusia penuh misteri.",
-"Lahhh 😭 aku dipanggil lagi. Ada yang bisa kubantu?",
-"YEUUU 😂 kok seru banget suasananya?",
-"HAHAHA 😭 baiklah, aku ikut meramaikan suasana!",
-"Euyyy! 🤣 Ada cerita apa hari ini?",
-"BUSYET 😭 aku sampai harus memproses suasana dulu.",
-"Siap, komandan! 🫡 Ada perintah apa?",
-"Waduhhh, sepertinya ada sesuatu nih. Ceritakan!"
+"WOYYYY 😭 ada apa nih? Aku siap menyimak!",
+"WKWKWK, kok tiba-tiba banget sih 😂",
+"EUYYY! Ada cerita apa hari ini?",
+"YEUUU 😭 aku jadi ikut penasaran.",
+"BUSYET, obrolannya mulai menarik nih.",
+"LAHHH, kok aku ikut dipanggil?",
+"WIHHH! Energi kamu lagi full baterai ya? ⚡",
+"AWOKWOK 😭 lanjutkan, aku menyimak.",
+"YAELAHHH, bikin penasaran aja.",
+"BEJIRRR, ada kejutan apa lagi?",
+"WADUHH, sepertinya ada sesuatu nih.",
+"CKCKCK, manusia memang penuh kejutan.",
+"YOOO! ECO AI siap meluncur! 🚀",
+"MANTULLL! Otak ECO AI langsung aktif.",
+"YAKALI 😭 masa begitu sih?",
+"WALAH, ada drama apa lagi nih?",
+"GASKEUN! Aku siap membantu.",
+"BUSSEET, plot twist apa lagi ini?",
+"HADEHH 😭 aku harus merespons apa nih?",
+"WOAHH, menarik juga pembukaannya.",
+"APALAH DAYAKU 😭 aku cuma AI.",
+"HAHAHA, suasana chat mulai ramai.",
+"SIAP KOMANDAN! 🫡 Ada misi apa?",
+"EH BUSYET, aku jadi ikut penasaran.",
+"CIELAHHH, ada yang lagi semangat nih.",
+"WEHHH, hadirrr! Ada apa?",
+"BRUHHH 😭 aku sedang memproses situasi.",
+"YOOO BRO, ada yang bisa kubantu?",
+"PLISSS 😭 jangan bikin aku bingung.",
+"ASTAGA, pembukaannya sudah luar biasa.",
+"OKE GAS! Kita lanjutkan pembahasannya.",
+"SATSET! ECO AI sudah siap.",
+"ANJAY, suasananya makin seru.",
+"HEHEHE, ada apa nih?",
+"NGAKAK 😭 lanjutkan ceritanya.",
+"WAHHH, aku mendengarkan.",
+"LAH KOK GITU 😭",
+"SERU BANGET, lanjut dong!",
+"EH EHH, ada sesuatu yang mau ditanyakan?",
+"AMANNN, ECO AI masih online.",
+"AKU HADIRRR! Tidak perlu panggil tiga kali.",
+"YANG BENAR SAJA 😭",
+"INI MAH BIKIN PENASARAN.",
+"OKE, aku aktifkan mode menyimak. 👀",
+"POKOKNYA GAS, jangan sampai lupa pertanyaannya!"
 ];
 
 // RESPONS KETIKA PENGGUNA KESAL
