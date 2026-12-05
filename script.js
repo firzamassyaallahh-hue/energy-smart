@@ -272,3 +272,135 @@ function getFunnyAIResponse(message) {
   return replies[Math.floor(Math.random() * replies.length)];
       }
 
+// ========================================
+// ENERGY SMART AI CHATBOT
+// ========================================
+
+(function () {
+  const style = document.createElement("style");
+  style.textContent = `
+    #energyChatButton {
+      position:fixed;right:20px;bottom:20px;z-index:9999;
+      border:0;border-radius:50px;padding:15px 22px;
+      background:#16845c;color:white;font-weight:700;
+      box-shadow:0 5px 20px #0002;cursor:pointer;
+    }
+    #energyChatPanel {
+      position:fixed;right:20px;bottom:85px;z-index:9999;
+      width:min(360px,calc(100vw - 30px));height:460px;
+      background:white;border-radius:20px;overflow:hidden;
+      box-shadow:0 10px 40px #0003;display:none;
+      flex-direction:column;font-family:Arial,sans-serif;
+    }
+    #energyChatHeader {
+      background:#16845c;color:white;padding:18px;
+      font-weight:bold;display:flex;justify-content:space-between;
+    }
+    #energyChatMessages {
+      flex:1;padding:14px;overflow-y:auto;background:#f5faf7;
+    }
+    .energyChatBubble {
+      padding:11px 14px;border-radius:14px;margin:8px 0;
+      max-width:85%;font-size:14px;line-height:1.5;
+      white-space:pre-wrap;overflow-wrap:anywhere;
+    }
+    .energyUser {background:#d9f4e7;margin-left:auto;}
+    .energyBot {background:white;border:1px solid #e5eee8;}
+    #energyChatForm {display:flex;padding:10px;gap:8px;border-top:1px solid #eee;}
+    #energyChatInput {
+      flex:1;min-width:0;border:1px solid #ddd;border-radius:20px;
+      padding:12px;outline:none;
+    }
+    #energyChatForm button {
+      border:0;border-radius:20px;background:#16845c;
+      color:white;padding:0 16px;font-weight:bold;
+    }
+  `;
+  document.head.appendChild(style);
+
+  document.body.insertAdjacentHTML("beforeend", `
+    <button id="energyChatButton">✦ Tanya AI</button>
+    <section id="energyChatPanel">
+      <header id="energyChatHeader">
+        <span>✦ ENERGY SMART AI</span>
+        <button id="energyChatClose" style="background:none;border:0;color:white;font-size:20px">×</button>
+      </header>
+      <div id="energyChatMessages"></div>
+      <form id="energyChatForm">
+        <input id="energyChatInput" placeholder="Tulis pertanyaan..." autocomplete="off">
+        <button type="submit">Kirim</button>
+      </form>
+    </section>
+  `);
+
+  const panel = document.getElementById("energyChatPanel");
+  const messages = document.getElementById("energyChatMessages");
+  const input = document.getElementById("energyChatInput");
+
+  function addMessage(text, type) {
+    const bubble = document.createElement("div");
+    bubble.className = "energyChatBubble " + type;
+    bubble.textContent = text;
+    messages.appendChild(bubble);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function getEducationAnswer(message) {
+    const q = message.toLowerCase();
+
+    if (/siapa pembuat|siapa pemilik|yang membuat website/.test(q))
+      return "Website ENERGY SMART dibuat oleh Firzhh! ✨";
+
+    if (/energi listrik|listrik berasal|asal listrik/.test(q))
+      return topics.electricity.intro + "\n\n" + topics.electricity.why;
+
+    if (/energi air|tenaga air/.test(q))
+      return topics.water.intro + "\n\n" + topics.water.why;
+
+    if (/energi surya|energi matahari|panel surya/.test(q))
+      return topics.solar.intro + "\n\n" + topics.solar.why;
+
+    if (/energi angin|turbin angin/.test(q))
+      return topics.wind.intro + "\n\n" + topics.wind.why;
+
+    if (/energi panas/.test(q))
+      return topics.heat.intro + "\n\n" + topics.heat.why;
+
+    if (/hemat energi|menghemat energi|cara menghemat/.test(q))
+      return "Cara menghemat energi:\n• Matikan lampu saat tidak digunakan.\n• Cabut pengisi daya setelah selesai.\n• Hemat penggunaan air.\n• Manfaatkan cahaya matahari.";
+
+    return null;
+  }
+
+  addMessage(
+    "Halo! Aku ENERGY SMART AI 🌱\nMau belajar energi atau sekadar ngobrol? Silakan tanya!",
+    "energyBot"
+  );
+
+  document.getElementById("energyChatButton").onclick = () => {
+    panel.style.display = "flex";
+    input.focus();
+  };
+
+  document.getElementById("energyChatClose").onclick = () => {
+    panel.style.display = "none";
+  };
+
+  document.getElementById("energyChatForm").onsubmit = (event) => {
+    event.preventDefault();
+
+    const message = input.value.trim();
+    if (!message) return;
+
+    addMessage(message, "energyUser");
+    input.value = "";
+
+    const reply =
+      getFunnyAIResponse(message) ||
+      getEducationAnswer(message) ||
+      "Maaf, aku belum menemukan materi yang cukup sesuai. Coba tanyakan tentang energi listrik, air, surya, angin, atau panas. 🌱";
+
+    addMessage(reply, "energyBot");
+  };
+})();
+  
