@@ -280,9 +280,7 @@ function getFunnyAIResponse(message) {
 (function () {
   document.getElementById("energyChatButton")?.remove();
   document.getElementById("energyChatPanel")?.remove();
-
-  const oldStyle = document.querySelector("#energyChatFullStyle");
-  oldStyle?.remove();
+  document.getElementById("energyChatFullStyle")?.remove();
 
   const style = document.createElement("style");
   style.id = "energyChatFullStyle";
@@ -299,8 +297,8 @@ function getFunnyAIResponse(message) {
       flex-direction:column;font-family:Arial,sans-serif;
     }
     #energyChatHeader {
-      flex-shrink:0;background:white;padding:17px 20px;
-      display:flex;align-items:center;gap:14px;
+      flex-shrink:0;background:white;padding:14px 18px;
+      display:flex;align-items:center;gap:12px;
       border-bottom:1px solid #e3eee7;
     }
     #energyChatBack {
@@ -329,20 +327,34 @@ function getFunnyAIResponse(message) {
     }
     #energyChatComposer {
       flex-shrink:0;background:white;
-      padding:14px 18px calc(14px + env(safe-area-inset-bottom));
+      padding:12px 14px calc(12px + env(safe-area-inset-bottom));
       border-top:1px solid #e3eee7;
     }
     #energyChatForm {
-      display:flex;gap:10px;max-width:850px;margin:auto;
+      display:flex;gap:8px;max-width:850px;margin:auto;
     }
     #energyChatInput {
-      flex:1;min-width:0;border:1px solid #dce9e0;
-      border-radius:16px;padding:15px;font-size:15px;
-      outline:none;background:#f8fbf9;
+      flex:1;min-width:0;width:100%;
+      border:1px solid #dce9e0;border-radius:15px;
+      padding:14px;font-size:15px;outline:none;
+      background:#f8fbf9;
     }
-    #energyChatForm button {
-      border:0;border-radius:15px;background:#16845c;
-      color:white;padding:0 22px;font-weight:bold;
+    .energyChatControl {
+      border:0;border-radius:13px;padding:0 14px;
+      background:#eaf6ef;color:#16845c;
+      font-size:18px;font-weight:bold;cursor:pointer;
+      white-space:nowrap;
+    }
+    #energyChatSend {
+      background:#16845c;color:white;padding:0 17px;
+    }
+    #energyChatTools {
+      display:flex;gap:9px;max-width:850px;
+      margin:0 auto 10px;
+    }
+    #energyChatStatus {
+      max-width:850px;margin:0 auto 8px;
+      color:#16845c;font-size:12px;
     }
     @media(min-width:700px) {
       #energyChatMessages {padding-top:35px;padding-bottom:35px;}
@@ -356,16 +368,21 @@ function getFunnyAIResponse(message) {
     <section id="energyChatPanel">
       <header id="energyChatHeader">
         <button id="energyChatBack" aria-label="Kembali">‹</button>
-        <div>
+        <div style="flex:1">
           <strong style="display:block;color:#174b36;font-size:17px">ENERGY SMART AI</strong>
           <small style="color:#16845c">● Asisten edukasi energi</small>
         </div>
       </header>
       <div id="energyChatMessages"></div>
       <div id="energyChatComposer">
+        <div id="energyChatStatus">Siap membantu kamu 🌱</div>
+        <div id="energyChatTools">
+          <button type="button" class="energyChatControl" id="energyChatMic">🎤 Bicara</button>
+          <button type="button" class="energyChatControl" id="energyChatVoice">🔇 Nyalakan suara</button>
+        </div>
         <form id="energyChatForm">
           <input id="energyChatInput" placeholder="Tanyakan sesuatu..." autocomplete="off">
-          <button type="submit">Kirim</button>
+          <button id="energyChatSend" type="submit" class="energyChatControl">Kirim</button>
         </form>
       </div>
     </section>
@@ -374,6 +391,51 @@ function getFunnyAIResponse(message) {
   const panel = document.getElementById("energyChatPanel");
   const messages = document.getElementById("energyChatMessages");
   const input = document.getElementById("energyChatInput");
+  const status = document.getElementById("energyChatStatus");
+  const micButton = document.getElementById("energyChatMic");
+  const voiceButton = document.getElementById("energyChatVoice");
+
+  let voiceEnabled = false;
+  let recognition = null;
+  let listening = false;
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.lang = "id-ID";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+      listening = true;
+      micButton.textContent = "⏹ Berhenti";
+      status.textContent = "Mendengarkan suara kamu...";
+    };
+
+    recognition.onresult = (event) => {
+      const spokenText = event.results[0][0].transcript;
+      input.value = spokenText;
+      document.getElementById("energyChatForm").requestSubmit();
+    };
+
+    recognition.onerror = () => {
+      status.textContent = "Mikrofon tidak berhasil digunakan. Coba lagi.";
+    };
+
+    recognition.onend = () => {
+      listening = false;
+      micButton.textContent = "🎤 Bicara";
+      if (status.textContent === "Mendengarkan suara kamu...") {
+        status.textContent = "Siap membantu kamu 🌱";
+      }
+    };
+  } else {
+    micButton.disabled = true;
+    micButton.textContent = "🎤 Tidak didukung";
+    status.textContent = "Browser ini belum mendukung fitur mikrofon.";
+  }
 
   function addMessage(text, type) {
     const bubble = document.createElement("div");
@@ -381,6 +443,19 @@ function getFunnyAIResponse(message) {
     bubble.textContent = text;
     messages.appendChild(bubble);
     messages.scrollTop = messages.scrollHeight;
+  }
+
+  function speakAnswer(text) {
+    if (!voiceEnabled || !("speechSynthesis" in window)) return;
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "id-ID";
+    speech.rate = 1;
+    speech.pitch = 1;
+
+    window.speechSynthesis.speak(speech);
   }
 
   function getEducationAnswer(message) {
@@ -424,10 +499,44 @@ function getFunnyAIResponse(message) {
   document.getElementById("energyChatBack").onclick = () => {
     panel.style.display = "none";
     document.body.style.overflow = "";
+    if (recognition && listening) recognition.stop();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  };
+
+  micButton.onclick = () => {
+    if (!recognition) return;
+
+    if (listening) {
+      recognition.stop();
+      return;
+    }
+
+    try {
+      recognition.start();
+    } catch (error) {
+      status.textContent = "Mikrofon sedang digunakan. Coba sebentar lagi.";
+    }
+  };
+
+  voiceButton.onclick = () => {
+    voiceEnabled = !voiceEnabled;
+
+    voiceButton.textContent = voiceEnabled
+      ? "🔊 Matikan suara"
+      : "🔇 Nyalakan suara";
+
+    status.textContent = voiceEnabled
+      ? "Suara AI sudah dinyalakan."
+      : "Suara AI sudah dimatikan.";
+
+    if (!voiceEnabled && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
   };
 
   document.getElementById("energyChatForm").onsubmit = (event) => {
     event.preventDefault();
+
     const message = input.value.trim();
     if (!message) return;
 
@@ -440,7 +549,6 @@ function getFunnyAIResponse(message) {
       "Maaf, aku belum menemukan materi yang cukup sesuai. Coba tanyakan tentang energi listrik, air, surya, angin, atau panas. 🌱";
 
     addMessage(reply, "energyBot");
+    speakAnswer(reply);
   };
 })();
-
-  
