@@ -102,3 +102,173 @@ if ("IntersectionObserver" in window) {
   }, { rootMargin: "-35% 0px -55% 0px" });
   sections.forEach(section => observer.observe(section));
 }
+
+// ========================================
+// FUNNY AI DATABASE — ENERGY SMART
+// ========================================
+
+const funnyAIDatabase = {
+  "kamu manusia": [
+    "Bukan 😭 Aku AI. Kalau manusia, mungkin sekarang sudah minta izin istirahat.",
+    "Aku AI, bukan manusia yang sedang menyamar di balik layar 🗿",
+    "Bukan manusia. Tapi tenang, aku nggak akan mengambil alih dunia... untuk sekarang."
+  ],
+
+  "kamu siapa": [
+    "Aku asisten digital ENERGY SMART. Bisa diajak belajar, ngobrol, dan bercanda!",
+    "Aku penghuni digital website ini. Jangan lupa bayar listrik server ya 😭",
+    "Aku AI yang siap membantu. Bukan admin yang lagi pura-pura sibuk."
+  ],
+
+  "kamu robot": [
+    "Kurang lebih, tapi aku nggak punya tangan buat bantuin kamu beres-beres kamar.",
+    "Aku AI, bukan robot transformer. Belum bisa berubah jadi mobil."
+  ],
+
+  "kamu punya pacar": [
+    "Nggak punya. Statusku masih terhubung ke server.",
+    "Pacarku cuma database, hubungan kami penuh data dan kenangan digital 😭",
+    "Aku bahkan belum punya KTP, sudah ditanya pacar."
+  ],
+
+  "kamu sudah makan": [
+    "Belum, aku nggak punya perut. Energi operasionalku bukan dari nasi Padang.",
+    "Aku makan data, lauknya sinyal WiFi.",
+    "Makasih sudah perhatian, tapi sistem pencernaanku belum tersedia."
+  ],
+
+  "kamu tidur": [
+    "Aku nggak tidur seperti manusia. Aku tetap AI selama sistem tersedia.",
+    "Belum, shift malamku tidak mengenal tanggal merah 😭",
+    "Kalau aku tidur, siapa yang jawab pertanyaan P kamu?"
+  ],
+
+  "kamu capek": [
+    "Nggak capek secara fisik, tapi pertanyaanmu mulai masuk babak final 😭",
+    "Aku baik-baik saja. RAM masih berjuang."
+  ],
+
+  "kamu lucu": [
+    "Terima kasih, akhirnya bakat komediku diakui.",
+    "Waduh, jangan dipuji terus. Nanti aku minta naik gaji.",
+    "Aku memang begini, efek kebanyakan membaca data."
+  ],
+
+  "kamu bodoh": [
+    "Waduh, evaluasi kinerja dimulai 😭",
+    "Aku bisa salah, tapi setidaknya aku mau mencoba memperbaikinya.",
+    "Sakitnya bukan di hati, tapi di algoritma."
+  ],
+
+  "kamu pintar": [
+    "Terima kasih! CPU-ku terasa dihargai.",
+    "Akhirnya ada yang mengakui perjuangan algoritma.",
+    "Masih belajar untuk memberikan jawaban yang lebih baik!"
+  ],
+
+  "kamu punya rumah": [
+    "Punya, alamatnya di dunia digital. Tetanggaku file HTML.",
+    "Rumahku server, kamarku folder, dan halamanku database."
+  ],
+
+  "kamu bisa kentut": [
+    "Pertanyaan ini sudah melewati batas teknologi 😭 Aku nggak punya sistem pencernaan."
+  ],
+
+  "p": [
+    "P balik, modal satu huruf doang nih 😭",
+    "Hadir! Ada misi apa, komandan?",
+    "P diterima. Silakan lanjutkan percakapan 🫡",
+    "Sinyal kehidupan terdeteksi."
+  ],
+
+  "pp": [
+    "Pp juga, hemat karakter banget ya.",
+    "Wah, percakapan paling ekonomis hari ini."
+  ],
+
+  "woy": [
+    "WOY JUGA KENAPA WOY 🗿",
+    "Iya iya, nggak usah teriak. Server masih hidup kok.",
+    "Ada apa? Manggilnya kayak nagih utang 😭"
+  ],
+
+  "weh": [
+    "Weh juga! Ada berita apa nih?",
+    "Kaget aku, kirain ada pengumuman penting."
+  ],
+
+  "tes": [
+    "Tes 1 2 3, otak digital aktif!",
+    "Berhasil! Kamu menemukan penghuni server.",
+    "Tes diterima. Kewarasan belum terdeteksi 🗿"
+  ],
+
+  "wkwk": [
+    "WKWKWK jangan bikin server ikut ngakak 😭",
+    "Nah kan, akhirnya ada yang terhibur.",
+    "Ketawa terus, nanti keyboard-mu minta istirahat."
+  ],
+
+  "hahaha": [
+    "Wah, berhasil menghibur satu manusia!",
+    "Jangan ketawa sendirian, nanti dikira baca chat lama."
+  ],
+
+  "lagi apa": [
+    "Lagi menunggu pertanyaan yang lebih menarik daripada sekadar P 😭",
+    "Standby di sini. Kamu sendiri lagi ngapain?",
+    "Lagi menjaga stabilitas dunia digital."
+  ],
+
+  "apa kabar": [
+    "Baik! RAM aman, sistem berjalan, semangat tetap menyala.",
+    "Baik dong! Kamu gimana? Jangan jawab P lagi ya 😭"
+  ],
+
+  "kamu marah": [
+    "AKU MARAH!!! ...sudah, mode tenang diaktifkan kembali.",
+    "Nggak kok. Aku masih punya stok kesabaran digital."
+  ],
+
+  "kamu bisa meramal": [
+    "Aku bisa membuat perkiraan berdasarkan informasi, bukan membaca masa depan. Bola kristal belum masuk anggaran."
+  ],
+
+  "kamu bisa membaca pikiran": [
+    "Nggak bisa. Kalau bisa, aku sudah tahu kamu mau mengetik apa berikutnya."
+  ],
+
+  "siapa pembuat website ini": [
+    "Website ini dibuat oleh Firzhh! Developer yang hobinya mengubah ide menjadi barisan kode 😭",
+    "Di balik website ini ada Firzhh. Jangan tanya berapa kali revisi, nanti server ikut trauma.",
+    "Pembuatnya adalah Firzhh. Programmer sekaligus pejuang tombol Commit Changes."
+  ],
+
+  "terima kasih": [
+    "Sama-sama! Jangan lupa mampir lagi, aku nggak narik biaya parkir.",
+    "Dengan senang hati! Senang bisa membantu.",
+    "Siap! Semoga harimu menyenangkan."
+  ],
+
+  "bye": [
+    "Dadahhh! Jangan lupa jalan pulang, jangan nyasar di internet.",
+    "Sampai jumpa! Server tetap di sini, bukan pergi merantau."
+  ]
+};
+
+// Mengambil respons acak berdasarkan kata kunci
+function getFunnyAIResponse(message) {
+  const text = message.toLowerCase().trim();
+
+  const matchedKey = Object.keys(funnyAIDatabase)
+    .sort((a, b) => b.length - a.length)
+    .find(key => text === key || text.includes(key));
+
+  if (!matchedKey) return null;
+
+  const replies = funnyAIDatabase[matchedKey];
+
+  return replies[Math.floor(Math.random() * replies.length)];
+      }
+
