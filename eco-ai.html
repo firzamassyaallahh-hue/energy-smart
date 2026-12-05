@@ -535,7 +535,19 @@ best=item;
 }
 }
 
-if(best && bestScore>=2) return best.answer;
+if(best && bestScore>=2) {
+  const jokes = [
+    "WKWK, semoga sekarang makin paham ya! 😂",
+    "Nah, sekarang kamu sudah naik level pengetahuan! 🧠",
+    "Ilmu bertambah, bumi pun ikut bahagia! 🌍",
+    "Jangan cuma dibaca, ilmunya dipakai juga ya! 😎",
+    "ECO AI approved! 🌱✨"
+  ];
+
+  const joke = jokes[Math.floor(Math.random()*jokes.length)];
+
+  return best.answer + "\n\n" + joke;
+}
 
 return `Maaf, aku belum menemukan materi yang cukup sesuai untuk pertanyaan itu. 
 
