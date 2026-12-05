@@ -854,7 +854,11 @@ return 'Halo! 👋 Aku ECO AI, asisten belajar ENERGY SMART. Kamu bisa bertanya 
 if(q.includes('terima kasih') || q.includes('makasih')){
 return 'Sama-sama! 🌱 Senang bisa membantu kamu belajar. Ada topik energi lain yang ingin kamu ketahui?';
 }
-
+// Prioritas pertanyaan spesifik
+if(q.includes('energi nuklir') || q.includes('pembangkit nuklir') || q.includes('reaksi nuklir')){
+return knowledge.find(item => item.keys.includes('energi nuklir')).answer;
+   }
+   
 let best=null;
 let bestScore=0;
 
