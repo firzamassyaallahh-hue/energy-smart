@@ -6,83 +6,74 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ENERGY SMART — Classroom</title>
 <style>
-:root{--g:#16865b;--dark:#193b2e;--muted:#829087;--bg:#f4f8f5;--line:#e3ece5;--mint:#eaf5ee}
+:root{--g:#16865b;--dark:#174b37;--bg:#f3f8f5;--line:#e1ebe5;--muted:#718078}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--dark);font-family:Arial,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-header{background:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
-.brand{font-size:21px;font-weight:900;color:var(--dark);text-decoration:none}
-.brand span{color:var(--g)}
-header a:last-child{color:var(--muted);text-decoration:none;font-size:13px}
-main{max-width:950px;width:92%;margin:25px auto 60px}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#20352a;font-size:14px}
+header{background:linear-gradient(120deg,#126b49,#20996a);color:white;padding:23px 17px}
+header h1{font-size:22px;margin:0}
+header p{font-size:12px;margin:7px 0 0;opacity:.9}
+main{max-width:900px;margin:20px auto;padding:0 13px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:14px;box-shadow:0 3px 12px #173d2909}
+h2{font-size:18px;margin:0 0 13px}
+h3{font-size:15px;margin:0 0 9px}
+p{line-height:1.5}
+.muted{color:var(--muted);font-size:12px}
+button{border:0;border-radius:10px;padding:11px 14px;background:var(--g);color:white;font-size:13px;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
+button.secondary{background:#e9f4ed;color:var(--dark)}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d8e4dc;border-radius:10px;font-size:14px;margin:6px 0 12px;background:white;color:#20352a}
+textarea{min-height:75px;resize:vertical}
+label{font-size:13px;font-weight:600}
 .hidden{display:none!important}
-h1{font-size:30px;line-height:1.2;margin:10px 0}
-h2{font-size:20px;margin:8px 0}
-p{color:var(--muted);line-height:1.6;font-size:14px}
-.hero,.panel,.card{background:white;border:1px solid var(--line);border-radius:20px;padding:23px;margin-bottom:16px}
-.hero{background:linear-gradient(120deg,#e4f3e8,#f8fcf9);padding:30px}
-.eyebrow{font-size:11px;font-weight:bold;letter-spacing:2px;color:var(--g)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.icon{font-size:35px}
-.btn{border:0;border-radius:11px;padding:14px 17px;background:var(--g);color:white;font-weight:bold}
-.btn.light{background:var(--mint);color:var(--g)}
-.btn.full{width:100%;margin-top:10px}
-input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#fbfdfb;margin:7px 0 15px;color:var(--dark)}
-label{font-weight:bold;font-size:13px}
-.field{margin-top:13px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.tag{background:var(--mint);color:var(--g);padding:6px 10px;border-radius:30px;font-size:11px;font-weight:bold}
-.item{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;margin:10px 0}
-.item h3{margin:5px 0}
-.tabs{display:flex;gap:8px;overflow:auto;margin:15px 0}
-.tabs button{white-space:nowrap;background:white;border:1px solid var(--line);padding:11px;border-radius:9px;color:var(--dark);font-weight:bold}
-.tabs button.active{background:var(--mint);color:var(--g)}
-.option{display:block;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 15px}
+.subject-card{border:1px solid var(--line);border-radius:13px;padding:13px 10px;background:#fff;text-align:left;color:#20352a;min-height:83px;display:flex;align-items:center;gap:11px;margin:0}
+.subject-card.selected{border:2px solid var(--g);background:#eff8f2}
+.subject-icon{width:43px;height:43px;border-radius:12px;background:#eaf5ee;display:grid;place-items:center;font-size:23px;flex-shrink:0}
+.subject-card strong{font-size:13px;display:block}
+.subject-card small{font-size:11px;color:var(--muted);display:block;margin-top:4px}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f4ed;color:#17613f;font-size:11px;font-weight:bold}
+.code{font-size:23px;font-weight:bold;letter-spacing:4px;color:var(--green);padding:12px;background:#edf7f0;border-radius:10px;display:inline-block}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.notice{padding:11px;border-radius:10px;background:#fff8df;color:#725b16;font-size:12px;margin:10px 0}
+.answer-card{border:1px solid var(--line);border-radius:12px;margin:9px 0;overflow:hidden}
+.answer-card summary{list-style:none;cursor:pointer;background:#edf7f1;color:#176b4c;padding:13px;font-size:13px;font-weight:bold;display:flex;justify-content:space-between;gap:8px}
+.answer-card summary::-webkit-details-marker{display:none}
+.answer-content{padding:12px;font-size:12px;line-height:1.6;color:#405449}
+.answer-content p{margin:5px 0}
+.question{padding:13px 0;border-bottom:1px solid var(--line)}
+.question:last-child{border:0}
+.option{padding:10px;border:1px solid var(--line);border-radius:9px;margin:7px 0;font-size:13px}
+.option label{font-weight:normal;display:block}
 .option input{width:auto;margin:0 8px 0 0}
-.stat{background:var(--mint);padding:15px;border-radius:12px;flex:1;min-width:100px}
-.stat strong{display:block;font-size:25px;margin-top:6px}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-.notice{padding:13px;background:#edf7ef;border-radius:12px;color:#397554;font-size:12px;line-height:1.6;margin-top:15px}
-.small{font-size:12px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
-footer{text-align:center;padding:20px;color:#98a69d;font-size:11px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.hero{padding:22px}main{margin-top:18px}.panel,.card{padding:17px}}
+.score{font-size:22px;color:var(--g);font-weight:bold}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+@media(max-width:480px){.grid,.subject-grid{grid-template-columns:1fr}header h1{font-size:20px}}
 </style>
 </head>
 <body>
 <header>
-<a class="brand" href="index.html">ENERGY<span>SMART.</span></a>
-<a href="index.html">← Beranda</a>
+<h1>ENERGY SMART CLASSROOM</h1>
+<p>Ruang belajar digital untuk guru dan siswa</p>
 </header>
-
 <main>
+
 <section id="home">
-<div class="hero">
-<div class="eyebrow">ENERGY SMART • CLASSROOM</div>
-<h1>Belajar bersama,<br><span style="color:var(--g)">tumbuh bersama.</span></h1>
-<p>Ruang belajar digital untuk guru dan murid. Bagikan tugas, kerjakan latihan, dan pantau hasil belajar.</p>
-</div>
+<div class="card">
+<h2>Selamat datang!</h2>
+<p class="muted">Pilih peranmu untuk mulai belajar.</p>
 <div class="grid">
-<div class="card">
-<div class="icon">🏫</div><h2>Buat Kelas</h2>
-<p>Guru membuat kelas dan membagikan kode kepada murid.</p>
-<button class="btn full" id="goCreate">Buat Kelas →</button>
-</div>
-<div class="card">
-<div class="icon">📚</div><h2>Gabung Kelas</h2>
-<p>Murid masuk menggunakan kode kelas dari guru.</p>
-<button class="btn light full" id="goJoin">Gabung Kelas →</button>
+<button onclick="show('teacherForm')">👨‍🏫 Buat Kelas</button>
+<button class="secondary" onclick="show('joinForm')">🎒 Gabung Kelas</button>
 </div>
 </div>
-<div class="notice">Catatan: versi prototipe ini menyimpan data di browser/perangkat yang sama. Belum tersinkron otomatis antarperangkat.</div>
 </section>
 
-<section id="create" class="hidden">
-<div class="panel">
-<div class="eyebrow">TEACHER WORKSPACE</div><h1>Buat ruang kelas</h1>
-<label>Nama guru</label><input id="teacher" placeholder="Contoh: Bu Rina">
+<section id="teacherForm" class="hidden">
+<div class="card">
+<h2>🏫 Buat Kelas Baru</h2>
+<label>Nama guru</label><input id="teacherName" placeholder="Nama guru">
 <label>Nama kelas</label><input id="className" placeholder="Contoh: Kelas 6A">
 <label>Tingkat kelas</label>
 <select id="grade">
@@ -90,759 +81,345 @@ footer{text-align:center;padding:20px;color:#98a69d;font-size:11px}
 <option value="3">Kelas 3 SD</option><option value="4">Kelas 4 SD</option>
 <option value="5">Kelas 5 SD</option><option value="6">Kelas 6 SD</option>
 </select>
-<button class="btn full" id="createClass">Buat Classroom</button>
-<button class="btn light full" data-home>Kembali</button>
+<button onclick="createClass()">Buat Kelas</button>
+<button class="secondary" onclick="show('home')">Kembali</button>
 </div>
 </section>
 
-<section id="join" class="hidden">
-<div class="panel">
-<div class="eyebrow">STUDENT WORKSPACE</div><h1>Gabung kelas</h1>
+<section id="joinForm" class="hidden">
+<div class="card">
+<h2>🎒 Gabung Kelas</h2>
 <label>Kode kelas</label><input id="joinCode" maxlength="6" placeholder="Masukkan kode kelas">
-<label>Nama murid</label><input id="studentName" placeholder="Nama lengkap">
-<button class="btn full" id="joinClass">Gabung Sekarang →</button>
-<button class="btn light full" data-home>Kembali</button>
+<label>Nama siswa</label><input id="studentName" placeholder="Nama lengkap">
+<button onclick="joinClass()">Gabung Sekarang</button>
+<button class="secondary" onclick="show('home')">Kembali</button>
 </div>
 </section>
 
-<section id="room" class="hidden">
-<div class="row">
-<div><div class="eyebrow">MY CLASSROOM</div><h1 id="roomName"></h1><p id="roomDesc"></p></div>
-<span class="tag" id="roleTag"></span>
+<section id="teacherRoom" class="hidden">
+<div class="card">
+<div class="topline"><span class="tag">MODE GURU</span><button class="secondary" onclick="logout()">Keluar</button></div>
+<h2 id="teacherTitle"></h2>
+<p class="muted">Kode kelas kamu:</p><div class="code" id="teacherCode"></div>
+<p class="muted" id="teacherInfo"></p>
 </div>
-<div class="panel">
-<div class="small">KODE KELAS</div>
-<div class="row"><h1 id="roomCode" style="color:var(--g);letter-spacing:4px"></h1><button class="btn light" id="copyCode">Salin kode</button></div>
+<div class="card">
+<h2>📚 Info Kelas</h2><p id="classInfo"></p>
+<h3>Anggota Kelas</h3><div id="studentList"></div>
 </div>
-<div class="stats">
-<div class="stat"><span class="small">Anggota</span><strong id="memberCount">0</strong></div>
-<div class="stat"><span class="small">Jumlah tugas</span><strong id="taskCount">0</strong></div>
-<div class="stat"><span class="small">Namamu</span><strong id="myName" style="font-size:15px"></strong></div>
+<div class="card">
+<h2>📝 Buat Tugas</h2>
+<label>Nama tugas</label><input id="taskTitle" placeholder="Contoh: Latihan Bab 1">
+<label>Pilih mata pelajaran</label>
+<div class="subject-grid" id="subjectGrid"></div>
+<label>Paket soal</label>
+<select id="packageSelect"><option value="1">Paket 1 — Dasar</option><option value="2">Paket 2 — Latihan</option></select>
+<button onclick="createTask()">Terbitkan Tugas</button>
 </div>
-<div class="tabs">
-<button class="active" data-tab="info">📢 Info Kelas</button>
-<button data-tab="tasks">📝 Tugas</button>
-<button data-tab="members">👥 Anggota</button>
-<button data-tab="grades" id="gradeTab">📊 Nilai Murid</button>
-<button data-tab="keys" id="keyTab">🔐 Kunci Jawaban</button>
+<div class="card">
+<h2>📋 Daftar Tugas</h2><div id="teacherTasks"></div>
 </div>
-<div id="room-info" class="panel">
-<div class="row"><h2>Pengumuman kelas</h2><button class="btn light teacherOnly" id="editInfo">Ubah</button></div>
-<p id="classInfo">Selamat datang di kelas!</p>
-<div class="row"><h2>Tugas terbaru</h2><button class="btn teacherOnly" id="newTask">+ Buat Tugas</button></div>
-<div id="infoTasks"></div>
+<div class="card">
+<h2>📊 Nilai Murid</h2><div id="teacherResults"></div>
 </div>
-<div id="room-tasks" class="panel hidden">
-<div class="row"><h2>Semua Tugas</h2><button class="btn teacherOnly" id="newTask2">+ Buat Tugas</button></div>
-<div id="allTasks"></div>
+<div class="card">
+<h2>🔐 Kunci Jawaban Guru</h2>
+<p class="muted">Kunci dan pembahasan hanya tersedia di ruang guru.</p>
+<div id="teacherKeys"></div>
 </div>
-<div id="room-members" class="panel hidden"><h2>Anggota Kelas</h2><div id="members"></div></div>
-<div id="room-grades" class="panel hidden"><h2>Dashboard Nilai Murid</h2><div id="gradeSummary"></div><div id="gradeTable"></div></div>
-<div id="room-keys" class="panel hidden"><h2>Kunci Jawaban Guru</h2><div id="keyList"></div><div id="keyDetail"></div></div>
-<button class="btn light full" id="leaveRoom">Keluar dari kelas</button>
 </section>
 
-<section id="bank" class="hidden">
-<div class="panel">
-<div class="eyebrow">QUESTION LIBRARY</div><h1>Bank Soal</h1>
-<label>Tingkat kelas</label>
-<select id="bankGrade">
-<option value="1">Kelas 1 SD</option><option value="2">Kelas 2 SD</option>
-<option value="3">Kelas 3 SD</option><option value="4">Kelas 4 SD</option>
-<option value="5">Kelas 5 SD</option><option value="6">Kelas 6 SD</option>
-</select>
-<label>Mata pelajaran</label><div id="subjects"></div>
+<section id="studentRoom" class="hidden">
+<div class="card">
+<div class="topline"><span class="tag">MODE SISWA</span><button class="secondary" onclick="logout()">Keluar</button></div>
+<h2 id="studentTitle"></h2><p class="muted" id="studentInfo"></p>
 </div>
-<div class="panel"><h2>Paket tersedia</h2><div id="packages"></div></div>
-<div class="panel hidden" id="publishPanel">
-<h2>Bagikan ke kelas</h2><p id="selectedPackage"></p>
-<label>Instruksi untuk murid</label><textarea id="instruction" placeholder="Kerjakan dengan teliti."></textarea>
-<label>Batas waktu (opsional)</label><input type="date" id="deadline">
-<button class="btn full" id="publishTask">Bagikan Tugas →</button>
-</div>
-<button class="btn light full" id="backRoom">← Kembali</button>
+<div class="card"><h2>📚 Info Kelas</h2><p id="studentClassInfo"></p></div>
+<div class="card"><h2>📝 Tugas Saya</h2><div id="studentTasks"></div></div>
 </section>
 
-<section id="exam" class="hidden">
-<div class="panel">
-<div class="eyebrow">ONLINE ASSIGNMENT</div><h1 id="examTitle"></h1><p id="examInstruction"></p>
-<div class="row"><b id="questionCounter"></b><span class="tag">Pilihan Ganda</span></div>
-<div style="height:7px;background:#edf1ed;border-radius:20px;margin:12px 0"><div id="progressBar" style="height:7px;background:var(--g);width:0;border-radius:20px"></div></div>
-<h2 id="questionText"></h2><div id="answerOptions"></div>
-<div class="row"><button class="btn light" id="prevQuestion">← Sebelumnya</button><button class="btn" id="nextQuestion">Berikutnya →</button></div>
+<section id="quizScreen" class="hidden">
+<div class="card">
+<div class="topline"><h2 id="quizTitle">Mengerjakan Tugas</h2><span class="tag" id="quizCounter"></span></div>
+<div id="quizQuestions"></div>
+<button onclick="submitQuiz()">Kirim Jawaban</button>
+<button class="secondary" onclick="backToStudent()">Kembali</button>
 </div>
-<button class="btn full" id="finishExam">Kumpulkan Jawaban</button>
-<button class="btn light full" id="exitExam">Keluar</button>
-</section>
-
-<section id="result" class="panel hidden" style="text-align:center">
-<div style="font-size:50px">🎉</div><div class="eyebrow">TUGAS SELESAI</div>
-<h1>Hasil pengerjaan</h1><h1 id="score" style="font-size:55px;color:var(--g)">0</h1>
-<p id="resultDetail"></p><button class="btn full" id="resultBack">Kembali ke Kelas</button>
 </section>
 </main>
-<footer>ENERGY SMART CLASSROOM · LEARN • CARE • SAVE</footer>
 
 <script>
 "use strict";
-const $=id=>document.getElementById(id);
-const DBKEY="energySmartClassroomV4";
-let db={classes:[]};
-try{db=JSON.parse(localStorage.getItem(DBKEY))||{classes:[]}}catch(e){db={classes:[]}}
-let room=null,user="",role="",chosen=null,taskNow=null,answers={},qi=0,subject="Matematika";
-
-function save(){localStorage.setItem(DBKEY,JSON.stringify(db))}
-function show(id){
-document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
-$(id).classList.remove("hidden");window.scrollTo(0,0);
-}
-function makeCode(){
-const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-let code="";
-for(let i=0;i<6;i++)code+=chars[Math.floor(Math.random()*chars.length)];
-return db.classes.some(c=>c.code===code)?makeCode():code;
-}
-function q(text,opts,correct,explain){return{text,opts,correct,explain}}
+const KEY="energy_classroom_v2";
+const subjects=[
+{name:"Matematika",icon:"📐",desc:"Angka dan berhitung"},
+{name:"Bahasa Indonesia",icon:"📚",desc:"Membaca dan menulis"},
+{name:"PPKn",icon:"🇮🇩",desc:"Pancasila dan kewarganegaraan"},
+{name:"IPA",icon:"🔬",desc:"Sains dan alam"},
+{name:"IPS",icon:"🌏",desc:"Sosial dan lingkungan"},
+{name:"Pendidikan Energi",icon:"⚡",desc:"Energi dan lingkungan"}
+];
 const bank={
-"Matematika":[
-["Operasi Hitung",[
-q("12 + 8 = ...",["18","20","22","24"],1,"12 ditambah 8 sama dengan 20."),
-q("25 - 9 = ...",["14","15","16","17"],2,"25 dikurangi 9 sama dengan 16."),
-q("6 × 4 = ...",["20","22","24","26"],2,"6 dikali 4 sama dengan 24."),
-q("36 ÷ 6 = ...",["5","6","7","8"],1,"36 dibagi 6 sama dengan 6."),
-q("15 + 17 = ...",["30","31","32","33"],2,"15 ditambah 17 sama dengan 32."),
-q("40 - 18 = ...",["20","21","22","23"],2,"40 dikurangi 18 sama dengan 22."),
-q("7 × 5 = ...",["30","35","40","45"],1,"7 dikali 5 sama dengan 35."),
-q("45 ÷ 5 = ...",["7","8","9","10"],2,"45 dibagi 5 sama dengan 9."),
-q("9 + 16 = ...",["23","24","25","26"],2,"9 ditambah 16 sama dengan 25."),
-q("50 - 27 = ...",["21","22","23","24"],2,"50 dikurangi 27 sama dengan 23.")
-]],
-["Pecahan Dasar",[
-q("Setengah ditulis ...",["1/2","2/1","1/3","3/1"],0,"Setengah berarti satu dari dua bagian sama besar."),
-q("Seperempat ditulis ...",["4/1","1/4","2/4","1/2"],1,"Seperempat ditulis 1/4."),
-q("Pecahan 2/4 senilai dengan ...",["1/2","1/3","1/4","3/4"],0,"2/4 dapat disederhanakan menjadi 1/2."),
-q("Angka di atas garis pecahan disebut ...",["Penyebut","Pembilang","Hasil","Jumlah"],1,"Angka di atas garis disebut pembilang."),
-q("Pada 3/5, angka 5 disebut ...",["Pembilang","Penyebut","Jumlah","Hasil"],1,"Angka di bawah garis adalah penyebut."),
-q("1/2 lebih besar daripada ...",["1/4","3/4","2/2","1"],0,"Setengah lebih besar daripada seperempat."),
-q("3/3 sama dengan ...",["0","1/2","1","3"],2,"Tiga per tiga sama dengan satu utuh."),
-q("Jika pizza dibagi 8 dan diambil 2 bagian, pecahannya ...",["2/8","8/2","1/8","2/6"],0,"Dua bagian dari delapan ditulis 2/8."),
-q("1/4 + 1/4 = ...",["1/2","1/4","3/4","1"],0,"Seperempat ditambah seperempat sama dengan setengah."),
-q("Pecahan untuk satu bagian dari tiga bagian adalah ...",["3/1","1/3","2/3","1/2"],1,"Satu dari tiga bagian ditulis 1/3.")
-]]
-],
-"IPA":[
-["Energi dan Perubahannya",[
-q("Sumber energi terbesar bagi Bumi adalah ...",["Matahari","Bulan","Awan","Tanah"],0,"Matahari memberi cahaya dan panas bagi Bumi."),
-q("Panel surya mengubah energi matahari menjadi ...",["Bunyi","Listrik","Gerak","Kimia"],1,"Panel surya mengubah cahaya matahari menjadi listrik."),
-q("Kipas angin mengubah listrik menjadi energi ...",["Gerak","Makanan","Tanah","Air"],0,"Motor kipas menghasilkan gerakan."),
-q("Contoh energi terbarukan adalah ...",["Batu bara","Minyak bumi","Angin","Bensin"],2,"Angin dapat diperbarui secara alami."),
-q("Energi pada makanan termasuk energi ...",["Kimia","Bunyi","Cahaya","Gerak"],0,"Makanan menyimpan energi kimia."),
-q("Lampu mengubah listrik menjadi energi ...",["Cahaya","Tanah","Air","Angin"],0,"Lampu menghasilkan cahaya."),
-q("Turbin angin memanfaatkan energi ...",["Angin","Pasir","Batu","Awan"],0,"Angin memutar turbin."),
-q("Setrika mengubah listrik menjadi energi ...",["Panas","Bunyi","Gerak","Air"],0,"Setrika menghasilkan panas."),
-q("Menghemat energi membantu ...",["Mengurangi pemborosan","Menambah limbah","Membuang listrik","Merusak alam"],0,"Penghematan mengurangi pemborosan sumber daya."),
-q("Air mengalir dapat dimanfaatkan untuk ...",["PLTA","Panel surya","Lampu minyak","Kompor"],0,"Aliran air dapat memutar turbin PLTA.")
-]],
-["Ekosistem dan Makhluk Hidup",[
-q("Tempat hidup makhluk hidup disebut ...",["Habitat","Planet","Cuaca","Benua"],0,"Habitat adalah tempat organisme hidup."),
-q("Tumbuhan membuat makanan melalui ...",["Fotosintesis","Pengembunan","Pembekuan","Pencernaan"],0,"Tumbuhan menggunakan cahaya untuk fotosintesis."),
-q("Hewan pemakan tumbuhan disebut ...",["Herbivora","Karnivora","Omnivora","Pengurai"],0,"Herbivora memakan tumbuhan."),
-q("Contoh komponen tak hidup adalah ...",["Air","Kucing","Pohon","Burung"],0,"Air merupakan komponen abiotik."),
-q("Rantai makanan biasanya dimulai dari ...",["Produsen","Pemangsa","Konsumen puncak","Manusia"],0,"Produsen seperti tumbuhan membuat makanan sendiri."),
-q("Contoh hewan pemakan daging adalah ...",["Harimau","Sapi","Kelinci","Kambing"],0,"Harimau merupakan karnivora."),
-q("Akar tumbuhan menyerap ...",["Air dan mineral","Cahaya","Suara","Angin"],0,"Akar menyerap air dan mineral."),
-q("Ikan umumnya hidup di ...",["Air","Gurun","Langit","Gunung"],0,"Ikan hidup di lingkungan perairan."),
-q("Pengurai membantu menguraikan ...",["Sisa makhluk hidup","Cahaya","Angin","Suara"],0,"Pengurai menguraikan sisa organisme."),
-q("Menjaga lingkungan dilakukan dengan ...",["Tidak membuang sampah sembarangan","Merusak tanaman","Mencemari sungai","Membakar sampah"],0,"Menjaga kebersihan membantu ekosistem.")
-]]
-],
-"Bahasa Indonesia":[
-["Memahami Bacaan",[
-q("Ide pokok adalah ...",["Gagasan utama","Nama penulis","Jumlah halaman","Nama penerbit"],0,"Ide pokok adalah inti pembahasan."),
-q("Kalimat tanya diakhiri tanda ...",["?"," . ",",",":"],0,"Kalimat tanya memakai tanda tanya."),
-q("Lawan kata rajin adalah ...",["Malas","Tekun","Giat","Aktif"],0,"Malas merupakan antonim rajin."),
-q("Persamaan kata indah adalah ...",["Elok","Buruk","Kotor","Gelap"],0,"Elok memiliki arti mirip dengan indah."),
-q("Kata baku dari apotik adalah ...",["Apotek","Apotick","Apotiek","Apoteg"],0,"Bentuk bakunya adalah apotek."),
-q("Kata tanya untuk tempat adalah ...",["Di mana","Siapa","Kapan","Mengapa"],0,"Di mana menanyakan tempat."),
-q("Orang yang menulis cerita disebut ...",["Penulis","Pembaca","Pelukis","Penyanyi"],0,"Penulis menghasilkan tulisan."),
-q("Paragraf terdiri atas beberapa ...",["Kalimat","Angka","Huruf","Simbol"],0,"Paragraf tersusun dari kalimat."),
-q("Sinonim kata gembira adalah ...",["Senang","Sedih","Marah","Takut"],0,"Gembira berarti senang."),
-q("Judul bacaan menggambarkan ...",["Isi bacaan","Nama pembaca","Harga buku","Jumlah huruf"],0,"Judul memberi gambaran isi bacaan.")
-]],
-["Kosakata dan Kalimat",[
-q("Kata yang menunjukkan kegiatan adalah ...",["Berlari","Merah","Tinggi","Indah"],0,"Berlari merupakan kata kerja."),
-q("Kata sifat pada 'Bunga itu harum' adalah ...",["Harum","Bunga","Itu","Kalimat"],0,"Harum menerangkan keadaan bunga."),
-q("Penulisan nama orang yang benar adalah ...",["rani","Rani","RANI","raNi"],1,"Nama orang diawali huruf kapital."),
-q("Antonim kata tinggi adalah ...",["Rendah","Besar","Panjang","Lebar"],0,"Rendah merupakan lawan kata tinggi."),
-q("Kata tanya untuk alasan adalah ...",["Mengapa","Siapa","Di mana","Berapa"],0,"Mengapa menanyakan alasan."),
-q("Kalimat berita berfungsi untuk ...",["Menyampaikan informasi","Bertanya","Memerintah","Melarang"],0,"Kalimat berita menyampaikan informasi."),
-q("Tanda baca di akhir kalimat berita adalah ...",["Titik","Tanya","Koma","Petik"],0,"Kalimat berita umumnya diakhiri titik."),
-q("Kata 'membaca' termasuk kata ...",["Kerja","Benda","Sifat","Tanya"],0,"Membaca merupakan kegiatan."),
-q("Lawan kata bersih adalah ...",["Kotor","Rapi","Wangi","Indah"],0,"Kotor adalah antonim bersih."),
-q("Kalimat yang sopan menggunakan kata ...",["Tolong","Pergi!","Diam!","Cepat!"],0,"Kata tolong menunjukkan kesopanan.")
-]]
-],
-"IPS":[
-["Lingkungan dan Geografi",[
-q("Tempat tinggal manusia disebut ...",["Lingkungan","Planet","Awan","Laut"],0,"Lingkungan adalah tempat makhluk hidup berada."),
-q("Matahari terbit dari arah ...",["Timur","Barat","Utara","Selatan"],0,"Matahari tampak terbit dari timur."),
-q("Peta digunakan untuk ...",["Menunjukkan lokasi","Memasak","Mengukur suhu","Menghitung uang"],0,"Peta menggambarkan suatu wilayah."),
-q("Orang yang tinggal di desa disebut ...",["Penduduk desa","Nelayan laut","Pilot","Astronaut"],0,"Penduduk desa tinggal di wilayah desa."),
-q("Contoh kenampakan alam adalah ...",["Gunung","Gedung","Jalan raya","Jembatan"],0,"Gunung terbentuk secara alami."),
-q("Arah berlawanan dari utara adalah ...",["Selatan","Timur","Barat","Tenggara"],0,"Selatan berlawanan dengan utara."),
-q("Sungai merupakan contoh ...",["Perairan","Bangunan","Jalan","Kendaraan"],0,"Sungai adalah kenampakan perairan."),
-q("Petani biasanya bekerja di ...",["Sawah","Bandara","Pelabuhan","Rumah sakit"],0,"Petani mengolah lahan pertanian."),
-q("Nelayan bekerja menangkap ikan di ...",["Laut","Gunung","Sawah","Hutan"],0,"Nelayan menangkap ikan di perairan."),
-q("Kegiatan menjaga lingkungan contohnya ...",["Menanam pohon","Membuang sampah ke sungai","Menebang liar","Mencemari udara"],0,"Menanam pohon membantu menjaga lingkungan.")
-]],
-["Sejarah dan Kegiatan Ekonomi",[
-q("Kegiatan menghasilkan barang disebut ...",["Produksi","Konsumsi","Distribusi","Rekreasi"],0,"Produksi menghasilkan barang atau jasa."),
-q("Orang yang menjual barang disebut ...",["Penjual","Pembeli","Penonton","Petani saja"],0,"Penjual menawarkan barang."),
-q("Kegiatan memakai barang disebut ...",["Konsumsi","Produksi","Distribusi","Transportasi"],0,"Konsumsi adalah menggunakan barang atau jasa."),
-q("Pahlawan berjuang untuk ...",["Kemerdekaan","Perpecahan","Penjajahan","Permusuhan"],0,"Pahlawan berjuang demi kemerdekaan."),
-q("Tempat jual beli tradisional disebut ...",["Pasar","Bandara","Sekolah","Museum"],0,"Pasar menjadi tempat transaksi."),
-q("Orang yang membeli barang disebut ...",["Pembeli","Produsen","Pedagang","Pengantar"],0,"Pembeli membayar barang."),
-q("Distribusi berarti kegiatan ...",["Menyalurkan barang","Membuat barang","Memakai barang","Membuang barang"],0,"Distribusi menyalurkan barang kepada konsumen."),
-q("Contoh alat transportasi darat adalah ...",["Bus","Kapal","Pesawat","Perahu"],0,"Bus berjalan di darat."),
-q("Sejarah mempelajari peristiwa ...",["Masa lalu","Masa depan saja","Cuaca","Rasa makanan"],0,"Sejarah membahas kejadian masa lalu."),
-q("Sikap menghargai jasa pahlawan adalah ...",["Belajar dengan tekun","Merusak fasilitas","Bertengkar","Melanggar aturan"],0,"Belajar tekun merupakan bentuk menghargai perjuangan.")
-]]
-],
-"PPKn":[
-["Pancasila dan Aturan",[
-q("Dasar negara Indonesia adalah ...",["Pancasila","Pendidikan","Bahasa","Bendera"],0,"Pancasila merupakan dasar negara."),
-q("Sila pertama Pancasila berbunyi ...",["Ketuhanan Yang Maha Esa","Kemanusiaan yang Adil","Persatuan Indonesia","Keadilan Sosial"],0,"Sila pertama adalah Ketuhanan Yang Maha Esa."),
-q("Lambang negara Indonesia adalah ...",["Garuda Pancasila","Harimau","Elang laut","Komodo"],0,"Garuda Pancasila adalah lambang negara."),
-q("Contoh sikap gotong royong adalah ...",["Membersihkan kelas bersama","Mengejek teman","Bertengkar","Tidak peduli"],0,"Gotong royong dilakukan bersama."),
-q("Aturan dibuat agar kehidupan menjadi ...",["Tertib","Kacau","Sulit","Berbahaya"],0,"Aturan membantu menciptakan ketertiban."),
-q("Bendera Indonesia berwarna ...",["Merah putih","Biru putih","Hijau kuning","Hitam merah"],0,"Bendera Indonesia adalah merah putih."),
-q("Sila ketiga mengajarkan ...",["Persatuan Indonesia","Keadilan sosial","Ketuhanan","Kemanusiaan"],0,"Sila ketiga berbunyi Persatuan Indonesia."),
-q("Menghormati teman berbeda pendapat adalah sikap ...",["Toleransi","Egois","Sombong","Acuh"],0,"Toleransi menghargai perbedaan."),
-q("Contoh kewajiban murid adalah ...",["Belajar","Merusak meja","Mengganggu teman","Membuang sampah"],0,"Murid berkewajiban belajar."),
-q("Contoh hak murid di sekolah adalah ...",["Mendapat pelajaran","Merusak buku","Mengganggu kelas","Melanggar aturan"],0,"Murid berhak mendapatkan pendidikan.")
-]],
-["Hak, Kewajiban, dan Persatuan",[
-q("Sebelum menuntut hak, kita harus melaksanakan ...",["Kewajiban","Keinginan","Permainan","Hukuman"],0,"Hak dan kewajiban perlu seimbang."),
-q("Musyawarah dilakukan untuk mencapai ...",["Mufakat","Pertengkaran","Kekacauan","Persaingan"],0,"Musyawarah mencari kesepakatan bersama."),
-q("Contoh sikap adil adalah ...",["Membagi tugas merata","Memilih teman tertentu","Mengambil semua","Tidak berbagi"],0,"Adil berarti tidak berat sebelah."),
-q("Semboyan bangsa Indonesia adalah ...",["Bhinneka Tunggal Ika","Tut Wuri Handayani","Ing Ngarsa Sung","Merdeka Belajar"],0,"Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu."),
-q("Saat teman berbicara, sebaiknya kita ...",["Mendengarkan","Memotong","Mengejek","Berteriak"],0,"Mendengarkan menunjukkan sikap menghargai."),
-q("Menjaga fasilitas umum merupakan ...",["Tanggung jawab bersama","Tugas satu orang","Hal yang tidak perlu","Larangan"],0,"Fasilitas umum digunakan bersama."),
-q("Keputusan bersama harus ...",["Dihormati","Diabaikan","Dilanggar","Disembunyikan"],0,"Keputusan musyawarah perlu dihormati."),
-q("Sikap terhadap keberagaman adalah ...",["Menghargai","Mengejek","Menolak","Memusuhi"],0,"Keberagaman harus dihargai."),
-q("Contoh perilaku disiplin adalah ...",["Datang tepat waktu","Terlambat sengaja","Tidak mengerjakan tugas","Melanggar aturan"],0,"Disiplin berarti menaati aturan."),
-q("Persatuan membuat bangsa menjadi ...",["Kuat","Terpecah","Lemah","Kacau"],0,"Persatuan memperkuat bangsa.")
-]]
-],
-"Pendidikan Energi":[
-["Hemat Energi",[
-q("Mematikan lampu saat tidak digunakan dapat ...",["Menghemat listrik","Menambah listrik","Membuang energi","Merusak lampu"],0,"Lampu yang mati tidak memakai listrik."),
-q("Energi matahari dapat dimanfaatkan dengan ...",["Panel surya","Batu bara","Bensin","Lilin"],0,"Panel surya memanfaatkan cahaya matahari."),
-q("Contoh perilaku hemat air adalah ...",["Menutup keran","Membiarkan keran terbuka","Membuang air","Bermain air terus"],0,"Menutup keran mencegah pemborosan air."),
-q("Energi angin dapat memutar ...",["Turbin angin","Kompor gas","Lampu minyak","Baterai"],0,"Angin dapat memutar turbin."),
-q("Peralatan yang menggunakan listrik adalah ...",["Kipas angin","Buku","Pensil","Penggaris"],0,"Kipas angin membutuhkan energi listrik."),
-q("Saat siang hari, kita dapat memanfaatkan ...",["Cahaya matahari","Lampu sepanjang hari","Lilin","Senter"],0,"Cahaya matahari membantu penerangan."),
-q("Bahan bakar fosil contohnya ...",["Minyak bumi","Angin","Sinar matahari","Air hujan"],0,"Minyak bumi termasuk bahan bakar fosil."),
-q("Menghemat energi membantu menjaga ...",["Lingkungan","Pemborosan","Polusi","Kerusakan"],0,"Hemat energi membantu mengurangi dampak lingkungan."),
-q("Alat untuk menyimpan energi listrik adalah ...",["Baterai","Kertas","Kaca","Kain"],0,"Baterai menyimpan energi kimia yang dapat diubah menjadi listrik."),
-q("Kebiasaan baik sebelum meninggalkan ruangan adalah ...",["Mematikan perangkat yang tidak dipakai","Menyalakan semua lampu","Membuka keran","Membiarkan TV menyala"],0,"Perangkat yang tidak dipakai sebaiknya dimatikan.")
-]],
-["Sumber Energi",[
-q("Energi air dimanfaatkan pada pembangkit ...",["PLTA","PLTS","PLTU saja","PLTN"],0,"PLTA memanfaatkan aliran air."),
-q("PLTS adalah singkatan dari ...",["Pembangkit Listrik Tenaga Surya","Pembangkit Lampu Tenaga Solar","Pusat Listrik Tenaga Sungai","Pembangkit Listrik Tenaga Suara"],0,"PLTS memanfaatkan energi matahari."),
-q("Sumber energi yang tidak cepat habis disebut ...",["Terbarukan","Fosil","Langka","Buatan"],0,"Energi terbarukan dapat diperbarui secara alami."),
-q("Contoh energi tidak terbarukan adalah ...",["Batu bara","Angin","Matahari","Air"],0,"Batu bara terbentuk dalam waktu sangat lama."),
-q("Energi panas bumi berasal dari ...",["Panas dalam Bumi","Cahaya bulan","Angin","Awan"],0,"Panas bumi berasal dari bagian dalam Bumi."),
-q("Benda yang memancarkan cahaya dan panas pada siang hari adalah ...",["Matahari","Bulan","Bintang jauh","Awan"],0,"Matahari merupakan sumber cahaya dan panas."),
-q("Kincir angin bergerak karena ...",["Angin","Tanah","Batu","Hujan saja"],0,"Angin mendorong bilah kincir."),
-q("Energi listrik dapat diubah menjadi bunyi oleh ...",["Speaker","Buku","Meja","Pensil"],0,"Speaker mengubah energi listrik menjadi bunyi."),
-q("Contoh penggunaan energi gerak adalah ...",["Sepeda dikayuh","Lampu mati","Buku tertutup","Air diam"],0,"Mengayuh sepeda menghasilkan gerakan."),
-q("Energi perlu digunakan secara ...",["Bijak","Boros","Sembarangan","Berlebihan"],0,"Penggunaan bijak menghindari pemborosan.")
-]]
-]
+"Matematika":{
+1:[["2 + 3 = ...",["4","5","6"],1,"2 ditambah 3 sama dengan 5."],["Angka setelah 8 adalah ...",["7","9","10"],1,"Setelah 8 adalah 9."],["5 - 2 = ...",["2","3","4"],1,"5 dikurangi 2 sama dengan 3."]],
+2:[["12 + 8 = ...",["18","20","22"],1,"12 ditambah 8 sama dengan 20."],["25 - 9 = ...",["14","16","18"],1,"25 dikurangi 9 sama dengan 16."],["6 × 4 = ...",["20","24","28"],1,"6 dikali 4 sama dengan 24."]],
+3:[["36 ÷ 6 = ...",["5","6","7"],1,"36 dibagi 6 sama dengan 6."],["15 + 17 = ...",["30","32","34"],1,"15 ditambah 17 sama dengan 32."],["40 - 18 = ...",["20","22","24"],1,"40 dikurangi 18 sama dengan 22."]],
+4:[["125 + 275 = ...",["300","400","500"],1,"125 ditambah 275 sama dengan 400."],["9 × 8 = ...",["63","72","81"],1,"9 dikali 8 sama dengan 72."],["Keliling persegi sisi 5 cm adalah ...",["10 cm","20 cm","25 cm"],1,"Keliling persegi adalah 4 kali sisi."]],
+5:[["3/4 + 1/4 = ...",["1/2","1","2"],1,"Penyebut sama, 3/4 ditambah 1/4 sama dengan 1."],["FPB dari 12 dan 18 adalah ...",["3","6","9"],1,"Faktor persekutuan terbesar adalah 6."],["15 × 12 = ...",["160","170","180"],2,"15 dikali 12 sama dengan 180."]],
+6:[["25% dari 200 adalah ...",["25","50","75"],1,"25% sama dengan seperempat, jadi hasilnya 50."],["KPK dari 4 dan 6 adalah ...",["8","12","24"],1,"Kelipatan persekutuan terkecilnya adalah 12."],["Luas persegi panjang 8 × 5 cm adalah ...",["13 cm²","40 cm²","80 cm²"],1,"Luas adalah panjang dikali lebar."]]
+},
+"Bahasa Indonesia":{
+1:[["Huruf pertama kata BUKU adalah ...",["B","U","K"],0,"Huruf pertama adalah B."],["Lawan kata besar adalah ...",["Tinggi","Kecil","Panjang"],1,"Lawan kata besar adalah kecil."],["Kalimat diakhiri tanda ...",["Titik","Koma","Petik"],0,"Kalimat berita diakhiri tanda titik."]],
+2:[["Sinonim senang adalah ...",["Gembira","Sedih","Marah"],0,"Senang bersinonim dengan gembira."],["Kata tanya untuk tempat adalah ...",["Siapa","Di mana","Kapan"],1,"Di mana menanyakan tempat."],["Kata kegiatan adalah ...",["Berlari","Merah","Meja"],0,"Berlari menunjukkan kegiatan."]],
+3:[["Orang yang mengajar disebut ...",["Dokter","Guru","Petani"],1,"Guru adalah orang yang mengajar."],["Antonim rajin adalah ...",["Tekun","Malas","Pintar"],1,"Lawan rajin adalah malas."],["Ide utama paragraf disebut ...",["Gagasan pokok","Judul","Kalimat akhir"],0,"Ide utama disebut gagasan pokok."]],
+4:[["Teks yang menceritakan kejadian disebut ...",["Narasi","Tabel","Daftar"],0,"Teks narasi menceritakan kejadian."],["Kata baku dari apotik adalah ...",["Apotik","Apotek","Apotick"],1,"Bentuk bakunya adalah apotek."],["Kalimat perintah dapat diakhiri tanda ...",["Tanya","Seru","Koma"],1,"Tanda seru dapat mengakhiri kalimat perintah."]],
+5:[["Ringkasan berisi ...",["Inti bacaan","Semua kata","Kalimat acak"],0,"Ringkasan memuat inti bacaan."],["Tokoh utama adalah ...",["Tokoh paling penting","Penulis","Pembaca"],0,"Tokoh utama menjadi pusat cerita."],["Pantun satu bait terdiri dari ... baris",["2","4","6"],1,"Pantun umumnya terdiri dari empat baris."]],
+6:[["Gagasan utama disebut ...",["Ide pokok","Amanat","Latar"],0,"Gagasan utama adalah ide pokok."],["Pesan dalam cerita disebut ...",["Amanat","Tokoh","Alur"],0,"Amanat adalah pesan cerita."],["Kata baku dari risiko adalah ...",["Resiko","Risiko","Riziko"],1,"Bentuk bakunya adalah risiko."]]
+},
+"PPKn":{
+1:[["Dasar negara Indonesia adalah ...",["Pancasila","UUD","Bendera"],0,"Dasar negara Indonesia adalah Pancasila."],["Warna bendera Indonesia adalah ...",["Merah putih","Biru putih","Hijau putih"],0,"Bendera Indonesia berwarna merah dan putih."],["Kita harus ... kepada teman",["Bertengkar","Rukun","Mengejek"],1,"Kita harus hidup rukun."]],
+2:[["Lambang negara Indonesia adalah ...",["Garuda Pancasila","Harimau","Elang"],0,"Lambang negara adalah Garuda Pancasila."],["Saat teman berbeda pendapat kita harus ...",["Menghargai","Marah","Mengejek"],0,"Kita harus menghargai pendapat orang lain."],["Musyawarah dilakukan untuk ...",["Bertengkar","Mencapai kesepakatan","Bermain"],1,"Musyawarah membantu mencapai kesepakatan."]],
+3:[["Sila pertama Pancasila dilambangkan ...",["Bintang","Pohon beringin","Rantai"],0,"Sila pertama berlambang bintang."],["Contoh sikap gotong royong adalah ...",["Kerja bakti","Membuang sampah","Bertengkar"],0,"Kerja bakti merupakan gotong royong."],["Kita harus menaati ...",["Aturan","Keinginan sendiri","Larangan saja"],0,"Aturan perlu ditaati bersama."]],
+4:[["Sila ketiga mengajarkan ...",["Persatuan","Permusuhan","Kesombongan"],0,"Sila ketiga mengajarkan persatuan Indonesia."],["Keputusan bersama sebaiknya diambil melalui ...",["Musyawarah","Paksaan","Pertengkaran"],0,"Musyawarah membantu mengambil keputusan bersama."],["Menghormati teman merupakan sikap ...",["Terpuji","Buruk","Curang"],0,"Menghormati orang lain adalah sikap terpuji."]],
+5:[["Hak adalah sesuatu yang ...",["Harus diterima","Harus dibuang","Dilarang"],0,"Hak adalah sesuatu yang patut diterima."],["Kewajiban siswa adalah ...",["Belajar","Mengganggu","Merusak"],0,"Belajar adalah salah satu kewajiban siswa."],["Sila kelima berlambang ...",["Padi dan kapas","Bintang","Rantai"],0,"Sila kelima berlambang padi dan kapas."]],
+6:[["UUD 1945 merupakan ...",["Konstitusi negara","Lagu nasional","Lambang negara"],0,"UUD 1945 adalah konstitusi negara."],["Sikap terhadap keberagaman adalah ...",["Menghargai","Menolak","Mengejek"],0,"Keberagaman harus dihargai."],["Persatuan Indonesia merupakan sila ke ...",["Dua","Tiga","Empat"],1,"Persatuan Indonesia adalah sila ketiga."]]
+},
+"IPA":{
+1:[["Bagian tubuh untuk melihat adalah ...",["Mata","Telinga","Hidung"],0,"Mata digunakan untuk melihat."],["Tumbuhan membutuhkan ...",["Air","Plastik","Batu"],0,"Tumbuhan membutuhkan air untuk hidup."],["Hewan yang hidup di air adalah ...",["Ikan","Ayam","Kucing"],0,"Ikan hidup di air."]],
+2:[["Sumber cahaya alami adalah ...",["Matahari","Buku","Meja"],0,"Matahari adalah sumber cahaya alami."],["Manusia bernapas menggunakan ...",["Paru-paru","Lambung","Tulang"],0,"Manusia bernapas menggunakan paru-paru."],["Akar berfungsi menyerap ...",["Air","Cahaya","Angin"],0,"Akar menyerap air dan mineral."]],
+3:[["Perubahan air menjadi uap disebut ...",["Penguapan","Pembekuan","Pencairan"],0,"Penguapan adalah perubahan cair menjadi gas."],["Sumber energi terbesar bagi bumi adalah ...",["Matahari","Bulan","Bintang jauh"],0,"Matahari merupakan sumber energi utama bumi."],["Bagian tumbuhan tempat fotosintesis adalah ...",["Daun","Akar","Bunga"],0,"Fotosintesis terutama terjadi di daun."]],
+4:[["Gaya dapat mengubah ...",["Gerak benda","Warna udara","Rasa air"],0,"Gaya dapat mengubah gerak benda."],["Hewan pemakan tumbuhan disebut ...",["Herbivora","Karnivora","Omnivora"],0,"Herbivora memakan tumbuhan."],["Benda yang dapat ditarik magnet adalah ...",["Besi","Kayu","Kertas"],0,"Besi merupakan bahan yang dapat ditarik magnet."]],
+5:[["Organ pernapasan manusia adalah ...",["Paru-paru","Ginjal","Lambung"],0,"Paru-paru berfungsi dalam pernapasan."],["Rantai makanan dimulai dari ...",["Produsen","Konsumen","Pengurai"],0,"Produsen menjadi awal rantai makanan."],["Air membeku pada suhu ...",["0°C","50°C","100°C"],0,"Air murni membeku pada sekitar 0°C."]],
+6:[["Planet tempat manusia tinggal adalah ...",["Bumi","Mars","Venus"],0,"Manusia tinggal di planet Bumi."],["Hubungan makhluk hidup dengan lingkungannya disebut ...",["Ekosistem","Populasi","Individu"],0,"Ekosistem melibatkan makhluk hidup dan lingkungannya."],["Energi yang berasal dari matahari disebut ...",["Energi surya","Energi bunyi","Energi kimia"],0,"Energi surya berasal dari matahari."]]
+},
+"IPS":{
+1:[["Tempat tinggal keluarga disebut ...",["Rumah","Pasar","Sekolah"],0,"Rumah adalah tempat tinggal keluarga."],["Orang yang mengajar di sekolah adalah ...",["Guru","Dokter","Pilot"],0,"Guru mengajar di sekolah."],["Kita membeli barang di ...",["Pasar","Perpustakaan","Lapangan"],0,"Pasar adalah tempat jual beli."]],
+2:[["Arah matahari terbit adalah ...",["Timur","Barat","Utara"],0,"Matahari terbit di timur."],["Pekerjaan petani adalah ...",["Bercocok tanam","Mengajar","Mengobati"],0,"Petani bekerja mengolah lahan pertanian."],["Contoh transportasi darat adalah ...",["Bus","Kapal","Pesawat"],0,"Bus merupakan transportasi darat."]],
+3:[["Peta digunakan untuk mengetahui ...",["Letak tempat","Rasa makanan","Cuaca saja"],0,"Peta menunjukkan letak suatu tempat."],["Kegiatan menghasilkan barang disebut ...",["Produksi","Konsumsi","Distribusi"],0,"Produksi adalah kegiatan menghasilkan barang."],["Orang yang menjual barang disebut ...",["Pedagang","Pembeli","Penumpang"],0,"Pedagang menjual barang."]],
+4:[["Kegiatan menyalurkan barang disebut ...",["Distribusi","Produksi","Konsumsi"],0,"Distribusi adalah penyaluran barang."],["Lingkungan alam contohnya ...",["Sungai","Gedung","Jalan raya"],0,"Sungai merupakan lingkungan alam."],["Keterangan simbol pada peta disebut ...",["Legenda","Judul","Skala"],0,"Legenda menjelaskan simbol peta."]],
+5:[["Kegiatan memakai barang disebut ...",["Konsumsi","Produksi","Distribusi"],0,"Konsumsi adalah kegiatan menggunakan barang."],["Contoh sumber daya alam adalah ...",["Hutan","Plastik","Kaca"],0,"Hutan merupakan sumber daya alam."],["Kerja sama antarwilayah dapat membantu ...",["Memenuhi kebutuhan","Menambah konflik","Mengurangi komunikasi"],0,"Kerja sama membantu memenuhi kebutuhan."]],
+6:[["ASEAN merupakan organisasi negara di kawasan ...",["Asia Tenggara","Eropa","Afrika"],0,"ASEAN berada di kawasan Asia Tenggara."],["Kegiatan ekonomi meliputi ...",["Produksi distribusi konsumsi","Tidur makan bermain","Membaca menulis"],0,"Tiga kegiatan ekonomi utama adalah produksi, distribusi, konsumsi."],["Sikap terhadap budaya daerah lain adalah ...",["Menghargai","Merendahkan","Mengabaikan"],0,"Budaya daerah lain perlu dihargai."]]
+},
+"Pendidikan Energi":{
+1:[["Lampu menggunakan energi ...",["Listrik","Tanah","Daun"],0,"Lampu menggunakan energi listrik."],["Kita mematikan lampu saat ...",["Tidak digunakan","Sedang dipakai","Membutuhkan cahaya"],0,"Mematikan lampu yang tidak dipakai menghemat energi."],["Matahari menghasilkan ...",["Cahaya dan panas","Es","Air hujan"],0,"Matahari menghasilkan cahaya dan panas."]],
+2:[["Contoh hemat energi adalah ...",["Mematikan TV setelah dipakai","Membiarkan TV menyala","Menyalakan semua lampu"],0,"Matikan alat elektronik setelah digunakan."],["Energi angin dapat menggerakkan ...",["Kincir angin","Batu","Meja"],0,"Angin dapat memutar kincir angin."],["Sumber energi alami adalah ...",["Matahari","Plastik","Kertas"],0,"Matahari adalah sumber energi alami."]],
+3:[["Panel surya mengubah cahaya matahari menjadi ...",["Energi listrik","Energi suara","Energi gerak saja"],0,"Panel surya menghasilkan listrik dari cahaya matahari."],["Energi untuk menyalakan kipas adalah ...",["Listrik","Tanah","Air laut"],0,"Kipas angin menggunakan listrik."],["Menghemat energi bermanfaat untuk ...",["Menjaga lingkungan","Membuang sumber daya","Menambah polusi"],0,"Hemat energi membantu menjaga lingkungan."]],
+4:[["Pembangkit listrik tenaga air memanfaatkan ...",["Aliran air","Asap","Pasir"],0,"Aliran air digunakan untuk menghasilkan listrik."],["Bahan bakar fosil contohnya ...",["Batu bara","Angin","Sinar matahari"],0,"Batu bara termasuk bahan bakar fosil."],["Energi terbarukan adalah energi yang ...",["Dapat diperbarui","Selalu habis sekali pakai","Tidak tersedia di alam"],0,"Energi terbarukan dapat pulih secara alami."]],
+5:[["Contoh energi terbarukan adalah ...",["Surya","Batu bara","Minyak bumi"],0,"Energi surya berasal dari matahari."],["Menggunakan lampu LED dapat ...",["Menghemat listrik","Menambah pemborosan","Menghasilkan asap"],0,"Lampu LED lebih efisien."],["Energi listrik dapat berubah menjadi energi ...",["Cahaya","Tanah","Batu"],0,"Lampu mengubah listrik menjadi cahaya."]],
+6:[["Salah satu dampak pembakaran fosil adalah ...",["Polusi udara","Udara semakin bersih","Air menjadi energi"],0,"Pembakaran bahan bakar fosil menghasilkan polutan."],["Turbin angin menghasilkan ...",["Listrik","Batu bara","Minyak bumi"],0,"Turbin angin mengubah energi angin menjadi listrik."],["Tindakan hemat energi di rumah adalah ...",["Mencabut charger yang tidak dipakai","Membiarkan alat menyala","Membuka kulkas lama-lama"],0,"Cabut perangkat yang tidak digunakan dengan aman."]]
+}
 };
 
-let currentSubject="Matematika";
+let db=readDB(),activeClass=null,activeRole="",activeName="",activeTask=null,selectedSubject="Matematika",answers={};
 
-function currentClass(){
-return db.classes.find(c=>c.code===room);
+function readDB(){
+ try{let d=JSON.parse(localStorage.getItem(KEY));return d&&Array.isArray(d.classes)?d:{classes:[]}}
+ catch(e){return {classes:[]}}}
+let db=readDB(),activeClass=null,activeRole="",activeName="",activeTask=null,selectedSubject="Matematika",answers={};
+
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function el(id){return document.getElementById(id)}
+function show(id){
+ ["home","teacherForm","joinForm","teacherRoom","studentRoom","quizScreen"].forEach(x=>el(x).classList.add("hidden"));
+ el(id).classList.remove("hidden");window.scrollTo(0,0)
 }
+function makeCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-function enterRoom(c,name,r){
-room=c.code;
-user=name;
-role=r;
-renderRoom();
-show("room");
-}
-
-function renderRoom(){
-const c=currentClass();
-if(!c)return show("home");
-
-$("roomName").textContent=c.name;
-$("roomDesc").textContent="Guru: "+c.teacher+" • Kelas "+c.grade+" SD";
-$("roomCode").textContent=c.code;
-$("roleTag").textContent=role==="teacher"?"GURU":"MURID";
-$("myName").textContent=user;
-$("memberCount").textContent=c.members.length;
-$("taskCount").textContent=c.tasks.length;
-$("classInfo").textContent=c.info||"Selamat datang di kelas!";
-
-document.querySelectorAll(".teacherOnly").forEach(el=>{
-el.classList.toggle("hidden",role!=="teacher");
-});
-
-$("gradeTab").classList.toggle("hidden",role!=="teacher");
-$("keyTab").classList.toggle("hidden",role!=="teacher");
-
-renderTasks();
-renderMembers();
-renderGrades();
-renderKeys();
+function getQuestions(subject,grade,pkg){
+ let list=(bank[subject]&&bank[subject][grade])||bank["Matematika"][grade];
+ if(pkg==="2")list=[...list].reverse();
+ return list.map(q=>({q:q[0],o:q[1],a:q[2],why:q[3]}))
 }
 
 function createClass(){
-const teacher=$("teacher").value.trim();
-const name=$("className").value.trim();
-const grade=$("grade").value;
-
-if(!teacher||!name){
-alert("Isi nama guru dan nama kelas terlebih dahulu.");
-return;
-}
-
-const c={
-code:makeCode(),
-teacher,
-name,
-grade,
-info:"Selamat datang di kelas "+name+"!",
-members:[{name:teacher,role:"teacher"}],
-tasks:[]
-};
-
-db.classes.push(c);
-save();
-enterRoom(c,teacher,"teacher");
+ let teacher=el("teacherName").value.trim(),name=el("className").value.trim(),grade=el("grade").value;
+ if(!teacher||!name)return alert("Isi nama guru dan nama kelas.");
+ let code=makeCode();
+ while(db.classes.some(c=>c.code===code))code=makeCode();
+ let room={code,name,grade,teacher,students:[],tasks:[]};
+ db.classes.push(room);save();
+ activeClass=room;activeRole="teacher";activeName=teacher;renderTeacher()
 }
 
 function joinClass(){
-const code=$("joinCode").value.trim().toUpperCase();
-const name=$("studentName").value.trim();
-
-if(!code||!name){
-alert("Masukkan kode kelas dan nama murid.");
-return;
+ let code=el("joinCode").value.trim().toUpperCase(),name=el("studentName").value.trim();
+ if(!code||!name)return alert("Isi kode kelas dan nama siswa.");
+ let room=db.classes.find(c=>c.code===code);
+ if(!room)return alert("Kode kelas tidak ditemukan.");
+ room.students=room.students||[];
+ let s=room.students.find(x=>x.name.toLowerCase()===name.toLowerCase());
+ if(!s){s={name,submissions:[]};room.students.push(s)}
+ s.submissions=s.submissions||[];
+ save();activeClass=room;activeRole="student";activeName=name;renderStudent()
 }
 
-const c=db.classes.find(x=>x.code===code);
+function renderSubjectCards(){
+ const subjects=[
+ {name:"Matematika",icon:"📐",desc:"Angka dan berhitung"},
+ {name:"Bahasa Indonesia",icon:"📚",desc:"Membaca dan menulis"},
+ {name:"PPKn",icon:"🇮🇩",desc:"Pancasila dan kewarganegaraan"},
+ {name:"IPA",icon:"🔬",desc:"Sains dan alam"},
+ {name:"IPS",icon:"🌏",desc:"Sosial dan lingkungan"},
+ {name:"Pendidikan Energi",icon:"⚡",desc:"Energi dan lingkungan"}
+ ];
+ el("subjectGrid").innerHTML=subjects.map(s=>`
+ <button type="button" class="subject-card ${selectedSubject===s.name?"selected":""}" onclick="chooseSubject('${s.name}')">
+ <span class="subject-icon">${s.icon}</span>
+ <span><strong>${s.name}</strong><small>${s.desc}</small></span>
+ </button>`).join("")
+}
+function chooseSubject(name){selectedSubject=name;renderSubjectCards()}
 
-if(!c){
-alert("Kode kelas tidak ditemukan di browser ini.");
-return;
+function renderTeacher(){
+ show("teacherRoom");
+ el("teacherTitle").textContent=activeClass.name;
+ el("teacherCode").textContent=activeClass.code;
+ el("teacherInfo").textContent="Guru: "+activeClass.teacher+" • Kelas "+activeClass.grade;
+ el("classInfo").textContent="Kelas "+activeClass.name+" adalah ruang belajar untuk siswa kelas "+activeClass.grade+".";
+ el("studentList").innerHTML=(activeClass.students||[]).length?
+ activeClass.students.map(s=>`<div class="item">🎒 ${esc(s.name)}</div>`).join("") :
+ '<p class="muted">Belum ada siswa yang bergabung.</p>';
+ renderSubjectCards();renderTeacherTasks();renderResults();renderKeys()
 }
 
-if(c.members.some(m=>m.name.toLowerCase()===name.toLowerCase()&&m.role==="student")){
-alert("Nama ini sudah terdaftar di kelas.");
-return;
+function createTask(){
+ let title=el("taskTitle").value.trim(),pkg=el("packageSelect").value;
+ if(!title)return alert("Isi nama tugas terlebih dahulu.");
+ let task={
+ id:Date.now().toString(),title,subject:selectedSubject,package:pkg,
+ questions:getQuestions(selectedSubject,activeClass.grade,pkg),
+ createdAt:new Date().toLocaleDateString("id-ID")
+ };
+ activeClass.tasks=activeClass.tasks||[];
+ activeClass.tasks.push(task);save();
+ el("taskTitle").value="";
+ renderTeacherTasks();renderKeys();
+ alert("Tugas berhasil diterbitkan!")
 }
 
-c.members.push({name,role:"student"});
-save();
-enterRoom(c,name,"student");
+function renderTeacherTasks(){
+ let tasks=activeClass.tasks||[];
+ el("teacherTasks").innerHTML=tasks.length?
+ tasks.map(t=>`<div class="item">
+ <strong>${esc(t.title)}</strong>
+ <p class="muted">${esc(t.subject)} • ${t.questions.length} soal</p>
+ </div>`).join("") :
+ '<p class="muted">Belum ada tugas.</p>'
 }
 
-function roomTab(tab,button){
-document.querySelectorAll("#room .tabs button").forEach(b=>b.classList.remove("active"));
-if(button)button.classList.add("active");
-
-["info","tasks","members","grades","keys"].forEach(x=>{
-$("room-"+x).classList.toggle("hidden",x!==tab);
-});
-}
-
-function renderTasks(){
-const c=currentClass();
-$("infoTasks").innerHTML="";
-$("allTasks").innerHTML="";
-
-if(!c.tasks.length){
-$("infoTasks").innerHTML='<div class="item small">Belum ada tugas.</div>';
-return;
-}
-
-c.tasks.forEach(t=>{
-const done=t.submissions.some(s=>s.name===user);
-const html=document.createElement("div");
-html.className="item";
-
-html.innerHTML=`
-<div class="row">
-<b>${t.title}</b>
-<span class="tag">${t.submissions.length} terkumpul</span>
-</div>
-<p>${t.instruction||"Kerjakan soal dengan teliti."}</p>
-<p class="small">Batas: ${t.deadline||"Tidak ditentukan"} • ${t.questions.length} soal</p>
-`;
-
-const b=document.createElement("button");
-b.className="btn "+(role==="teacher"?"light":"");
-b.textContent=role==="teacher"?"Lihat pengumpulan":done?"Lihat hasil":"Kerjakan tugas";
-
-b.onclick=()=>{
-if(role==="teacher")showSubmissions(t);
-else if(done)showStudentResult(t);
-else startExam(t);
-};
-
-html.appendChild(b);
-$("allTasks").appendChild(html.cloneNode(true));
-$("infoTasks").appendChild(html);
-});
-}
-
-function renderMembers(){
-const c=currentClass();
-$("members").innerHTML="";
-
-c.members.forEach(m=>{
-const d=document.createElement("div");
-d.className="item";
-d.textContent=m.name+" — "+(m.role==="teacher"?"Guru":"Murid");
-$("members").appendChild(d);
-});
-}
-
-function renderGrades(){
-if(role!=="teacher")return;
-
-const c=currentClass();
-const subs=c.tasks.flatMap(t=>t.submissions.map(s=>({...s,task:t.title})));
-
-$("gradeSummary").innerHTML=`
-<div class="stats">
-<div class="stat">Total murid<strong>${c.members.filter(m=>m.role==="student").length}</strong></div>
-<div class="stat">Pengumpulan<strong>${subs.length}</strong></div>
-<div class="stat">Tugas<strong>${c.tasks.length}</strong></div>
-</div>
-`;
-
-$("gradeTable").innerHTML="";
-
-if(!subs.length){
-$("gradeTable").textContent="Belum ada murid yang mengumpulkan tugas.";
-return;
-}
-
-const table=document.createElement("table");
-table.innerHTML="<tr><th>Nama murid</th><th>Tugas</th><th>Nilai</th><th>Detail</th></tr>";
-
-subs.forEach(s=>{
-const tr=document.createElement("tr");
-tr.innerHTML=`<td>${s.name}</td><td>${s.task}</td><td><b>${s.score}</b></td><td></td>`;
-
-const b=document.createElement("button");
-b.className="btn light";
-b.textContent="Buka";
-b.onclick=()=>showSubmissionDetail(s);
-
-tr.lastChild.appendChild(b);
-table.appendChild(tr);
-});
-
-$("gradeTable").appendChild(table);
+function renderResults(){
+ let out="";
+ (activeClass.students||[]).forEach(s=>{
+ (s.submissions||[]).forEach(sub=>{
+ out+=`<div class="item">
+ <strong>${esc(s.name)}</strong>
+ <p>${esc(sub.taskTitle||"Tugas")} — <span class="score">${sub.score}%</span></p>
+ <details><summary>Lihat jawaban siswa</summary>
+ <div class="answer-content">
+ ${(sub.answers||[]).map((a,i)=>`
+ <p>${i+1}. ${esc(a.question)}<br>
+ Jawaban: ${esc(a.selected||"Belum dijawab")} ${a.correct?"✓":"✗"}</p>
+ `).join("")}
+ </div></details></div>`
+ })
+ });
+ el("teacherResults").innerHTML=out||'<p class="muted">Belum ada siswa yang mengumpulkan tugas.</p>'
 }
 
 function renderKeys(){
-if(role!=="teacher")return;
-
-const c=currentClass();
-$("keyList").innerHTML="";
-$("keyDetail").innerHTML="";
-
-c.tasks.forEach(t=>{
-const b=document.createElement("button");
-b.className="btn light full";
-b.textContent=t.title+" — Buka kunci";
-b.onclick=()=>showKey(t);
-$("keyList").appendChild(b);
-});
-
-if(!c.tasks.length){
-$("keyList").textContent="Belum ada tugas.";
-}
-}
-
-function renderSubjects(){
-$("subjects").innerHTML="";
-
-Object.keys(bank).forEach(s=>{
-const b=document.createElement("button");
-b.className="btn light";
-b.style.margin="4px";
-b.textContent=s;
-
-b.onclick=()=>{
-currentSubject=s;
-renderPackages();
-};
-
-$("subjects").appendChild(b);
-});
+ let tasks=activeClass.tasks||[];
+ el("teacherKeys").innerHTML=tasks.length?
+ tasks.map(t=>`
+ <div class="item">
+ <h3>${esc(t.title)}</h3>
+ <p class="muted">${esc(t.subject)} • ${t.questions.length} soal</p>
+ ${t.questions.map((q,i)=>`
+ <details class="answer-card">
+ <summary><span>Soal ${i+1} — ${esc(q.q)}</span><span>＋</span></summary>
+ <div class="answer-content">
+ <p><strong>Jawaban:</strong> ${esc(q.o[q.a])}</p>
+ <p><strong>Pembahasan:</strong> ${esc(q.why||"Belum ada pembahasan.")}</p>
+ </div>
+ </details>`).join("")}
+ </div>`).join("") :
+ '<p class="muted">Kunci jawaban akan muncul setelah guru membuat tugas.</p>'
 }
 
-function renderPackages(){
-const c=currentClass();
-$("bankGrade").value=c.grade;
-$("packages").innerHTML="";
-
-bank[currentSubject].forEach(pack=>{
-const b=document.createElement("div");
-b.className="item";
-b.innerHTML=`<b>${pack[0]}</b><p>${pack[1].length} soal • ${currentSubject}</p>`;
-
-const btn=document.createElement("button");
-btn.className="btn";
-btn.textContent="Pilih Paket";
-
-btn.onclick=()=>{
-chosen={
-title:pack[0],
-subject:currentSubject,
-grade:$("bankGrade").value,
-questions:pack[1]
-};
-
-$("selectedPackage").textContent=
-pack[0]+" • "+currentSubject+" • Kelas "+chosen.grade;
-
-$("publishPanel").classList.remove("hidden");
-$("publishPanel").scrollIntoView({behavior:"smooth"});
-};
-
-b.appendChild(btn);
-$("packages").appendChild(b);
-});
+function renderStudent(){
+ show("studentRoom");
+ el("studentTitle").textContent=activeClass.name;
+ el("studentInfo").textContent="Siswa: "+activeName+" • Kelas "+activeClass.grade;
+ el("studentClassInfo").textContent="Selamat bergabung di "+activeClass.name+". Pilih tugas yang tersedia untuk mulai mengerjakan.";
+ renderStudentTasks()
 }
 
-function openBank(){
-renderSubjects();
-renderPackages();
-$("publishPanel").classList.add("hidden");
-show("bank");
+function renderStudentTasks(){
+ let tasks=activeClass.tasks||[];
+ let s=activeClass.students.find(x=>x.name.toLowerCase()===activeName.toLowerCase());
+ let done=(s&&s.submissions)||[];
+ el("studentTasks").innerHTML=tasks.length?
+ tasks.map(t=>{
+ let submitted=done.find(x=>x.taskId===t.id);
+ return `<div class="item">
+ <div class="topline"><strong>${esc(t.title)}</strong>
+ <span class="tag">${submitted?"Sudah dikumpulkan":"Belum dikerjakan"}</span></div>
+ <p class="muted">${esc(t.subject)} • ${t.questions.length} soal</p>
+ ${submitted?`<p class="muted">Nilai: ${submitted.score}%</p>`:
+ `<button onclick="startQuiz('${t.id}')">Mulai Kerjakan</button>`}
+ </div>`
+ }).join("") :
+ '<p class="muted">Belum ada tugas dari guru.</p>'
 }
 
-function publishTask(){
-if(!chosen)return;
-
-const c=currentClass();
-
-c.tasks.push({
-id:Date.now(),
-title:chosen.title+" ("+chosen.subject+")",
-instruction:$("instruction").value,
-deadline:$("deadline").value,
-questions:chosen.questions,
-submissions:[]
-});
-
-save();
-renderRoom();
-show("room");
-roomTab("tasks",document.querySelector('[data-tab="tasks"]'));
-alert("Tugas berhasil dibagikan!");
+function startQuiz(id){
+ activeTask=(activeClass.tasks||[]).find(t=>t.id===id);
+ if(!activeTask)return;
+ let s=activeClass.students.find(x=>x.name.toLowerCase()===activeName.toLowerCase());
+ if((s.submissions||[]).some(x=>x.taskId===id))return alert("Tugas ini sudah dikumpulkan.");
+ answers={};show("quizScreen");
+ el("quizTitle").textContent=activeTask.title;
+ el("quizCounter").textContent=activeTask.questions.length+" soal";
+ el("quizQuestions").innerHTML=activeTask.questions.map((q,i)=>`
+ <div class="question">
+ <strong>${i+1}. ${esc(q.q)}</strong>
+ ${q.o.map((o,j)=>`
+ <div class="option">
+ <label><input type="radio" name="q${i}" value="${j}">${esc(o)}</label>
+ </div>`).join("")}
+ </div>`).join("")
 }
 
-function startExam(t){
-taskNow=t;
-answers={};
-qi=0;
-renderQuestion();
-show("exam");
-
-$("examTitle").textContent=t.title;
-$("examInstruction").textContent=t.instruction||"Pilih jawaban yang paling tepat.";
+function submitQuiz(){
+ if(!activeTask)return;
+ let s=activeClass.students.find(x=>x.name.toLowerCase()===activeName.toLowerCase());
+ let qs=activeTask.questions,correct=0,detail=[];
+ qs.forEach((q,i)=>{
+ let picked=document.querySelector('input[name="q'+i+'"]:checked');
+ let val=picked?Number(picked.value):-1;
+ if(val===q.a)correct++;
+ detail.push({
+ question:q.q,
+ selected:val<0?"Tidak dijawab":q.o[val],
+ correct:val===q.a
+ });
+ });
+ let score=Math.round(correct/qs.length*100);
+ s.submissions=s.submissions||[];
+ s.submissions.push({
+ taskId:activeTask.id,taskTitle:activeTask.title,score,
+ answers:detail,date:new Date().toLocaleString("id-ID")
+ });
+ save();
+ alert("Jawaban berhasil dikumpulkan! Nilai kamu: "+score);
+ renderStudent()
 }
 
-function renderQuestion(){
-const qn=taskNow.questions[qi];
-
-$("questionCounter").textContent=`Soal ${qi+1} dari ${taskNow.questions.length}`;
-$("progressBar").style.width=((qi+1)/taskNow.questions.length*100)+"%";
-$("questionText").textContent=qn.text;
-$("answerOptions").innerHTML="";
-
-qn.opts.forEach((o,i)=>{
-const label=document.createElement("label");
-label.className="option";
-
-const radio=document.createElement("input");
-radio.type="radio";
-radio.name="answer";
-radio.checked=answers[qi]===i;
-radio.onchange=()=>answers[qi]=i;
-
-label.append(radio,document.createTextNode(o));
-$("answerOptions").appendChild(label);
-});
-
-$("prevQuestion").disabled=qi===0;
-$("nextQuestion").textContent=
-qi===taskNow.questions.length-1?"Soal terakhir":"Berikutnya →";
+function backToStudent(){renderStudent()}
+function logout(){
+ activeClass=null;activeRole="";activeName="";activeTask=null;show("home")
 }
-
-function moveQuestion(n){
-qi=Math.max(0,Math.min(taskNow.questions.length-1,qi+n));
-renderQuestion();
-}
-
-function finishExam(){
-if(!confirm("Yakin ingin mengumpulkan jawaban?"))return;
-
-const c=currentClass();
-let correct=0;
-
-taskNow.questions.forEach((q,i)=>{
-if(answers[i]===q.correct)correct++;
-});
-
-const score=Math.round(correct/taskNow.questions.length*100);
-const old=taskNow.submissions.findIndex(s=>s.name===user);
-
-const sub={
-name:user,
-answers:{...answers},
-score,
-correct,
-total:taskNow.questions.length,
-date:new Date().toLocaleString("id-ID")
-};
-
-if(old>=0)taskNow.submissions[old]=sub;
-else taskNow.submissions.push(sub);
-
-save();
-
-$("score").textContent=score;
-$("resultDetail").textContent=
-`Jawaban benar ${correct} dari ${taskNow.questions.length} soal.`;
-
-show("result");
-}
-
-function showStudentResult(t){
-const s=t.submissions.find(x=>x.name===user);
-if(!s)return;
-
-alert("Nilai tugas ini: "+s.score+"/100\nJawaban benar: "+s.correct+" dari "+s.total);
-}
-
-function showSubmissions(t){
-const text=t.submissions.length
-?t.submissions.map(s=>`${s.name}: ${s.score}/100`).join("\n")
-:"Belum ada pengumpulan.";
-
-alert("Pengumpulan — "+t.title+"\n\n"+text);
-}
-
-function showSubmissionDetail(s){
-const t=currentClass().tasks.find(x=>x.submissions.includes(s));
-if(!t)return;
-
-let detail=`Nama: ${s.name}\nNilai: ${s.score}/100\n\n`;
-
-t.questions.forEach((q,i)=>{
-detail+=`Soal ${i+1}: ${q.text}\n`;
-detail+=`Jawaban murid: ${s.answers[i]===undefined?"Belum dijawab":q.opts[s.answers[i]]}\n`;
-detail+=`Kunci: ${q.opts[q.correct]}\n`;
-detail+=`Pembahasan: ${q.explain}\n\n`;
-});
-
-alert(detail);
-}
-
-function showKey(t){
-let text=t.title+"\n\n";
-
-t.questions.forEach((q,i)=>{
-text+=`${i+1}. ${q.text}\n`;
-text+=`Jawaban: ${q.opts[q.correct]}\n`;
-text+=`Pembahasan: ${q.explain}\n\n`;
-});
-
-$("keyDetail").textContent=text;
-}
-
-function editInfo(){
-const c=currentClass();
-const v=prompt("Tulis pengumuman kelas:",c.info||"");
-
-if(v!==null){
-c.info=v;
-save();
-renderRoom();
-}
-}
-
-function copyCode(){
-const code=currentClass().code;
-
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(code)
-.then(()=>alert("Kode berhasil disalin: "+code))
-.catch(()=>prompt("Salin kode ini:",code));
-}else{
-prompt("Salin kode ini:",code);
-}
-}
-
-function leaveRoom(){
-room=null;
-show("home");
-}
-
-document.addEventListener("DOMContentLoaded",()=>{
-$("goCreate").addEventListener("click",()=>show("create"));
-$("goJoin").addEventListener("click",()=>show("join"));
-
-$("createClass").addEventListener("click",createClass);
-$("joinClass").addEventListener("click",joinClass);
-
-document.querySelectorAll("[data-home]").forEach(b=>{
-b.addEventListener("click",()=>show("home"));
-});
-
-document.querySelectorAll("[data-tab]").forEach(b=>{
-b.addEventListener("click",()=>roomTab(b.dataset.tab,b));
-});
-
-$("newTask").addEventListener("click",openBank);
-$("newTask2").addEventListener("click",openBank);
-$("editInfo").addEventListener("click",editInfo);
-$("copyCode").addEventListener("click",copyCode);
-$("leaveRoom").addEventListener("click",leaveRoom);
-
-$("bankGrade").addEventListener("change",renderPackages);
-$("publishTask").addEventListener("click",publishTask);
-$("backRoom").addEventListener("click",()=>show("room"));
-
-$("prevQuestion").addEventListener("click",()=>moveQuestion(-1));
-$("nextQuestion").addEventListener("click",()=>moveQuestion(1));
-
-$("finishExam").addEventListener("click",finishExam);
-
-$("exitExam").addEventListener("click",()=>{
-if(confirm("Keluar dari tugas? Jawaban yang belum dikumpulkan tidak disimpan.")){
-show("room");
-}
-});
-
-$("resultBack").addEventListener("click",()=>{
-renderRoom();
-show("room");
-});
-});
+renderSubjectCards();
 </script>
 </body>
 </html>
