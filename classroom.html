@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENERGY SMART — Classroom</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#16865b;--dark:#193b2e;--muted:#829087;--bg:#f5f8f5;--line:#e5ede7;--mint:#eaf5ee;--white:#fff;--shadow:0 10px 30px #234d3510}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font-family:"DM Sans",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{height:68px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
+.brand{font:800 18px Manrope;color:var(--dark);text-decoration:none}.brand span{color:var(--g)}
+.back{font-size:12px;color:var(--muted);text-decoration:none;font-weight:700}
+main{width:min(1050px,92%);margin:30px auto 65px}.hidden{display:none!important}
+h1,h2,h3{font-family:Manrope,sans-serif}h1{font-size:clamp(27px,5vw,40px);letter-spacing:-1.3px;margin:9px 0}
+h2{font-size:20px;margin:5px 0 12px}p{color:var(--muted);line-height:1.6;font-size:13px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--g);font-weight:800}
+.hero{padding:32px;border:1px solid #dcebe0;border-radius:23px;background:linear-gradient(120deg,#e5f3e8,#f9fcf9 75%,#d9efdf);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hero p{max-width:520px}.hero-art{font-size:75px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+.card,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:var(--shadow)}
+.ico{width:48px;height:48px;background:var(--mint);border-radius:14px;display:grid;place-items:center;font-size:23px}
+.btn{border:0;background:var(--g);color:white;border-radius:10px;padding:12px 16px;font-size:12px;font-weight:800}
+.btn:hover{background:#0d704b}.light{background:var(--mint);color:var(--g)}.light:hover{background:#dcefe1}
+.full{width:100%;margin-top:10px}.field{margin:14px 0}
+label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#fbfdfb;border-radius:10px;padding:12px;color:var(--dark);outline:none;font-size:13px}
+textarea{min-height:85px}input:focus,select:focus,textarea:focus{border-color:var(--g);background:white}
+.tag{display:inline-block;background:var(--mint);color:var(--g);padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800}
+.tag.warn{background:#fff3e2;color:#96631d}
+.head{margin-bottom:20px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.codebox{background:linear-gradient(120deg,#e8f5eb,#f8fbf8);border:1px solid #dcebe0;border-radius:15px;padding:17px;margin:15px 0}
+.code{font:800 28px Manrope;letter-spacing:5px;color:var(--g);margin:5px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:14px}.stat small{color:var(--muted);font-size:10px}.stat strong{display:block;font:800 23px Manrope;margin-top:5px}
+.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}.tabs button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:10px;padding:12px 14px;font-size:12px;font-weight:800;color:var(--dark)}
+.tabs button.active{background:var(--mint);border-color:#a8d2b5;color:var(--g)}
+.item{border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:11px;background:white}
+.item h3{font-size:14px;margin:8px 0 4px}.item p{font-size:12px;margin:5px 0}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.subject{background:white;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;color:var(--dark);font-size:12px;font-weight:800}
+.subject span{display:block;font-size:22px;margin-bottom:5px}.subject.active{background:var(--mint);border-color:#a8d2b5;color:var(--g)}
+.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.package{border:1px solid var(--line);border-radius:13px;padding:15px;background:white}
+.package h3{font-size:14px;margin:9px 0 4px}.package p{font-size:12px}
+.option{display:block;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;font-size:13px;cursor:pointer}
+.option:has(input:checked){background:var(--mint);border-color:#9bcbaa}
+.option input{width:auto;margin-right:8px;accent-color:var(--g)}
+.numbers{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+.numbers button{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:white;font-weight:800;color:var(--dark)}
+.numbers button.active{background:var(--g);color:white}.numbers button.done{background:var(--mint);border-color:#a8d2b5;color:var(--g)}
+.progress{height:7px;background:#edf1ed;border-radius:20px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:10px}
+.empty{text-align:center;padding:27px;color:var(--muted);font-size:12px}
+.notice{padding:13px;background:#edf7ef;border-radius:11px;color:#397554;font-size:11px;line-height:1.6;margin-top:16px}
+.footer{text-align:center;color:#9aa69e;font-size:10px;padding:20px}
+@media(max-width:650px){.top{padding:0 4%}.hero{padding:22px}.hero-art{font-size:52px}.grid{grid-template-columns:1fr}.packages{grid-template-columns:1fr}.subjects{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.card,.panel{padding:16px}table{font-size:11px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="index.html">ENERGY<span>SMART.</span></a>
+ <a class="back" href="index.html">← Beranda</a>
+</header>
+<main>
+
+<section id="home">
+ <div class="hero">
+  <div><div class="eyebrow">ENERGY SMART • CLASSROOM</div>
+   <h1>Belajar bersama,<br><span style="color:var(--g)">tumbuh bersama.</span></h1>
+   <p>Ruang belajar digital untuk guru dan murid. Bagikan paket latihan, kerjakan tugas, dan pantau hasil belajar.</p>
+  </div><div class="hero-art">🌱</div>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="ico">🏫</div><h2>Buat Kelas</h2><p>Guru membuat kelas dan membagikan kode kepada murid.</p><button class="btn full" onclick="show('create')">Buat Kelas →</button></div>
+  <div class="card"><div class="ico">📚</div><h2>Gabung Kelas</h2><p>Murid masuk menggunakan kode kelas dari guru.</p><button class="btn light full" onclick="show('join')">Gabung Kelas →</button></div>
+ </div>
+ <div class="notice">Prototipe lokal: data tersimpan di browser ini. Guru dan murid harus memakai browser/perangkat yang sama untuk melihat data bersama. Sinkronisasi online memerlukan backend.</div>
+</section>
+
+<section id="create" class="hidden">
+ <div class="head"><div class="eyebrow">TEACHER WORKSPACE</div><h1>Buat ruang kelas</h1><p>Isi identitas kelasmu.</p></div>
+ <div class="panel">
+  <div class="field"><label>Nama guru</label><input id="teacher" placeholder="Contoh: Bu Rina"></div>
+  <div class="field"><label>Nama kelas</label><input id="className" placeholder="Contoh: Kelas 6A"></div>
+  <div class="field"><label>Tingkat kelas</label><select id="grade"><option value="1">Kelas 1 SD</option><option value="2">Kelas 2 SD</option><option value="3">Kelas 3 SD</option><option value="4">Kelas 4 SD</option><option value="5">Kelas 5 SD</option><option value="6">Kelas 6 SD</option></select></div>
+  <button class="btn full" onclick="createClass()">Buat Classroom</button><button class="btn light full" onclick="show('home')">Kembali</button>
+ </div>
+</section>
+
+<section id="join" class="hidden">
+ <div class="head"><div class="eyebrow">STUDENT WORKSPACE</div><h1>Gabung kelas</h1><p>Masukkan kode dari gurumu.</p></div>
+ <div class="panel">
+  <div class="field"><label>Kode kelas</label><input id="joinCode" maxlength="6" placeholder="Contoh: A7K92B"></div>
+  <div class="field"><label>Nama murid</label><input id="studentName" placeholder="Nama lengkap"></div>
+  <button class="btn full" onclick="joinClass()">Gabung Sekarang →</button><button class="btn light full" onclick="show('home')">Kembali</button>
+ </div>
+</section>
+
+<section id="room" class="hidden">
+ <div class="head"><div class="eyebrow">MY CLASSROOM</div><div class="row"><div><h1 id="roomName">Kelas</h1><p id="roomDesc"></p></div><span class="tag" id="roleTag"></span></div></div>
+ <div class="codebox"><small>KODE KELAS</small><div class="row"><div class="code" id="roomCode"></div><button class="btn light" onclick="copyCode()">Salin kode</button></div></div>
+ <div class="stats">
+  <div class="stat"><small>Anggota</small><strong id="memberCount">0</strong></div>
+  <div class="stat"><small>Jumlah tugas</small><strong id="taskCount">0</strong></div>
+  <div class="stat"><small>Identitas</small><strong id="myName" style="font-size:14px"></strong></div>
+ </div>
+ <div class="tabs" id="roomTabs">
+  <button class="active" onclick="roomTab('info',this)">📢 Info Kelas</button>
+  <button onclick="roomTab('tasks',this)">📝 Tugas</button>
+  <button onclick="roomTab('members',this)">👥 Anggota</button>
+  <button id="gradeTab" onclick="roomTab('grades',this)">📊 Nilai Murid</button>
+  <button id="keyTab" onclick="roomTab('keys',this)">🔐 Kunci Jawaban</button>
+ </div>
+ <div id="room-info" class="panel">
+  <div class="row"><h2>Pengumuman kelas</h2><button id="editInfo" class="btn light" onclick="editInfo()">Ubah</button></div>
+  <p id="classInfo"></p><hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+  <div class="row"><h2>Tugas terbaru</h2><button id="newTask" class="btn" onclick="openBank()">+ Buat Tugas</button></div><div id="infoTasks"></div>
+ </div>
+ <div id="room-tasks" class="panel hidden"><div class="row"><h2>Semua Tugas</h2><button id="newTask2" class="btn" onclick="openBank()">+ Buat Tugas</button></div><div id="allTasks"></div></div>
+ <div id="room-members" class="panel hidden"><h2>Anggota Kelas</h2><div id="members"></div></div>
+ <div id="room-grades" class="panel hidden"><h2>Dashboard Nilai Murid</h2><p>Nilai dari semua tugas yang telah dikumpulkan.</p><div id="gradeSummary"></div><div id="gradeTable"></div></div>
+ <div id="room-keys" class="panel hidden"><h2>Kunci Jawaban Guru</h2><p>Pilih tugas untuk membuka kunci jawaban dan pembahasannya.</p><div id="keyList"></div><div id="keyDetail"></div></div>
+ <button class="btn light full" onclick="leaveRoom()">Keluar dari kelas</button>
+</section>
+
+<section id="bank" class="hidden">
+ <div class="head"><div class="eyebrow">QUESTION LIBRARY</div><h1>Bank Soal</h1><p>Pilih tingkat kelas, mata pelajaran, dan paket latihan.</p></div>
+ <div class="panel">
+  <div class="field"><label>Tingkat kelas</label><select id="bankGrade" onchange="renderPackages()"><option value="1">Kelas 1 SD</option><option value="2">Kelas 2 SD</option><option value="3">Kelas 3 SD</option><option value="4">Kelas 4 SD</option><option value="5">Kelas 5 SD</option><option value="6">Kelas 6 SD</option></select></div>
+  <label>Mata pelajaran</label><div class="subjects" id="subjects"></div>
+ </div>
+ <div class="panel"><div class="row"><h2>Paket tersedia</h2><span class="tag" id="packageCount"></span></div><div class="packages" id="packages"></div></div>
+ <div class="panel hidden" id="publishPanel"><h2>Bagikan ke kelas</h2><p id="selectedPackage"></p>
+  <div class="field"><label>Instruksi untuk murid</label><textarea id="instruction" placeholder="Baca soal dengan teliti."></textarea></div>
+  <div class="field"><label>Batas waktu (opsional)</label><input type="date" id="deadline"></div>
+  <button class="btn full" onclick="publishTask()">Bagikan Tugas →</button>
+ </div>
+ <button class="btn light full" onclick="openRoom()">← Kembali</button>
+</section>
+
+<section id="exam" class="hidden">
+ <div class="head"><div class="eyebrow">ONLINE ASSIGNMENT</div><h1 id="examTitle"></h1><p id="examInstruction"></p></div>
+ <div class="panel">
+  <div class="row"><b id="questionCounter"></b><span class="tag">Pilihan Ganda</span></div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <h2 id="questionText" style="margin-top:22px"></h2><div id="answerOptions"></div>
+  <div class="numbers" id="questionNav"></div>
+  <div class="row"><button class="btn light" onclick="moveQuestion(-1)">← Sebelumnya</button><button class="btn" onclick="moveQuestion(1)">Berikutnya →</button></div>
+ </div>
+ <button class="btn full" onclick="finishExam()">Kumpulkan Jawaban</button>
+ <button class="btn light full" onclick="if(confirm('Keluar dari tugas? Jawaban belum dikumpulkan akan hilang.'))openRoom()">Keluar</button>
+</section>
+
+<section id="result" class="hidden">
+ <div class="panel" style="text-align:center;padding:30px"><div style="font-size:55px">🎉</div><div class="eyebrow">TUGAS SELESAI</div><h1>Hasil pengerjaan</h1><div id="score" style="font:800 58px Manrope;color:var(--g);margin:12px">0</div><p id="resultDetail"></p><button class="btn full" onclick="openRoom()">Kembali ke Kelas</button></div>
+</section>
+</main>
+<footer class="footer">ENERGY SMART CLASSROOM · LEARN • CARE • SAVE</footer>
+
+<script>
+const DBKEY="energySmartClassroomV3";
+let db=JSON.parse(localStorage.getItem(DBKEY)||'{"classes":[]}');
+let room=null,user="",role="",subject="Matematika",chosen=null,taskNow=null,answers={},qi=0;
+
+// BANK SOAL CONTOH. Setiap paket berisi 10 soal dengan kunci dan pembahasan.
+const bank={
+"Matematika":[
+{name:"Operasi Hitung",topic:"Penjumlahan, pengurangan, perkalian, pembagian",make:g=>Array.from({length:10},(_,i)=>{let a=(g*3+i+4),b=(g*2+i+2),op=["+","-","×","÷"][i%4],n=op==="+"?a+b:op==="-"?a-b:op==="×"?a*b:Math.floor(a/b),x=op==="÷"?Math.floor(a/b)*b:a;let y=op==="÷"?b:a;let ans=op==="+"?x+y:op==="-"?x-y:op==="×"?x*y:x/y;return q(`${x} ${op} ${y} = ...`,[ans,ans+2,Math.max(0,ans-2),ans+5],0,`Hasil ${x} ${op} ${y} adalah ${ans}.`)} )},
+{name:"Pecahan Dasar",topic:"Mengenal dan menghitung pecahan",make:g=>{let den=[2,3,4,5,8,10][g-1];return Array.from({length:10},(_,i)=>{let n=i%den+1;return q(`Jika satu benda dibagi menjadi ${den} bagian sama besar, ${n} bagian ditulis ...`,[`${n}/${den}`,`${den}/${n}`,`${n+1}/${den}`,`1/${den}`],0,`Pembilang menunjukkan bagian yang diambil, penyebut menunjukkan jumlah bagian sama besar.`)})}}
+],
+"IPA":[
+{name:"Energi dan Perubahannya",topic:"Sumber energi dan perubahan energi",make:g=>[
+q("Sumber energi terbesar bagi Bumi adalah ...",["Matahari","Bulan","Awan","Tanah"],0,"Matahari memberi cahaya dan panas bagi Bumi."),
+q("Panel surya mengubah energi matahari menjadi energi ...",["Bunyi","Listrik","Gerak","Kimia"],1,"Panel surya mengubah cahaya matahari menjadi listrik."),
+q("Kipas angin mengubah energi listrik menjadi energi ...",["Gerak","Makanan","Cahaya saja","Air"],0,"Motor kipas mengubah listrik menjadi gerakan."),
+q("Contoh sumber energi terbarukan adalah ...",["Batu bara","Minyak bumi","Angin","Bensin"],2,"Angin tersedia secara alami dan terus diperbarui."),
+q("Energi pada makanan termasuk energi ...",["Kimia","Bunyi","Cahaya","Gerak"],0,"Makanan menyimpan energi kimia."),
+q("Lampu mengubah energi listrik menjadi ...",["Cahaya","Tanah","Air","Angin"],0,"Lampu menghasilkan cahaya dari energi listrik."),
+q("Turbin angin memanfaatkan energi ...",["Angin","Pasir","Batu","Awan"],0,"Angin memutar turbin untuk menghasilkan listrik."),
+q("Setrika mengubah listrik menjadi energi ...",["Panas","Bunyi saja","Gerak","Cahaya"],0,"Elemen pemanas setrika menghasilkan panas."),
+q("Menghemat energi dapat membantu ...",["Mengurangi pemborosan","Menambah limbah","Membuang listrik","Merusak alam"],0,"Penghematan mengurangi penggunaan sumber daya."),
+q("Air yang mengalir dapat dimanfaatkan untuk ...",["Pembangkit listrik tenaga air","Panel surya","Lampu minyak","Kompor arang"],0,"Aliran air dapat memutar turbin pembangkit.")
+]},
+{name:"Ekosistem dan Makhluk Hidup",topic:"Lingkungan dan rantai makanan",make:g=>[
+q("Tempat hidup makhluk hidup disebut ...",["Habitat","Planet","Cuaca","Benua"],0,"Habitat adalah tempat organisme hidup."),
+q("Tumbuhan membuat makanan melalui ...",["Fotosintesis","Pengembunan","Pembekuan","Pencernaan"],0,"Fotosintesis menggunakan cahaya untuk membuat makanan."),
+q("Hewan pemakan tumbuhan disebut ...",["Herbivora","Karnivora","Omnivora","Pengurai"],0,"Herbivora memakan tumbuhan."),
+q("Contoh komponen tak hidup adalah ...",["Air","Kucing","Pohon","Burung"],0,"Air merupakan komponen abiotik."),
+q("Rantai makanan biasanya dimulai dari ...",["Produsen","Pemangsa","Konsumen puncak","Manusia"],0,"Produsen seperti tumbuhan membuat makanannya sendiri."),
+q("Contoh hewan pemakan daging adalah ...",["Harimau","Sapi","Kelinci","Kambing"],0,"Harimau merupakan karnivora."),
+q("Akar tumbuhan menyerap ...",["Air dan mineral","Cahaya","Suara","Angin"],0,"Akar menyerap air dan mineral dari tanah."),
+q("Ikan umumnya hidup di ...",["Air","Gurun","Langit","Puncak gunung"],0,"Ikan hidup di lingkungan perairan."),
+q("Pengurai membantu menguraikan ...",["Sisa makhluk hidup","Cahaya","Angin","Suara"],0,"Pengurai menguraikan sisa organisme."),
+q("Menjaga lingkungan dapat dilakukan dengan ...",["Tidak membuang sampah sembarangan","Merusak tanaman","Mencemari sungai","Membakar sampah sembarangan"],0,"Menjaga kebersihan membantu ekosistem.")
+]}
+],
+"Bahasa Indonesia":[
+{name:"Memahami Bacaan",topic:"Ide pokok dan informasi",make:g=>[
+q("Ide pokok adalah ...",["Gagasan utama","Nama penulis","Jumlah halaman","Nama penerbit"],0,"Ide pokok merupakan inti pembahasan paragraf."),
+q("Kalimat tanya diakhiri tanda ...",["Tanya (?)","Titik (.)","Koma (,)","Titik dua (:)"],0,"Kalimat tanya menggunakan tanda tanya."),
+q("Lawan kata rajin adalah ...",["Malas","Tekun","Giat","Aktif"],0,"Malas merupakan antonim rajin."),
+q("Persamaan kata indah adalah ...",["Elok","Buruk","Kotor","Gelap"],0,"Elok memiliki makna mirip dengan indah."),
+q("Kata baku dari apotik adalah ...",["Apotek","Apotick","Apotiek","Apoteg"],0,"Bentuk baku menurut bahasa Indonesia adalah apotek."),
+q("Kata tanya untuk menanyakan tempat adalah ...",["Di mana","Siapa","Kapan","Mengapa"],0,"Di mana digunakan untuk menanyakan tempat."),
+q("Orang yang menulis cerita disebut ...",["Penulis","Pembaca","Pelukis","Penyanyi"],0,"Penulis adalah orang yang menghasilkan tulisan."),
+q("Paragraf terdiri atas beberapa ...",["Kalimat","Angka saja","Huruf saja","Simbol saja"],0,"Paragraf tersusun dari kalimat-kalimat."),
+q("Kalimat perintah biasanya diakhiri tanda ...",["Seru","Koma","Kurung","Petik"],0,"Tanda seru sering dipakai untuk kalimat perintah."),
+q("Judul bacaan menggambarkan ...",["Isi bacaan","Nama pembaca","Harga buku","Jumlah huruf"],0,"Judul memberi gambaran tentang isi bacaan.")
+]},
+{name:"Kosakata dan Kalimat",topic:"Bahasa dan susunan kalimat",make:g=>[
+q("Kata yang menunjukkan kegiatan adalah ...",["Berlari","Merah","Tinggi","Indah"],0,"Berlari merupakan kata kerja."),
+q("Kata sifat pada kalimat 'Bunga itu harum' adalah ...",["Harum","Bunga","Itu","Kalimat"],0,"Harum menerangkan keadaan bunga."),
+q("Kalimat yang menggunakan huruf kapital dengan benar adalah ...",["Rani pergi ke Surabaya.","rani pergi ke surabaya.","Rani Pergi ke surabaya.","rani Pergi ke Surabaya."],0,"Nama orang dan nama tempat diawali huruf kapital."),
+q("Sinonim kata gembira adalah ...",["Senang","Sedih","Marah","Takut"],0,"Gembira memiliki arti senang."),
+q("Antonim kata tinggi adalah ...",["Rendah","Besar","Panjang","Lebar"],0,"Rendah merupakan lawan kata tinggi."),
+q("Kata tanya untuk menanyakan alasan adalah ...",["Mengapa","Siapa","Di mana","Berapa"],0,"Mengapa digunakan untuk menanyakan alasan."),
+q("Kalimat berita berfungsi untuk ...",["Menyampaikan informasi","Memerintah saja","Bertanya saja","Melarang saja"],0,"Kalimat berita menyampaikan
