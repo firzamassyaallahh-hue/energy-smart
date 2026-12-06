@@ -210,7 +210,7 @@ const bank={
 }
 };
 
-let db=readDB(),activeClass=null,activeRole="",activeName="",activeTask=null,selectedSubject="Matematika",answers={};
+
 
 function readDB(){
  try{let d=JSON.parse(localStorage.getItem(KEY));return d&&Array.isArray(d.classes)?d:{classes:[]}}
