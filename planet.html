@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planet & Energi — ENERGY SMART</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f8f5;color:#193c30}
+header{background:linear-gradient(135deg,#103e30,#16865b);color:white;padding:30px 20px;border-radius:0 0 25px 25px}
+header a{color:white;text-decoration:none}
+main{max-width:850px;margin:auto;padding:20px}
+h1{font-size:30px}
+h2{color:#16734d}
+.hero{background:#e0f3e8;padding:22px;border-radius:18px;margin:20px 0}
+.sun{font-size:65px;text-align:center}
+.intro{line-height:1.7}
+.planets{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.planet{background:white;border:1px solid #e0eae3;border-radius:16px;padding:15px}
+.planet .emoji{font-size:35px}
+.planet h3{margin:8px 0;color:#176b49}
+.planet p{font-size:14px;line-height:1.6;margin-bottom:0}
+.energy{background:#fff8df;padding:20px;border-radius:18px;margin:25px 0;line-height:1.7}
+.quiz{background:white;padding:20px;border-radius:18px;margin-top:25px}
+button{border:0;background:#16865b;color:white;padding:13px 17px;border-radius:11px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
+.option{display:block;width:100%;text-align:left;margin:10px 0;background:#f0f6f2;color:#244d39;border:1px solid #dce9df}
+.option.selected{background:#d6f3e1;border:2px solid #16865b}
+#feedback{padding:14px;background:#edf7ef;border-radius:12px;margin:15px 0;line-height:1.6}
+footer{text-align:center;padding:25px;color:#71847a;font-size:13px}
+@media(max-width:450px){.planets{grid-template-columns:1fr}h1{font-size:25px}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html">← Kembali ke ENERGY SMART</a>
+<h1>☀️ Planet & Energi</h1>
+<p>Mengenal tata surya dan energi Matahari.</p>
+</header>
+
+<main>
+<section class="hero">
+<div class="sun">☀️</div>
+<h2>Mengenal Tata Surya</h2>
+<p class="intro">
+Tata surya adalah kumpulan benda langit yang terdiri
+dari Matahari sebagai pusat dan berbagai planet yang
+mengelilinginya. Matahari merupakan bintang yang
+memberikan cahaya dan panas bagi Bumi.
+</p>
+</section>
+
+<h2>🪐 Kenali 8 Planet</h2>
+<p>Setiap planet memiliki karakteristik yang berbeda!</p>
+
+<section class="planets">
+<div class="planet"><div class="emoji">🪨</div><h3>Merkurius</h3><p>Planet terdekat dari Matahari. Permukaannya berbatu dan memiliki perubahan suhu yang ekstrem.</p></div>
+<div class="planet"><div class="emoji">🟠</div><h3>Venus</h3><p>Planet terpanas di tata surya karena atmosfernya sangat tebal dan menyimpan panas.</p></div>
+<div class="planet"><div class="emoji">🌍</div><h3>Bumi</h3><p>Tempat tinggal kita. Energi Matahari membantu menjaga suhu dan mendukung kehidupan.</p></div>
+<div class="planet"><div class="emoji">🔴</div><h3>Mars</h3><p>Dikenal sebagai Planet Merah. Memiliki permukaan berbatu dan atmosfer tipis.</p></div>
+<div class="planet"><div class="emoji">🟤</div><h3>Jupiter</h3><p>Planet terbesar di tata surya dan memiliki badai raksasa yang dikenal sebagai Bintik Merah Besar.</p></div>
+<div class="planet"><div class="emoji">🪐</div><h3>Saturnus</h3><p>Terkenal karena sistem cincinnya yang indah, tersusun dari es dan batuan.</p></div>
+<div class="planet"><div class="emoji">🔵</div><h3>Uranus</h3><p>Planet raksasa es yang memiliki kemiringan sumbu rotasi sangat besar.</p></div>
+<div class="planet"><div class="emoji">🌌</div><h3>Neptunus</h3><p>Planet terjauh dari Matahari dan memiliki angin yang sangat kencang.</p></div>
+</section>
+
+<section class="energy">
+<h2>⚡ Matahari dan Energi Bumi</h2>
+<p>
+Matahari merupakan sumber energi utama bagi Bumi.
+Cahaya Matahari dapat dimanfaatkan menggunakan
+panel surya untuk menghasilkan listrik.
+</p>
+<p>
+<strong>Bagaimana cara kerjanya?</strong><br>
+1. Panel surya menerima cahaya Matahari.<br>
+2. Sel surya mengubah energi cahaya menjadi energi listrik.<br>
+3. Listrik digunakan untuk berbagai kebutuhan sehari-hari.
+</p>
+<p>
+Energi surya termasuk energi terbarukan karena
+sumbernya berasal dari Matahari yang terus memancarkan energi.
+Menggunakannya dapat membantu mengurangi penggunaan
+bahan bakar fosil.
+</p>
+</section>
+
+<section class="quiz">
+<h2>🚀 Kuis Planet & Energi</h2>
+<p>Uji pengetahuanmu! Jawab 10 pertanyaan berikut.</p>
+<div id="progress"></div>
+<h3 id="question"></h3>
+<div id="options"></div>
+<div id="feedback" hidden></div>
+<button id="next" onclick="nextQuestion()" disabled>Jawaban berikutnya →</button>
+<h3 id="result"></h3>
+</section>
+</main>
+
+<footer>
+ENERGY SMART · Learn Today, Save Tomorrow<br>
+BY FIRZHH
+</footer>
+
+<script>
+const questions=[
+["Planet tempat manusia tinggal adalah ...",["Mars","Bumi","Venus","Jupiter"],1,"Bumi adalah tempat tinggal manusia dan memiliki air cair serta kondisi yang mendukung kehidupan."],
+["Sumber energi utama bagi Bumi adalah ...",["Bulan","Mars","Matahari","Saturnus"],2,"Matahari memberikan cahaya dan panas yang sangat penting bagi Bumi."],
+["Planet terdekat dengan Matahari adalah ...",["Merkurius","Venus","Bumi","Mars"],0,"Merkurius merupakan planet pertama dalam urutan tata surya."],
+["Panel surya mengubah energi cahaya menjadi ...",["Energi suara","Energi listrik","Energi bunyi","Energi gerak"],1,"Sel surya mengubah energi cahaya Matahari menjadi energi listrik."],
+["Planet terbesar dalam tata surya adalah ...",["Bumi","Saturnus","Jupiter","Neptunus"],2,"Jupiter merupakan planet terbesar dalam tata surya."],
+["Energi Matahari termasuk energi ...",["Terbarukan","Fosil","Tidak terbarukan","Batu bara"],0,"Energi surya termasuk energi terbarukan karena sumbernya terus tersedia secara alami."],
+["Planet yang terkenal dengan cincinnya adalah ...",["Mars","Venus","Merkurius","Saturnus"],3,"Saturnus terkenal dengan sistem cincinnya yang terlihat jelas."],
+["Mengapa Matahari penting bagi Bumi?",["Memberikan cahaya dan panas","Menghasilkan batu bara","Membuat planet berhenti berputar","Menghilangkan atmosfer"],0,"Energi Matahari membantu menjaga suhu Bumi dan mendukung kehidupan."],
+["Planet yang dikenal sebagai Planet Merah adalah ...",["Jupiter","Mars","Uranus","Venus"],1,"Mars memiliki permukaan yang tampak kemerahan karena mineral besi yang teroksidasi."],
+["Salah satu manfaat energi surya adalah ...",["Menambah polusi udara","Menghabiskan batu bara","Menghasilkan listrik","Menghilangkan cahaya"],2,"Panel surya dapat menghasilkan listrik tanpa membakar bahan bakar fosil saat digunakan."]
+];
+
+let index=0,score=0,answered=false;
+
+function showQuestion(){
+answered=false;
+let q=questions[index];
+document.getElementById("progress").textContent="Pertanyaan "+(index+1)+" dari "+questions.length;
+document.getElementById("question").textContent=q[0];
+document.getElementById("feedback").hidden=true;
+document.getElementById("next").disabled=true;
+document.getElementById("next").textContent=index===questions.length-1?"Lihat hasil":"Jawaban berikutnya →";
+let box=document.getElementById("options");
+box.innerHTML="";
+q[1].forEach((option,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.textContent=String.fromCharCode(65+i)+". "+option;
+b.onclick=()=>choose(i);
+box.appendChild(b);
+});
+}
+
+function choose(i){
+if(answered)return;
+answered=true;
+let q=questions[index];
+let buttons=document.querySelectorAll(".option");
+buttons.forEach((b,n)=>{
+b.disabled=true;
+if(n===q[2])b.classList.add("selected");
+});
+if(i===q[2])score++;
+let f=document.getElementById("feedback");
+f.hidden=false;
+f.textContent=(i===q[2]?"✅ Benar! ":"❌ Belum tepat. ")+q[3];
+document.getElementById("next").disabled=false;
+}
+
+function nextQuestion(){
+if(!answered)return;
+index++;
+if(index<questions.length){
+showQuestion();
+}else{
+document.getElementById("question").textContent="🎉 Kuis selesai!";
+document.getElementById("options").innerHTML="";
+document.getElementById("progress").textContent="Hasil akhir";
+document.getElementById("feedback").hidden=false;
+document.getElementById("feedback").textContent=
+"Kamu mendapatkan "+score+" dari "+questions.length+" poin! "+
+(score>=8?"Luar biasa!":"Terus belajar dan coba lagi!");
+document.getElementById("next").textContent="Ulangi kuis";
+document.getElementById("next").disabled=false;
+document.getElementById("next").onclick=()=>{
+index=0;score=0;
+document.getElementById("next").onclick=nextQuestion;
+showQuestion();
+document.getElementById("result").textContent="";
+};
+}
+}
+showQuestion();
+</script>
+</body>
+</html>
