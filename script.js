@@ -273,3 +273,13 @@ function getFunnyAIResponse(message) {
       }
 
 
+// ===== WELCOME SCREEN ACTION =====
+
+const welcomeScreen = document.getElementById("welcomeScreen");
+const welcomeContinue = document.getElementById("welcomeContinue");
+
+if (welcomeScreen && welcomeContinue) {
+  welcomeContinue.addEventListener("click", () => {
+    welcomeScreen.classList.add("hide");
+  });
+}
