@@ -262,3 +262,118 @@ body {
     background-attachment: scroll;
   }
 }
+/* ===== ENERGY SMART WELCOME SCREEN ===== */
+
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 45, 30, 0.18);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  transition: opacity .5s ease, visibility .5s ease;
+}
+
+.welcome-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 42px 28px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 28px;
+  box-shadow: 0 25px 80px rgba(20, 65, 35, .18);
+  animation: welcomeAppear .7s ease both;
+}
+
+.welcome-icon {
+  font-size: 43px;
+  margin-bottom: 12px;
+}
+
+.welcome-label {
+  color: #398653;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+.welcome-card h1 {
+  color: #587263;
+  font-size: 22px;
+  margin: 0 0 5px;
+}
+
+.welcome-card h2 {
+  color: #183d29;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(29px, 8vw, 39px);
+  font-weight: 800;
+  margin: 0;
+}
+
+.welcome-card p {
+  color: #398653;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin: 12px 0;
+}
+
+.welcome-line {
+  width: 55px;
+  height: 3px;
+  background: #58a875;
+  border-radius: 10px;
+  margin: 20px auto;
+}
+
+.welcome-description {
+  color: #718579;
+  font-size: 13px;
+}
+
+.welcome-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 30px;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #237b45, #42a568);
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.welcome-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(35,123,69,.2);
+}
+
+@keyframes welcomeAppear {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
