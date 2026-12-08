@@ -188,5 +188,75 @@
     </article>
   </div>
   <script src="script.js"></script>
+  <!-- ENERGY SMART DECORATION -->
+<style>
+.energy-decoration {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.energy-glow {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: rgba(67, 190, 117, 0.09);
+  filter: blur(65px);
+}
+
+.energy-glow.one {
+  top: 12%;
+  left: -100px;
+}
+
+.energy-glow.two {
+  bottom: 8%;
+  right: -100px;
+}
+
+.energy-leaf {
+  position: absolute;
+  font-size: 17px;
+  opacity: 0.13;
+  animation: leafFloat 12s ease-in-out infinite;
+}
+
+.energy-leaf:nth-child(3) {
+  top: 24%;
+  right: 8%;
+}
+
+.energy-leaf:nth-child(4) {
+  top: 68%;
+  left: 7%;
+  animation-delay: -5s;
+}
+
+.energy-leaf:nth-child(5) {
+  top: 45%;
+  right: 18%;
+  animation-delay: -8s;
+}
+
+@keyframes leafFloat {
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-16px) rotate(12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .energy-leaf { animation: none; }
+}
+</style>
+
+<div class="energy-decoration" aria-hidden="true">
+  <div class="energy-glow one"></div>
+  <div class="energy-glow two"></div>
+  <span class="energy-leaf">🌿</span>
+  <span class="energy-leaf">🍃</span>
+  <span class="energy-leaf">🌱</span>
+</div>
 </body>
 </html>
