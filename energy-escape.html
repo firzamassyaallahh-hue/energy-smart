@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071c18">
+<title>Energy Escape Room | ENERGY SMART</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+--green:#70f0a7;
+--dark:#071c18;
+--panel:#112e27;
+--muted:#a5c4b4;
+}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:radial-gradient(ellipse at top,#245c48 0%,#0b2821 48%,#061511 100%);
+color:#f1fff7;
+min-height:100vh;
+}
+button{font-family:inherit}
+header{
+padding:24px 15px 15px;
+text-align:center;
+}
+.brand{
+font-size:11px;
+letter-spacing:4px;
+color:var(--green);
+font-weight:bold;
+}
+header h1{font-size:27px;margin:12px 0 7px}
+header p{font-size:13px;color:var(--muted)}
+.container{max-width:650px;margin:auto;padding:12px 16px 45px}
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin-bottom:15px;
+}
+.stat{
+background:#ffffff0d;
+border:1px solid #ffffff1c;
+padding:13px 5px;
+border-radius:15px;
+text-align:center;
+}
+.stat strong{
+display:block;
+font-size:21px;
+color:var(--green);
+margin-bottom:5px;
+}
+.stat span{font-size:10px;color:var(--muted);letter-spacing:1px}
+.room{
+background:linear-gradient(145deg,#193d32,#0d2721);
+border:1px solid #79e5a333;
+border-radius:23px;
+padding:22px 17px;
+box-shadow:0 18px 55px #0005;
+}
+.topline{
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:11px;
+color:var(--green);
+font-weight:bold;
+letter-spacing:1px;
+}
+.difficulty{
+background:#70f0a71a;
+padding:7px 10px;
+border-radius:20px;
+}
+.room-icon{
+font-size:67px;
+margin:22px 0 12px;
+text-align:center;
+filter:drop-shadow(0 8px 15px #70f0a733);
+}
+.room h2{text-align:center;font-size:22px;margin:8px 0}
+.room-desc{
+text-align:center;
+color:var(--muted);
+font-size:13px;
+line-height:1.6;
+min-height:40px;
+}
+.progress-info{
+display:flex;
+justify-content:space-between;
+font-size:11px;
+color:#b9d9c8;
+margin-top:23px;
+}
+.progress{
+height:9px;
+background:#ffffff16;
+border-radius:20px;
+overflow:hidden;
+margin:9px 0 22px;
+}
+.bar{
+height:100%;
+width:0;
+background:linear-gradient(90deg,#3bbd7c,#a4ffc3);
+border-radius:20px;
+transition:width .5s;
+}
+.question-area{
+border-top:1px solid #ffffff18;
+padding-top:20px;
+}
+.stage{
+color:var(--green);
+font-size:11px;
+font-weight:bold;
+letter-spacing:2px;
+}
+.question-area h3{
+font-size:18px;
+line-height:1.5;
+margin:12px 0 17px;
+}
+.options{display:grid;gap:10px}
+.option{
+width:100%;
+background:#ffffff0b;
+color:white;
+border:1px solid #ffffff24;
+padding:15px;
+border-radius:13px;
+text-align:left;
+font-size:14px;
+cursor:pointer;
+transition:.2s;
+}
+.option:hover:not(:disabled){
+border-color:var(--green);
+background:#70f0a714;
+transform:translateY(-2px);
+}
+.option:disabled{cursor:default}
+.option.correct{
+background:#176541;
+border-color:#70f0a7;
+}
+.option.wrong{
+background:#713b35;
+border-color:#ff998a;
+}
+.feedback{
+display:none;
+margin-top:15px;
+padding:14px;
+border-radius:13px;
+background:#ffffff0c;
+font-size:13px;
+line-height:1.6;
+}
+.feedback.show{display:block;animation:appear .3s}
+.next{
+width:100%;
+border:0;
+background:linear-gradient(90deg,#54d78d,#a1f5bd);
+color:#09251a;
+font-weight:bold;
+font-size:14px;
+padding:16px;
+border-radius:13px;
+margin-top:15px;
+cursor:pointer;
+}
+.next:disabled{opacity:.25;cursor:not-allowed}
+.secondary{
+background:#ffffff12;
+color:white;
+border:1px solid #ffffff25;
+}
+.hidden{display:none!important}
+.footer{
+text-align:center;
+color:#78998a;
+font-size:10px;
+letter-spacing:1px;
+margin-top:23px;
+}
+.finish{text-align:center}
+.finish .room-icon{font-size:80px}
+.finish h2{font-size:25px}
+.final-score{
+font-size:44px;
+font-weight:bold;
+color:var(--green);
+margin:15px;
+}
+.finish p{font-size:13px;color:var(--muted);line-height:1.7}
+@keyframes appear{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:380px){
+header h1{font-size:23px}
+.room{padding:18px 13px}
+.option{padding:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">ENERGY SMART • GAME CENTER</div>
+<h1>🔐 ENERGY ESCAPE ROOM</h1>
+<p>Think Smart. Solve Energy. Escape!</p>
+</header>
+
+<main class="container">
+
+<div class="stats">
+<div class="stat">
+<strong id="level">1/15</strong>
+<span>LEVEL</span>
+</div>
+<div class="stat">
+<strong id="score">0</strong>
+<span>YOUR SCORE</span>
+</div>
+<div class="stat">
+<strong id="correctCount">0</strong>
+<span>BENAR</span>
+</div>
+</div>
+
+<section class="room" id="game">
+
+<div class="topline">
+<span>ENERGY FACILITY</span>
+<span class="difficulty" id="difficulty">LEVEL 01</span>
+</div>
+
+<div class="room-icon" id="roomIcon">☀️</div>
+<h2 id="roomTitle">Solar Energy Room</h2>
+<p class="room-desc" id="roomDesc"></p>
+
+<div class="progress-info">
+<span>MISSION PROGRESS</span>
+<span id="progressText">0%</span>
+</div>
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="question-area">
+<div class="stage" id="stage">CHALLENGE 01</div>
+<h3 id="question"></h3>
+<div class="options" id="options"></div>
+<div class="feedback" id="feedback"></div>
+<button class="next" id="next" disabled onclick="nextQuestion()">
+NEXT LEVEL →
+</button>
+</div>
+</section>
+
+<section class="room finish hidden" id="finish">
+<div class="room-icon">🏆</div>
+<div class="brand">MISSION COMPLETED</div>
+<h2>YOU ESCAPED!</h2>
+<p>Kamu berhasil menyelesaikan seluruh 15 level ENERGY ESCAPE ROOM.</p>
+<div class="final-score" id="finalScore">0</div>
+<p id="finalMessage"></p>
+<button class="next" onclick="restart()">↻ PLAY AGAIN</button>
+<button class="next secondary" onclick="location.href='games.html'">
+BACK TO GAME CENTER
+</button>
+</section>
+
+<div class="footer">
+ENERGY SMART • LEARN TODAY, SAVE ENERGY TOMORROW
+</div>
+
+</main>
+
+<script>
+const questions=[
+{
+icon:"☀️",title:"Solar Energy Room",
+desc:"Sebuah panel surya menunggu untuk diaktifkan.",
+q:"Apa sumber energi utama yang digunakan panel surya?",
+a:["Angin","Cahaya matahari","Batu bara","Minyak bumi"],
+c:1,
+e:"Panel surya mengubah energi cahaya matahari menjadi energi listrik."
+},
+{
+icon:"🌬️",title:"Wind Energy Room",
+desc:"Turbin angin di ruangan ini berhenti berputar.",
+q:"Apa yang membuat turbin angin berputar?",
+a:["Gerakan angin","Cahaya lampu","Batu bara","Panas api"],
+c:0,
+e:"Angin memutar baling-baling turbin sehingga generator dapat menghasilkan listrik."
+},
+{
+icon:"💡",title:"Electricity Control Room",
+desc:"Atur penggunaan listrik untuk membuka pintu.",
+q:"Apa tindakan yang tepat ketika lampu tidak digunakan?",
+a:["Membiarkannya menyala","Menambah lampu","Mematikan lampu","Menyalakan semua alat"],
+c:2,
+e:"Mematikan lampu yang tidak diperlukan membantu menghemat listrik."
+},
+{
+icon:"💧",title:"Water Energy Room",
+desc:"Sebuah turbin air membutuhkan energi untuk bergerak.",
+q:"Pembangkit listrik tenaga air memanfaatkan...",
+a:["Gerakan air","Pasir","Asap","Cahaya bulan"],
+c:0,
+e:"Aliran air digunakan untuk memutar turbin pembangkit listrik."
+},
+{
+icon:"🌋",title:"Geothermal Room",
+desc:"Temukan sumber energi panas dari dalam bumi.",
+q:"Energi panas yang berasal dari dalam bumi disebut...",
+a:["Energi angin","Energi geotermal","Energi cahaya","Energi bunyi"],
+c:1,
+e:"Energi geotermal memanfaatkan panas alami dari dalam bumi."
+},
+{
+icon:"🔋",title:"Battery Storage Room",
+desc:"Aktifkan sistem penyimpanan energi.",
+q:"Apa fungsi utama baterai?",
+a:["Menyimpan energi","Membuat angin","Menghasilkan air","Menghilangkan panas"],
+c:0,
+e:"Baterai menyimpan energi untuk digunakan ketika diperlukan."
+},
+{
+icon:"🌱",title:"Renewable Energy Room",
+desc:"Pilih energi yang dapat diperbarui secara alami.",
+q:"Manakah sumber energi terbarukan?",
+a:["Batu bara","Minyak bumi","Matahari","Bensin"],
+c:2,
+e:"Matahari merupakan sumber energi terbarukan."
+},
+{
+icon:"🏠",title:"Smart Home Room",
+desc:"Sistem rumah pintar membutuhkan pengaturan yang tepat.",
+q:"Alat apa yang dapat mengatur suhu ruangan secara otomatis?",
+a:["Smart thermostat","Kursi","Lemari","Jam dinding"],
+c:0,
+e:"Smart thermostat membantu mengatur suhu ruangan secara otomatis."
+},
+{
+icon:"🔌",title:"Charger Room",
+desc:"Temukan kebiasaan penggunaan charger yang baik.",
+q:"Apa yang sebaiknya dilakukan setelah perangkat selesai diisi?",
+a:["Membiarkannya terus terpasang","Mencabut charger jika tidak digunakan","Menambah charger","Menyalakan semua lampu"],
+c:1,
+e:"Mencabut charger yang tidak digunakan merupakan kebiasaan hemat energi."
+},
+{
+icon:"🌍",title:"Climate Control Room",
+desc:"Bantu mengurangi dampak penggunaan energi terhadap lingkungan.",
+q:"Apa yang dapat membantu mengurangi emisi karbon?",
+a:["Membakar sampah","Menggunakan energi terbarukan","Membuang listrik","Menggunakan kendaraan terus"],
+c:1,
+e:"Energi terbarukan dapat membantu mengurangi emisi karbon."
+},
+{
+icon:"🚗",title:"Electric Vehicle Room",
+desc:"Aktifkan kendaraan listrik!",
+q:"Kendaraan listrik umumnya menggunakan energi yang disimpan dalam...",
+a:["Baterai","Kayu","Batu","Kertas"],
+c:0,
+e:"Baterai menyimpan energi listrik untuk menggerakkan motor kendaraan."
+},
+{
+icon:"🏭",title:"Power Plant Room",
+desc:"Cari komponen utama pembangkit listrik tenaga surya.",
+q:"Komponen apa yang mengubah cahaya matahari menjadi listrik?",
+a:["Panel surya","Kipas biasa","Pipa air","Generator diesel"],
+c:0,
+e:"Panel surya menggunakan sel fotovoltaik untuk mengubah cahaya menjadi listrik."
+},
+{
+icon:"🌳",title:"Nature Protection Room",
+desc:"Selamatkan lingkungan dengan pengetahuanmu.",
+q:"Mengapa pohon penting bagi lingkungan?",
+a:["Menghasilkan polusi","Menyerap karbon dioksida","Menghabiskan listrik","Menghasilkan plastik"],
+c:1,
+e:"Pohon menyerap karbon dioksida dan membantu menjaga keseimbangan lingkungan."
+},
+{
+icon:"⚙️",title:"Energy Transformation Room",
+desc:"Pahami perubahan bentuk energi.",
+q:"Lampu mengubah energi listrik terutama menjadi...",
+a:["Energi cahaya dan panas","Energi air","Energi angin","Energi tanah"],
+c:0,
+e:"Lampu mengubah energi listrik menjadi energi cahaya dan sebagian panas."
+},
+{
+icon:"🏆",title:"FINAL ENERGY ROOM",
+desc:"Ini tantangan terakhir. Buktikan pengetahuanmu!",
+q:"Manakah kebiasaan terbaik untuk menghemat energi?",
+a:["Membiarkan TV menyala","Menggunakan listrik seperlunya","Menyalakan AC dengan pintu terbuka","Membiarkan semua charger terpasang"],
+c:1,
+e:"Menggunakan energi seperlunya membantu menghemat sumber daya dan menjaga lingkungan."
+}
+];
+
+let current=0;
+let score=0;
+let correctCount=0;
+let locked=false;
+
+function $(id){
+return document.getElementById(id);
+}
+
+function loadQuestion(){
+const q=questions[current];
+locked=false;
+
+$("level").textContent=(current+1)+"/"+questions.length;
+$("score").textContent=score;
+$("correctCount").textContent=correctCount;
+$("difficulty").textContent="LEVEL "+String(current+1).padStart(2,"0");
+$("roomIcon").textContent=q.icon;
+$("roomTitle").textContent=q.title;
+$("roomDesc").textContent=q.desc;
+$("stage").textContent="CHALLENGE "+String(current+1).padStart(2,"0");
+$("question").textContent=q.q;
+
+const progress=Math.round(current/questions.length*100);
+$("bar").style.width=progress+"%";
+$("progressText").textContent=progress+"%";
+
+$("feedback").classList.remove("show");
+$("feedback").textContent="";
+$("next").disabled=true;
+$("next").textContent=current===questions.length-1?
+"FINISH MISSION →":"NEXT LEVEL →";
+
+const options=$("options");
+options.innerHTML="";
+
+q.a.forEach((answer,index)=>{
+const btn=document.createElement("button");
+btn.className="option";
+btn.textContent=String.fromCharCode(65+index)+". "+answer;
+btn.onclick=()=>choose(index,btn);
+options.appendChild(btn);
+});
+}
+
+function choose(index,button){
+if(locked)return;
+locked=true;
+
+const q=questions[current];
+const buttons=document.querySelectorAll(".option");
+
+buttons.forEach((b,i)=>{
+b.disabled=true;
+if(i===q.c)b.classList.add("correct");
+});
+
+if(index===q.c){
+score+=100;
+correctCount++;
+$("feedback").textContent="✅ CORRECT! "+q.e;
+}else{
+button.classList.add("wrong");
+$("feedback").textContent="❌ NOT QUITE! "+q.e;
+}
+
+$("feedback").classList.add("show");
+$("score").textContent=score;
+$("correctCount").textContent=correctCount;
+$("next").disabled=false;
+}
+
+function nextQuestion(){
+if(!locked)return;
+
+current++;
+
+if(current>=questions.length){
+finishGame();
+}else{
+loadQuestion();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+}
+
+function finishGame(){
+$("game").classList.add("hidden");
+$("finish").classList.remove("hidden");
+$("finalScore").textContent=score+"/1500";
+
+let message;
+if(correctCount===15){
+message="PERFECT! Semua jawabanmu benar. Kamu adalah Energy Master!";
+}else if(correctCount>=10){
+message="LUAR BIASA! Pengetahuan energimu sudah sangat bagus!";
+}else if(correctCount>=6){
+message="BAGUS! Terus pelajari energi dan lingkungan!";
+}else{
+message="Terus belajar! Kamu bisa mencoba lagi dan meningkatkan skormu.";
+}
+
+$("finalMessage").textContent=message;
+$("bar").style.width="100%";
+$("progressText").textContent="100%";
+$("level").textContent="15/15";
+}
+
+function restart(){
+current=0;
+score=0;
+correctCount=0;
+$("finish").classList.add("hidden");
+$("game").classList.remove("hidden");
+loadQuestion();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+loadQuestion();
+</script>
+</body>
+  </html>
+  
