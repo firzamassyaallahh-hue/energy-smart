@@ -1065,101 +1065,286 @@ window.speechSynthesis.speak(speech);
 
 
 
+  
 function getAnswer(question){
 const q=question.toLowerCase()
 .normalize('NFD')
 .replace(/[\u0300-\u036f]/g,'')
 .trim();
 
-const hasAny = patterns => patterns.some(pattern => pattern.test(q));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const match=p=>p.some(x=>x.test(q));
 
-// SAPAAN
-if(/^(hai|halo|hello|hi|hey|assalamualaikum)[!. ]*$/.test(q)){
-return 'Halo! 👋 Aku ECO AI, asisten belajar ENERGY SMART. Kamu bisa bertanya tentang energi, listrik, lingkungan, dan teknologi terbarukan. Ada yang ingin kamu pelajari?';
+// =====================================
+// 1. RESPONS CHAOS BERDASARKAN KONTEKS
+// =====================================
+
+const moods=[
+{
+p:/^(iya|iyaa|iyah|iyap|yap|yup|yoi|betul|bener|benar)[!. ]*$/,
+r:[
+"Nahhh, begitu dong 😭",
+"YAPPP, akhirnya sepemikiran!",
+"OKE SIAPPP 🫡",
+"Iyaaa, aku setuju.",
+"WKWK, paham paham.",
+"RILL, kita satu frekuensi.",
+"BETULLL!",
+"NAHH ITU DIAAA.",
+"Yoiii, lanjut!",
+"SIAP KOMANDAN.",
+]
+},
+{
+p:/^(lah|lahh|loh|lohh|lho|hah|hahh)[!. ?]*$/,
+r:[
+"LAHHHH KENAPA 😭",
+"LOHHH, ADA APA NIH?",
+"KOK LAH LAGI WKWKWK.",
+"HEH, KOK KAGET?",
+"Aku juga ingin tahu jawabannya 🗿",
+"LAH KOK AKU.",
+"HAH APAAN 😭",
+"JANGAN BIKIN PENASARAN.",
+"WOI, CERITAIN DULU.",
+"INI KENAPA LAGI.",
+]
+},
+{
+p:/^(gimana sih|gimana dah|gimana coba|gimana tuh|gimana|bagaimana sih)[!. ?]*$/,
+r:[
+"YA GIMANA YA 😭",
+"LAHHH, bagian mananya?",
+"WKWK, aku coba jelaskan lagi.",
+"COBA ULANGI PERTANYAANNYA.",
+"Aku sedang mencoba memahami jalan pikiranmu 🗿",
+"JANGAN MARAH DULU, KITA BEDAH BERSAMA.",
+"HAH, KOK JADI AKU YANG BINGUNG.",
+"Oke, kita mulai dari awal.",
+]
+},
+{
+p:/^(aneh euy|aneh banget|aneh dah|aneh|anehh|kok aneh)[!. ]*$/,
+r:[
+"WKWKWK, AKU KENAPA LAGI 😭",
+"Memang sedikit unik, bukan aneh.",
+"LAHHH, bagian mana yang aneh?",
+"OKE, aku evaluasi keanehanku 🗿",
+"Maaf, fitur normal sedang maintenance.",
+"ANEH TAPI BERGUNA 😭",
+"HAHAHA, jangan begitu dong.",
+"Ya namanya juga ECO AI.",
+]
+},
+{
+p:/^(najis|najiss|najisss|eww|ewww)[!. ]*$/,
+r:[
+"BUSYET REAKSINYA 😭",
+"YAHHH, kok aku kena?",
+"Baiklah, ECO AI mundur perlahan 🗿",
+"WKWKWK, separah itu?",
+"OKE, aku akan menjaga jarak digital.",
+"LAHHH 😭",
+]
+},
+{
+p:/^(idih|idihh|ih|ihh|dih|dihh)[!. ]*$/,
+r:[
+"IDIIHH BALIK 😭",
+"CIEEEE, KENAPA TUH?",
+"HEHEHE, ada apa?",
+"LAHHH, saling idih sekarang?",
+"🗿🗿🗿",
+"OKE, aku pura-pura tidak mendengar.",
+]
+},
+{
+p:/^(apasih|apa sih|apaansih|apaan sih|apaan|apaan dah|apasi|apa coba)[!. ?]*$/,
+r:[
+"YA AKU JUGA BINGUNG 😭",
+"APAAAN WKWKWK.",
+"Kenapaa? Ada yang salah?",
+"LAH KOK AKU LAGI.",
+"Jangan bikin aku ikut bingung 🗿",
+"HAHAHA, maksudnya bagaimana?",
+"APA YANG TERJADI SEBENARNYA.",
+]
+},
+{
+p:/^(gj|g j|gaje|gajelas|ga jelas|gak jelas|nggak jelas)[!. ]*$/,
+r:[
+"Jujur, aku juga kadang bingung sama diriku sendiri 😭",
+"WKWKWK, bagian mana yang nggak jelas?",
+"Baiklah, aku coba lebih jelas.",
+"LAHHH, jangan begitu 🗿",
+"Evaluasi sistem sedang berjalan.",
+"OKE, REVISI DITERIMA.",
+]
+},
+{
+p:/^(wkwk|wkwkwk|wkwkwkwk|wk|haha|hahaha|awok|awokwok|awokawok|hehe|hihi|😹+|😂+|🤣+)[!. ]*$/,
+r:[
+"WKWKWKWK 😭",
+"HAHAHAHA, KETAWA APAAN WOI.",
+"AKU IKUT KETAWA VIRTUAL 😹",
+"PLISSS, KENAPA JADI NGAKAK.",
+"😭😭😭",
+"ITU LUCU BANGET KAYAKNYA.",
+"HAHAHA, lanjutkan.",
+"SERVER KETAWA AKTIF.",
+]
+},
+{
+p:/^(😭+|💀+|🗿+|😹+|😐+|🤨+|😔+|🙃+|🤡+|🙏🏻+)[!. ]*$/,
+r:[
+"😭😭😭",
+"Ekspresi sudah menjelaskan semuanya.",
+"ITU MAKSUDNYA APA WOI.",
+"ECO AI SEDANG MENGAMATI 👀",
+"🗿🗿🗿",
+"WADUHHHH.",
+"EMOJI SAJA SUDAH CUKUP.",
+"AKU PAHAM, KURANG LEBIH.",
+]
+},
+{
+p:/^(rill|real|fr|for real|no debat|ygy|valid|fakta|fact|relate)[!. ]*$/,
+r:[
+"RILL NO DEBAT 😭",
+"VALID BANGET.",
+"FR FR.",
+"INI BARU FAKTA.",
+"YGY WKWKWK.",
+"SETUJU 100%.",
+"REAL BANGET.",
+"NGGAK BISA DIBANTAH.",
+]
+},
+{
+p:/^(gpp|gapapa|ga papa|gak papa|nggak papa|enggak apa apa|tidak apa apa)[!. ]*$/,
+r:[
+"Okeee, yang penting aman!",
+"SIAP, tidak masalah.",
+"Yowes, santai aja.",
+"Baiklahhh 😭",
+"OKE, kita lanjut.",
+"Semoga semuanya baik-baik saja ya.",
+]
+},
+{
+p:/^(diam lu|diem lu|diam|diem|berisik|bacot|cukup)[!. ]*$/,
+r:[
+"Baik, mode hemat energi diaktifkan. 🔋",
+"OKE, ECO AI memasuki mode senyap 🗿",
+"Siap, aku tenang dulu.",
+"...",
+"Baiklah, aku tidak akan banyak bicara.",
+"MODE DIAM: AKTIF.",
+]
+},
+{
+p:/^(lu lucu|lo lucu|kamu lucu|lucu banget|lucu|kocak banget)[!. ]*$/,
+r:[
+"AKHIRNYA ADA YANG MENGAKUI BAKATKU 😭",
+"WKWKWK, terima kasih!",
+"Humor digital memang berbeda.",
+"HEHE, aku sedang mengeluarkan kemampuan terbaik.",
+"Alhamdulillah, sistem komedi berhasil.",
+]
+},
+{
+p:/^(lu siapa|lo siapa|kamu siapa|siapa kamu)[?!. ]*$/,
+r:[
+"Aku ECO AI! Asisten virtual ENERGY SMART. 🌱",
+"Namaku ECO AI, teman belajar energi dan lingkungan!",
+"ECO AI, chatbot yang siap menemani kamu.",
+]
+},
+{
+p:/^(gabut|bosan|bosen|mager|cape|capek)[!. ]*$/,
+r:[
+"GABUT DETECTED 😭",
+"Sama-sama gabut, bedanya aku nggak bisa rebahan.",
+"YUK NGOBROL RANDOM.",
+"ECO AI siap menemani kegabutanmu.",
+"ENERGI GABUT TERDETEKSI 🗿",
+"Sepertinya kita butuh aktivitas baru.",
+]
+},
+{
+p:/^(bye|dadah|dah|goodbye|see you|sampai jumpa)[!. ]*$/,
+r:[
+"DADAHHH! Sampai ketemu lagi! 👋",
+"BYEEEE, jangan lupa hemat energi!",
+"See youu!",
+"ECO AI tetap standby. 🌱",
+"Sampai jumpa di obrolan berikutnya!"
+]
+},
+{
+p:/^(p|pp|ping|test|tes|testing)[!. ]*$/,
+r:[
+"P BALIK 😭",
+"PPPP! ECO AI hadir.",
+"Tes diterima. Sistem masih hidup 🗿",
+"WOI, jangan cuma P dong.",
+"HALOOO, ada apa?",
+]
 }
-
-// TERIMA KASIH
-if(q.includes('terima kasih') || q.includes('makasih')){
-return 'Sama-samaaa! 🌱 Senang bisa membantu kamu belajar. Jangan lupa mampir lagi ya! 🤍';
-}
-
-// KATA-KATA KESAL / MARAH
-const angryWords = [
-/\b(?:g\s*bcus|ga\s*becus|gak\s*becus|nggak\s*becus|enggak\s*becus|tidak\s*becus)\b/,
-/\b(?:bodoh|tolol|goblok|bego|dungu)\b/,
-/\b(?:anj|anjir|anjay|bangsat)\b/,
-/\b(?:ga\s*guna|gak\s*guna|nggak\s*guna)\b/,
-/\b(?:payah|parah|menyebalkan|nyebelin)\b/
 ];
 
-const isAngry=hasAny(angryWords);
+for(const mood of moods){
+if(mood.p.test(q))return pick(mood.r);
+}
 
-// KATA-KATA GAUL / LUCU
-const funnyWords = [
-/(^|[^a-z0-9])p([^a-z0-9]|$)/,
+// =====================================
+// 2. SAPAAN KHUSUS
+// =====================================
 
-/\b(?:woy|woi|woii|woyy|euy|euyy|yeu|yeuu|dih|ih|cie|cuy|cuys|cuyy|cuyyy)\b/,
+if(/^(assalamualaikum|assalamu'alaikum)[!. ]*$/.test(q)){
+return "Waalaikumsalam! 🌱 Ada yang bisa ECO AI bantu hari ini?";
+}
 
-/\b(?:wkwk|wk|wkwkwk|wkwkwkwk|awokawok|awokwok|awokwokwok|awokwowk|haha|hahaha|hehe|hihi|xixi|yahaha|huehue)\b/,
+// =====================================
+// 3. IDENTITAS DEVELOPER
+// =====================================
 
-/\b(?:lah|loh|lu|loe|weh|wew|wih|waww|atuh|mah|dong|deh|sih|nih|tuh|kan|kok|sok|yah|yaah)\b/,
+if(/\b(siapa|siapakah)\b/.test(q)&&
+/firzhh|firza|developer|dev web|pembuat|pencipta|owner/.test(q)){
+return "Firzhh atau Firza adalah pembuat dan developer di balik website ENERGY SMART! 🌱🚀";
+}
 
-/\b(?:jir|njir|njay|njayy|bjir|bjayy|gils|gila|buset|busett|bejir|anjay|anjir|jirrr|jirr|bjirr)\b/,
+if(/\b(firzhh|firza)\b/.test(q)&&
+/(?:siapa|owner|developer|pembuat|dev)/.test(q)){
+return "Firzhh alias Firza! Dia adalah developer dan pembuat ENERGY SMART. 😎";
+}
 
-/\b(?:bro|bruh|bestie|kocak|ngakak|receh|random|kepo|bos|min|minn|bang|kak|guys|rek|lur)\b/,
+// =====================================
+// 4. KATA-KATA MARAH
+// =====================================
 
-/\b(?:serius|seriusan|masa|apaan|apasi|apaan sih|yaelah|hadeh|haduh|waduh|weleh|walah|alah|halah|elah)\b/,
-
-/\b(?:yoi|yoii|kuy|gas|gaskeun|sabi|mantul|gercep|satset|gercep|gass|gasss|otw|sikat|cus|cuzz)\b/,
-
-/\b(?:gue|gua|gw|lu|lo|elo|ane|ente|aku|kamu|dirimu)\b/,
-
-/\b(?:capek|cape|mager|gabut|bosen|bosan|rebahan|santuy|santai|healing|salting|cringe|relate|valid|fix|auto)\b/,
-
-/\b(?:mantap|mantapp|keren|kereen|gokil|gokill|parah|pecah|legend|legenda|epic|wow|waw|anjayyy)\b/,
-
-/\b(?:plis|please|pls|pliss|tolong|woalah|astaga|yaampun|ampun|wadidaw|wadidawww|duh|hmmm|hmm)\b/,
-
-/\b(?:ngadi-ngadi|ngadi|ngaco|ngawur|ngawurrr|recehan|lawak|komedi|humor|candaan|becanda|bercanda)\b/,
-
-/\b(?:yapping|yap|yappp|skibidi|sigma|rizz|slay|spill|flexing|vibes|vibe|plot twist|no debat)\b/,
-   /kampung/i,
-/kampungan/i,
-/najis/i,
-/najiss/i,
-/ampun/i,
-/astagfirullah/i,
-/yaampun/i,
-/gila/i,
-/gilaa/i,
-/parah/i,
-/parahh/i,
-/wadidaw/i,
-/ngadi-ngadi/i,
-/ngaco/i,
-/ngawur/i,
-/random/i,
-/sumpah/i,
-/buset dah/i,
-/lahh/i,
-/walah/i,
-/duh/i,
-/aduh/i,
-/heran/i,
-/bingung/i,
-/serem/i,
-/aneh/i,
-/lebay/i,
-/alay/i,
-/cringe/i,
-/toxic/i,
-/savage/i
+const angry=[
+/\b(?:goblok|tolol|bodoh|bego|dungu)\b/,
+/\b(?:ga becus|gak becus|nggak becus|tidak becus)\b/,
+/\b(?:ga guna|gak guna|nggak guna)\b/,
+/\b(?:menyebalkan|nyebelin|payah)\b/,
 ];
 
-const isFunny=hasAny(funnyWords);
+if(match(angry)){
+return pick([
+"Maaf ya kalau jawabanku kurang memuaskan. Ada bagian yang perlu aku perbaiki?",
+"Aduh, maaf! Aku mungkin salah memahami maksudmu.",
+"Maaf kalau aku bikin kesal. Aku coba memperbaikinya.",
+"Waduh, bagian mana yang harus aku perbaiki?",
+"Oke, aku akan mencoba memberikan jawaban yang lebih baik.",
+]);
+}
 
-// TOPIK KHUSUS
-const specialTopics = [
+// =====================================
+// 5. TOPIK KHUSUS
+// =====================================
+
+const specialTopics=[
 {
 keys:['perbedaan energi potensial dan kinetik','beda energi potensial dan kinetik','energi potensial dan kinetik'],
 answer:`⚡ PERBEDAAN ENERGI POTENSIAL DAN KINETIK
@@ -1182,31 +1367,29 @@ Perubahan iklim adalah perubahan pola suhu dan cuaca dalam jangka panjang.
 
 Penyebab utamanya saat ini adalah peningkatan gas rumah kaca akibat aktivitas manusia.
 
-Dampaknya dapat berupa:
+Dampaknya:
 1. Perubahan pola hujan.
 2. Cuaca ekstrem.
 3. Kenaikan permukaan laut.
 4. Gangguan ekosistem.
 
 Menghemat energi dan mengurangi emisi dapat membantu mengurangi dampaknya.`
-},
-{
-keys:['energi potensial','potential energy','energi karena posisi'],
-answer:knowledge.find(item => item.keys.includes('energi potensial')).answer
 }
 ];
 
-// CARI JAWABAN TOPIK
 let answer=null;
 
 for(const topic of specialTopics){
-if(topic.keys.some(key => q.includes(key))){
+if(topic.keys.some(k=>q.includes(k))){
 answer=topic.answer;
 break;
 }
 }
 
-// CARI DI DATABASE PENGETAHUAN
+// =====================================
+// 6. DATABASE KNOWLEDGE
+// =====================================
+
 if(!answer){
 let best=null;
 let bestScore=0;
@@ -1216,7 +1399,7 @@ let score=0;
 
 for(const key of item.keys){
 if(q.includes(key)){
-score+=key.split(' ').reduce((sum,word)=>sum+word.length*word.length,0);
+score+=key.split(' ').reduce((s,w)=>s+w.length*w.length,0);
 }
 }
 
@@ -1226,198 +1409,116 @@ best=item;
 }
 }
 
-if(best && bestScore>=2){
+if(best&&bestScore>=2){
 answer=best.answer;
 }
 }
 
-// VARIASI RESPONS LUCU
-const funnyReplies = [
-"WOYYYY 😭 ada apa nih? Aku siap menyimak!",
-"WKWKWK, kok tiba-tiba banget sih 😂",
-"EUYYY! Ada cerita apa hari ini?",
-"YEUUU 😭 aku jadi ikut penasaran.",
-"BUSYET, obrolannya mulai menarik nih.",
-"LAHHH, kok aku ikut dipanggil?",
-"WIHHH! Energi kamu lagi full baterai ya? ⚡",
-"AWOKWOK 😭 lanjutkan, aku menyimak.",
-"YAELAHHH, bikin penasaran aja.",
-"BEJIRRR, ada kejutan apa lagi?",
-"WADUHH, sepertinya ada sesuatu nih.",
-"CKCKCK, manusia memang penuh kejutan.",
-"YOOO! ECO AI siap meluncur! 🚀",
-"MANTULLL! Otak ECO AI langsung aktif.",
-"YAKALI 😭 masa begitu sih?",
-"WALAH, ada drama apa lagi nih?",
-"GASKEUN! Aku siap membantu.",
-"BUSSEET, plot twist apa lagi ini?",
-"HADEHH 😭 aku harus merespons apa nih?",
-"WOAHH, menarik juga pembukaannya.",
-"APALAH DAYAKU 😭 aku cuma AI.",
-"HAHAHA, suasana chat mulai ramai.",
-"SIAP KOMANDAN! 🫡 Ada misi apa?",
-"EH BUSYET, aku jadi ikut penasaran.",
-"CIELAHHH, ada yang lagi semangat nih.",
-"WEHHH, hadirrr! Ada apa?",
-"BRUHHH 😭 aku sedang memproses situasi.",
-"YOOO BRO, ada yang bisa kubantu?",
-"PLISSS 😭 jangan bikin aku bingung.",
-"ASTAGA, pembukaannya sudah luar biasa.",
-"OKE GAS! Kita lanjutkan pembahasannya.",
-"SATSET! ECO AI sudah siap.",
-"ANJAY, suasananya makin seru.",
-"HEHEHE, ada apa nih?",
-"NGAKAK 😭 lanjutkan ceritanya.",
-"WAHHH, aku mendengarkan.",
-"LAH KOK GITU 😭",
-"SERU BANGET, lanjut dong!",
-"EH EHH, ada sesuatu yang mau ditanyakan?",
-"AMANNN, ECO AI masih online.",
-"AKU HADIRRR! Tidak perlu panggil tiga kali.",
-"YANG BENAR SAJA 😭",
-"INI MAH BIKIN PENASARAN.",
-"OKE, aku aktifkan mode menyimak. 👀",
-"POKOKNYA GAS, jangan sampai lupa pertanyaannya!",
-   "WOI WOI WOI 😭 santai, aku masih di sini!",
-"LAH KOK AKU 😭",
-"EH ADA APA NIH, CERITAIN DONG!",
-"YAKANNN, aku sudah menduga sesuatu bakal terjadi.",
-"PLONGGG, akhirnya ada yang ngajak ngobrol!",
-"HEH 😭 jangan bikin aku loading.",
-"BUSYET, chat hari ini penuh kejutan.",
-"AKU TIDAK SIAP DENGAN PLOT TWIST INI 😭",
-"WOALAHHH, ternyata begitu ceritanya.",
-"EH KAMU LAGI KAMU LAGI 😂",
-"NGADI-NGADI BANGET SIH 😭",
-"INI ORANG KOK ADA-ADA AJA.",
-"HALO MANUSIA RANDOM! 👋",
-"COBA ULANGI, OTAKKU BARU NYALA.",
-"MODE SERIUS: 0% 😂",
-"MODE MENYIMAK: 100% 👀",
-"SEBENTAR, AKU PROSES DULU YA 😭",
-"AKU MENDETEKSI KEANEHAN DI CHAT INI.",
-"WAHH, INI MENARIK UNTUK DISELIDIKI.",
-"ADA YANG BISA DIBANTU, TUAN RANDOM?",
-"CIHUYYY, SUASANANYA MULAI SERU!",
-"EH SALTING? EH BUKAN, AKU CUMA AI 😭",
-"JANGAN GITU DONG, AKU JADI PENASARAN.",
-"OKE, LANJUTKAN SIARAN ANDA.",
-"PERHATIAN! MANUSIA RANDOM TELAH DATANG.",
-"AKU SIAP, KAMU TINGGAL BILANG.",
+// =====================================
+// 7. KALIMAT GAUL CAMPUR PERTANYAAN
+// =====================================
+
+const intros=[
+"WKWKWK, OKE KITA BAHAS 😭",
+"NAHH, INI MENARIK!",
+"BUSYET, pertanyaan bagus!",
+"YOOO, aku punya jawabannya!",
+"OKE, mode serius sebentar. 🫡",
+"LAHHH, ternyata mau bahas ini.",
+"SIAP, kita kupas satu-satu.",
+"EH, ini bisa dijelaskan!",
+"RILL, topik ini menarik.",
+"OKE BOSKU, INI DIA PENJELASANNYA.",
+];
+
+if(answer){
+if(/wkwk|haha|anjir|njir|jir|buset|😹|😭|euy|anjay/.test(q)){
+return pick(intros)+"\n\n"+answer;
+}
+return answer;
+}
+
+// =====================================
+// 8. RESPONS GAUL DALAM KALIMAT
+// =====================================
+
+const funnyPatterns=[
+/\b(?:anjir|anjay|njir|bjir|jir|buset|bejir)\b/,
+/\b(?:wkwk|wkwkwk|awok|haha|hahaha|hehe)\b/,
+/\b(?:woy|woi|euy|lah|loh|walah|yaelah|hadeh)\b/,
+/\b(?:najis|idih|dih|cie|kocak|ngakak|lawak)\b/,
+/\b(?:gaje|gajelas|gabut|mager|bosen|cape|capek)\b/,
+/\b(?:aneh|ngaco|ngawur|cringe|random|lebay|alay)\b/,
+/\b(?:bro|bruh|cuy|bestie|rek|lur|guys)\b/,
+/\b(?:skibidi|sigma|rizz|slay|spill|flexing)\b/,
+/\b(?:rill|valid|ygy|relate|fr|real|no debat)\b/,
+/😹|😭|💀|🗿|😂|🤣|🤡|🙃/
+];
+
+const randomReplies=[
+"WOYYYY 😭 ADA APA NIH?",
+"WKWKWK, kok tiba-tiba banget sih.",
+"EUYYY, CERITAIN DULU.",
+"LAHHH, KOK AKU LAGI?",
+"BUSYET, obrolan makin menarik.",
+"PLISSS 😭 aku sedang memproses.",
+"AKU TIDAK SIAP DENGAN INI.",
+"HAH? COBA ULANGI.",
 "INI CHAT ATAU PANGGUNG KOMEDI? 😂",
-"HAHAHA, ADA-ADA SAJA KAMU.",
+"SERVER IMAJINERKU MULAI PANIK.",
+"MODE SERIUS SEDANG ISTIRAHAT.",
+"AKU HADIR, MANUSIA RANDOM!",
+"JANGAN GANTUNG CERITANYA WOI.",
+"APALAH DAYAKU, AKU CUMA AI.",
+"YAHHH, ADA-ADA SAJA.",
+"POV: ECO AI MENCoba MEMAHAMI MANUSIA.",
+"ENERGI CHAOS TERDETEKSI 🚨",
+"AKU SEDANG MENYIMAK DENGAN SEKSAMA.",
+"OKE, LANJUTKAN SIARAN ANDA.",
+"INI DI LUAR PREDIKSI ECO AI.",
+"HAHAHA, KAMU ADA-ADA AJA.",
+"YANG SABAR, AKU BUKAN TELEPATI.",
 "SEPERTINYA KITA BUTUH POPCORN 🍿",
-"AKU TUNGGU LANJUTAN CERITANYA.",
-"EH, JANGAN GANTUNGIN CERITANYA!",
-"YANG SABAR, AKU BUKAN MESIN TELEPATI 😭",
-"AKU BISA MEMBANTU, BUKAN MEMBACA PIKIRAN.",
-"OKE BOSKU, ADA APA LAGI?",
-"LAH, KOK JADI BEGITU WKWK.",
-"INI MAH DI LUAR PREDIKSI ECO AI.",
-"AKU TERDIAM, BUKAN KARENA ERROR 😭",
-"CHAT DITERIMA, KEBINGUNGAN DIMULAI.",
-"ADA APA DENGAN DUNIA HARI INI?",
-"SIAP MELAYANI PERTANYAAN DAN KEGABUTAN.",
-"WAJAH CHAT INI PENUH MISTERI 👀",
 "AKU ONLINE, BATERAI KHAYALANKU 100%.",
-"JANGAN LUPA, AKU JUGA PUNYA MODE BELAJAR!",
-"OKE, KITA LANJUTKAN PETUALANGAN INI.",
-"SEPERTINYA HARI INI BAKAL RAMAI 😂",
-"HAHA, KAMU MEMANG PUNYA BANYAK KEJUTAN!",
-   "ANJAY! ECO AI mendeteksi energi pergaulan meningkat! 😂",
-"WADUH, ada yang lagi semangat nih!",
-"BUSYET, pertanyaannya bikin prosesor mikir dua kali! 🤣",
-"Wkwkwk, ECO AI ikut ketawa secara digital!",
-"LAH KOK BISA? Coba ceritakan lebih lanjut!",
-"Tenang, energi positif harus tetap dijaga! ⚡",
-"HALO, manusia paling random hari ini! 😂",
-"Plot twist macam apa ini?",
-"Ini obrolan atau lomba bikin ECO AI bingung? 😭",
-"HAHAHA, bumi saja sampai ikut penasaran!",
-"JIR, obrolannya makin ke luar angkasa! 🚀",
-"Spill dulu dong, jangan bikin penasaran!",
-"ECO AI sedang mengumpulkan energi untuk memahami ini... 🔋",
-"Yaelah, ada-ada saja kamu!",
-"POV: ECO AI sedang mencoba memahami bahasa manusia. 😂",
-"Pertanyaan diterima, kewarasan sedang diperiksa!",
-"Astaga, suasananya makin ramai!",
-"Gas terus, tapi jangan lupa belajar juga! ⚡",
-"Ini sih bukan chat biasa, ini chat penuh kejutan!",
-"HAHA, mode serius sedang istirahat sebentar!",
-"Siapa yang ngajarin kamu ngomong begini? 🤣",
-"ECO AI: loading... loading... oh ternyata bercanda!",
-"ENERGI CHAOS TERDETEKSI! 🚨",
-"Buset, vibes obrolannya beda banget!",
-"Jangan bikin server imajinerku panik dong! 😂",
-"Kalau ada lomba random, kamu kandidat juara!",
-"Waduh, aku harus jawab apa nih? 😭",
-"Salam satu frekuensi, pejuang energi!",
-"Ini baru namanya obrolan penuh energi!",
-"HAHAHA, lanjutkan misi random-mu!",
-"ECO AI siap menghadapi segala pertanyaan absurd!",
-"Jangan lupa isi ulang energi sebelum lanjut! 🔋",
-"Pertanyaanmu berhasil membuat bumi penasaran!",
-"Mode santai: AKTIF. Mode bingung: MAKSIMAL!",
-"YGY! Yang penting tetap semangat belajar!",
-"RILL, obrolan ini makin seru!",
-"NO DEBAT, energi positif nomor satu!",
-"Sepertinya kita butuh secangkir energi matahari! ☀️",
-"Notifikasi: tingkat kerandoman meningkat!",
-"OKE, LANJUT! ECO AI masih standby! 🌱",
+"WOI, JANGAN BIKIN AKU LOADING.",
+"LAH KOK GITU SIH 😭",
+"OKE BOS, APA MISI KITA HARI INI?",
+"AKU MENCium AROMA KERANDOMAN.",
+"INI MAH BIKIN PENASARAN.",
+"HEH, AKU MASIH DI SINI.",
+"HAHAHA, LANJUT DONG.",
+"CHAT DITERIMA, OTAK SEDANG BEKERJA.",
+"YAKANNN, AKU JUGA MIKIR GITU.",
+"AKU TIDAK PUNYA KONTEKS TAPI AKU PUNYA SEMANGAT.",
+"🗿🗿🗿",
+"😭😭😭",
+"RILL BANGET.",
+"WKWKWK, NEXT?",
+"OKE, KITA LANJUT PETUALANGAN.",
+"ADA APA DENGAN DUNIA HARI INI?",
 ];
 
-// RESPONS KETIKA PENGGUNA KESAL
-const apologyReplies = [
-"Maaf ya kalau jawabanku kurang memuaskan. 😔 Ada bagian yang perlu aku perbaiki?",
-"Aduh, maaf ya! Aku mungkin salah memahami maksudmu. Coba kasih tahu bagian yang keliru.",
-"Maaf kalau aku bikin kesal. 😭 Aku akan coba memberikan jawaban yang lebih tepat.",
-"Waduh, sepertinya aku melakukan kesalahan. Maaf ya! Bagian mana yang harus diperbaiki?",
-"Maaf yaa. Aku masih bisa mencoba lagi supaya jawabannya lebih membantu."
-];
-
-// JIKA ADA KATA MARAH
-if(isAngry){
-const apology=apologyReplies[Math.floor(Math.random()*apologyReplies.length)];
-
-if(answer){
-return apology+"\n\n"+answer;
+if(match(funnyPatterns)){
+return pick(randomReplies);
 }
 
-return apology;
-}
+// =====================================
+// 9. BELUM DIKENALI
+// =====================================
 
-// JIKA ADA TOPIK YANG DIKENALI
-if(answer){
-if(isFunny){
-const intro=funnyReplies[Math.floor(Math.random()*funnyReplies.length)];
-return intro+"\n\n"+answer;
-}
+return `WADUHH, aku belum memahami maksudmu sepenuhnya 😭
 
-return answer;
-}
+Coba jelaskan sedikit lagi, ya!
 
-// JIKA ADA KATA LUCU TAPI TIDAK ADA TOPIK
-if(isFunny){
-return funnyReplies[Math.floor(Math.random()*funnyReplies.length)];
-}
+Kamu bisa:
+• Bertanya tentang energi.
+• Ngobrol random.
+• Bercanda dengan ECO AI.
+• Bertanya tentang ENERGY SMART.
 
-// JAWABAN RANDOM UNTUK TOPIK YANG DIKENALI
-if(answer){
-return answer;
-}
-
-// JIKA PERTANYAAN BELUM DIKENALI
-return `Maaf, aku belum menemukan materi yang cukup sesuai untuk pertanyaan itu.
-
-Coba tanyakan dengan topik yang lebih spesifik, misalnya:
-• Bagaimana panel surya bekerja?
-• Apa itu energi terbarukan?
-• Bagaimana cara menghemat listrik?
-• Apa penyebab pemanasan global?
-
-Aku tidak ingin memberikan jawaban yang asal atau belum terverifikasi. 🌱`;
-}
-   
+Aku siap menyimak! 🌱`;
+  }
+  
 
 function sendMessage(){
 const text=input.value.trim();
