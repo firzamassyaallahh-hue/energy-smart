@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f8f3">
+<title>Group Quiz Battle | ENERGY SMART</title>
+<style>
+*{box-sizing:border-box}
+:root{--green:#168653;--dark:#173c2b;--bg:#f2f8f4;--muted:#718278;--line:#e2ece5}
+body{margin:0;background:var(--bg);color:var(--dark);font-family:Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:17px 5%;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;font-size:17px;letter-spacing:.5px}.brand span{color:var(--green)}
+.back{color:var(--green);text-decoration:none;font-size:13px;font-weight:bold}
+main{max-width:850px;margin:28px auto;padding:0 16px 45px}
+.hero{background:linear-gradient(135deg,#164b35,#168653);color:white;border-radius:24px;padding:27px;position:relative;overflow:hidden}
+.hero:after{content:"⚡";position:absolute;right:20px;top:8px;font-size:100px;opacity:.12}
+.eyebrow{font-size:11px;letter-spacing:2px;font-weight:bold;opacity:.8}
+h1{font-size:30px;margin:12px 0 8px}.hero p{line-height:1.6;font-size:14px;max-width:540px;margin:0;opacity:.9}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px;box-shadow:0 8px 30px #163c2b0a}
+h2{font-size:19px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.group{border:1px solid var(--line);background:#fbfdfb;border-radius:15px;padding:17px;text-align:left;color:var(--dark);transition:.2s}
+.group:hover{border-color:var(--green);transform:translateY(-2px);background:#f2faf5}
+.group strong{display:block;font-size:16px;margin:7px 0}.group small{color:var(--muted)}
+.gicon{font-size:25px}
+.primary{border:0;background:var(--green);color:white;border-radius:12px;padding:14px 19px;font-weight:bold;width:100%;margin-top:17px}
+.primary:disabled{opacity:.4;cursor:not-allowed}
+.secondary{border:1px solid var(--line);background:white;color:var(--dark);border-radius:11px;padding:11px 15px;font-weight:bold}
+.hidden{display:none!important}
+.progressrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-weight:bold}
+.track{height:8px;background:#edf3ef;border-radius:20px;margin:12px 0 20px;overflow:hidden}
+.bar{height:100%;background:var(--green);width:0;transition:.3s}
+.tag{display:inline-block;background:#eaf6ee;color:#16764a;border-radius:20px;padding:7px 11px;font-size:11px;font-weight:bold}
+.question{font-size:20px;line-height:1.5;margin:15px 0 18px}
+.options{display:grid;gap:10px}
+.option{border:1px solid var(--line);background:#fff;border-radius:13px;padding:14px;text-align:left;color:var(--dark);line-height:1.45}
+.option:hover{border-color:#80b99a;background:#f7fcf8}
+.option.selected{border:2px solid var(--green);background:#eff9f2;padding:13px}
+.option:disabled{cursor:default}
+.letter{display:inline-flex;width:27px;height:27px;border-radius:8px;background:#edf4ef;align-items:center;justify-content:center;font-weight:bold;color:var(--green);margin-right:9px}
+.feedback{border-radius:13px;padding:15px;margin-top:16px;line-height:1.6;font-size:13px}
+.correct{background:#eaf8ef;border:1px solid #bce4ca}.wrong{background:#fff4e9;border:1px solid #f0d5b7}
+.actions{display:flex;gap:10px;margin-top:15px}.actions button{flex:1}
+.scorebig{font-size:48px;font-weight:900;color:var(--green);margin:12px 0}
+.review{border-bottom:1px solid var(--line);padding:14px 0;font-size:13px;line-height:1.6}
+.review:last-child{border:0}
+.leaderrow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.leaderrow:last-child{border:0}
+.footer{text-align:center;color:#8b9b90;font-size:11px;padding:25px}
+@media(min-width:650px){.groups{grid-template-columns:repeat(5,1fr)}.group{padding:15px 10px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand">🌱 ENERGY <span>SMART</span></div>
+ <a class="back" href="games.html">← Game Center</a>
+</header>
+
+<main>
+ <section class="hero">
+  <div class="eyebrow">ENERGY SMART • TEAM CHALLENGE</div>
+  <h1>Group Quiz Battle ⚡</h1>
+  <p>Bukan sekadar kuis biasa. Diskusikan strategi, pecahkan masalah, dan buktikan kelompok mana yang paling cerdas dalam mengelola energi!</p>
+ </section>
+
+ <section id="home" class="panel">
+  <h2>Pilih kelompok kalian</h2>
+  <p class="muted">Satu HP untuk satu kelompok. Baca soal bersama, diskusikan jawabannya, lalu tentukan pilihan kelompok.</p>
+  <div class="groups" id="groupList"></div>
+  <div style="margin-top:20px">
+   <h2>🏆 Papan Skor</h2>
+   <p class="muted">Skor terbaik setiap kelompok di perangkat ini.</p>
+   <div id="leaderboard"></div>
+  </div>
+ </section>
+
+ <section id="quiz" class="panel hidden">
+  <div class="progressrow">
+   <span id="groupLabel">KELOMPOK</span>
+   <span id="counter">SOAL 1 / 20</span>
+  </div>
+  <div class="track"><div class="bar" id="bar"></div></div>
+  <span class="tag">🧠 DISKUSI KELOMPOK</span>
+  <div class="question" id="question"></div>
+  <div class="muted" style="margin-bottom:13px">Diskusikan dahulu. Pilih satu jawaban yang paling tepat menurut kelompok kalian.</div>
+  <div class="options" id="options"></div>
+  <div id="feedback" class="hidden"></div>
+  <button id="submit" class="primary" disabled onclick="submitAnswer()">KUNCI JAWABAN</button>
+  <div class="actions">
+   <button class="secondary" onclick="goHome()">Keluar ke menu</button>
+   <button id="next" class="primary hidden" style="margin:0" onclick="nextQuestion()">Soal berikutnya →</button>
+  </div>
+ </section>
+
+ <section id="result" class="panel hidden">
+  <div class="tag">🏁 CHALLENGE SELESAI</div>
+  <h2 id="resultTitle" style="margin-top:16px">Hasil Kelompok</h2>
+  <div class="scorebig" id="finalScore">0 / 100</div>
+  <p class="muted" id="resultText"></p>
+  <div style="background:#f0f8f2;border-radius:14px;padding:15px;margin-top:17px">
+   <b>📊 Evaluasi kelompok</b>
+   <p class="muted" id="evaluation"></p>
+  </div>
+  <h2 style="margin-top:25px">Pembahasan jawaban</h2>
+  <div id="reviewList"></div>
+  <button class="primary" onclick="goHome()">Kembali ke pilihan kelompok</button>
+ </section>
+</main>
+<div class="footer">ENERGY SMART • LEARN TODAY, SAVE ENERGY TOMORROW</div>
+
+<script>
+const quizData = {
+1:[
+["Sekolah memiliki 4 kelas. AC sering menyala saat kelas kosong. Anggaran listrik terbatas. Kebijakan paling efektif adalah ...",["Mematikan AC hanya saat jam pulang","Membuat jadwal penggunaan AC dan petugas pengecekan setiap pergantian kelas","Mengatur semua AC ke suhu paling rendah","Membiarkan AC menyala agar tidak sering dinyalakan ulang"],1,"Jadwal dan petugas memastikan AC hanya digunakan saat diperlukan tanpa mengganggu kegiatan belajar."],
+["Tagihan listrik naik 25%, padahal jumlah alat elektronik tetap. Langkah investigasi pertama yang paling masuk akal adalah ...",["Langsung membeli panel surya","Mengganti seluruh lampu","Mencatat pola pemakaian dan memeriksa alat yang menyala di luar jam sekolah","Mengurangi waktu istirahat"],2,"Data pemakaian membantu menemukan penyebab kenaikan sebelum sekolah mengeluarkan biaya."],
+["Sebuah lampu 20 watt menyala 10 jam per hari. Jika digunakan 30 hari, energi yang dipakai adalah ...",["0,6 kWh","6 kWh","60 kWh","600 kWh"],1,"20 watt × 10 jam × 30 hari = 6.000 Wh atau 6 kWh."],
+["Dua ruang membutuhkan penerangan. Ruang A mendapat cahaya matahari cukup, ruang B gelap. Strategi terbaik adalah ...",["Menyalakan semua lampu sepanjang hari","Mematikan semua lampu","Menggunakan cahaya alami di A dan lampu seperlunya di B","Menutup jendela agar suhu stabil"],2,"Pemanfaatan cahaya alami mengurangi kebutuhan listrik tanpa mengorbankan kenyamanan."],
+["Sekolah ingin memasang panel surya, tetapi atap sering tertutup bayangan pohon. Apa yang sebaiknya dilakukan dahulu?",["Memasang panel sebanyak mungkin","Menganalisis area atap yang paling sedikit terkena bayangan","Menebang semua pohon","Memasang panel di dalam ruangan"],1,"Lokasi dan paparan matahari perlu dianalisis agar panel bekerja efektif."],
+["Kipas angin dan AC digunakan bersamaan di ruangan kecil. Cara menghemat energi yang tetap menjaga kenyamanan adalah ...",["Menyalakan keduanya pada tingkat maksimum","Mencoba kipas lebih dahulu dan menggunakan AC jika memang diperlukan","Membiarkan pintu terbuka saat AC menyala","Menyalakan AC ketika ruangan kosong"],1,"Kipas dapat membantu sirkulasi udara sehingga penggunaan AC bisa dikurangi sesuai kondisi."],
+["Sekolah memiliki dana untuk mengganti 10 lampu. Pilihan paling bijak adalah ...",["Lampu pijar termurah tanpa menghitung pemakaian","Lampu LED hemat energi dengan daya sesuai kebutuhan","Lampu paling terang yang tersedia","Tidak mengganti lampu rusak"],1,"LED umumnya lebih efisien dan tahan lama, sehingga biaya pemakaian jangka panjang dapat turun."],
+["Satu komputer 100 watt digunakan 5 jam setiap hari selama 20 hari. Energinya adalah ...",["1 kWh","10 kWh","100 kWh","1.000 kWh"],1,"100 W × 5 × 20 = 10.000 Wh = 10 kWh."],
+["Sekolah ingin mengurangi sampah sekaligus energi. Kebiasaan yang paling tepat adalah ...",["Mencetak semua materi dua kali","Menggunakan dokumen digital bila memungkinkan dan mencetak seperlunya","Mengganti kertas dengan plastik sekali pakai","Membuang kertas yang masih kosong"],1,"Mengurangi pencetakan menghemat bahan, proses produksi, dan energi distribusi."],
+["Pada siang hari, ruang kelas terasa panas karena sinar matahari langsung. Solusi hemat energi yang baik adalah ...",["Menyalakan AC dengan pintu terbuka","Menggunakan tirai atau peneduh dan memperbaiki ventilasi","Menutup seluruh ventilasi permanen","Menyalakan semua kipas dan AC"],1,"Peneduh mengurangi panas masuk, sementara ventilasi membantu kenyamanan tanpa selalu bergantung pada AC."],
+["Sebuah alat berdaya 500 watt digunakan 2 jam. Alat lain 100 watt digunakan 8 jam. Mana yang memakai energi lebih besar?",["Alat 500 watt","Alat 100 watt","Keduanya sama","Tidak dapat dibandingkan"],2,"Keduanya memakai 1.000 Wh atau 1 kWh."],
+["Panel surya menghasilkan listrik paling banyak ketika ...",["Matahari cukup kuat dan panel tidak terhalang","Malam hari","Panel tertutup debu tebal","Hujan deras sepanjang hari"],0,"Cahaya matahari yang cukup dan permukaan panel bersih membantu produksi listrik."],
+["Kelompok menemukan charger tetap menancap meskipun tidak digunakan. Tindakan terbaik adalah ...",["Mencabut charger setelah selesai digunakan","Membiarkannya sepanjang minggu","Menambah stopkontak","Mengisi daya semua perangkat semalaman"],0,"Mencabut perangkat yang tidak digunakan membantu mengurangi konsumsi siaga dan kebiasaan boros."],
+["Sekolah ingin membuat program hemat energi. Cara mengukur keberhasilannya adalah ...",["Menghitung jumlah poster saja","Membandingkan pemakaian listrik sebelum dan sesudah program dengan kondisi yang sebanding","Mengukur jumlah siswa yang hadir","Melihat warna lampu kelas"],1,"Perbandingan data pemakaian memberi ukuran dampak yang lebih nyata."],
+["Sebuah sekolah memakai listrik 120 kWh per hari. Target penghematan 15%. Berapa kWh target penghematan harian?",["8 kWh","12 kWh","18 kWh","30 kWh"],2,"15% × 120 kWh = 18 kWh."],
+["Turbin angin di suatu tempat menghasilkan sedikit listrik karena angin tidak stabil. Kesimpulan terbaik adalah ...",["Energi angin tidak berguna di semua tempat","Lokasi dan pola kecepatan angin perlu dikaji sebelum pemasangan","Turbin harus dipasang di ruang kelas","Semua sumber energi harus dihentikan"],1,"Kelayakan energi angin sangat bergantung pada kondisi angin setempat."],
+["Sekolah ingin mengurangi beban listrik pada jam puncak. Strategi yang tepat adalah ...",["Menjalankan semua alat berat bersamaan","Menjadwalkan penggunaan alat berdaya besar di luar jam puncak bila memungkinkan","Menyalakan lampu tambahan","Membuka kulkas lebih sering"],1,"Menggeser beban yang fleksibel dapat membantu mengurangi pemakaian pada jam puncak."],
+["Mengapa mematikan lampu di ruangan kosong lebih baik daripada sekadar memasang poster hemat energi?",["Karena poster selalu membuang listrik","Karena tindakan langsung mengurangi energi yang digunakan","Karena lampu tidak membutuhkan energi","Karena ruangan kosong menghasilkan listrik"],1,"Perubahan perilaku nyata berdampak langsung pada konsumsi listrik."],
+["Sekolah membandingkan dua pompa air. Pompa A mengisi 1.000 liter dengan 2 kWh, Pompa B mengisi jumlah sama dengan 1,5 kWh. Pilihan lebih efisien adalah ...",["Pompa A","Pompa B","Keduanya sama","Tidak ada yang bisa dipilih"],1,"Pompa B menggunakan energi lebih sedikit untuk hasil yang sama."],
+["Kelompok harus memilih program dengan dampak besar dan biaya rendah. Pilihan paling masuk akal sebagai langkah awal adalah ...",["Mengganti seluruh gedung dengan sistem baru","Membuat kebiasaan mematikan alat, jadwal pengecekan, dan pemantauan pemakaian","Membeli alat mahal tanpa audit","Mengurangi jam belajar"],1,"Perubahan kebiasaan dan pemantauan relatif murah serta dapat segera dilakukan."]
+],
+2:[
+["Kantin sekolah memakai kulkas yang pintunya sering terbuka lama. Dampak dan solusi terbaik adalah ...",["Energi terbuang karena udara dingin keluar; atur pengambilan barang dan tutup pintu cepat","Kulkas menjadi lebih hemat; biarkan terbuka","Suhu kulkas tidak berubah; tambah lampu","Listrik berkurang; buka pintu lebih sering"],0,"Pintu terbuka membuat kulkas bekerja lebih keras untuk menjaga suhu."],
+["Sebuah lampu 40 watt diganti LED 10 watt dan menyala 8 jam sehari. Penghematan energi selama 30 hari adalah ...",["1,2 kWh","3,6 kWh","7,2 kWh","9,6 kWh"],2,"Selisih 30 W × 8 jam × 30 hari = 7.200 Wh atau 7,2 kWh."],
+["Sekolah berada di daerah yang sering mendung. Untuk pasokan listrik yang lebih andal, pendekatan terbaik adalah ...",["Hanya mengandalkan panel surya tanpa perencanaan","Mengkaji kombinasi sumber energi dan penyimpanan sesuai kondisi lokal","Menganggap panel surya selalu menghasilkan daya penuh","Menggunakan listrik tanpa mengukur kebutuhan"],1,"Kombinasi sumber dan penyimpanan dapat meningkatkan keandalan, tergantung potensi setempat."],
+["Air keran di toilet sekolah terus mengalir akibat kebocoran kecil. Mengapa ini juga berkaitan dengan energi?",["Pengolahan dan distribusi air membutuhkan energi","Air tidak pernah membutuhkan energi","Kebocoran menghasilkan listrik","Air yang terbuang mengurangi suhu ruangan"],0,"Memompa, mengolah, dan mendistribusikan air memerlukan energi."],
+["Dua kelas menggunakan AC. Kelas A menutup pintu dan jendela, kelas B membiarkannya terbuka. Kelas mana yang berpotensi lebih hemat?",["Kelas A, karena udara dingin lebih terjaga","Kelas B, karena udara keluar","Keduanya pasti sama","Tidak ada hubungan dengan energi"],0,"Menutup pintu dan jendela membantu mengurangi beban pendinginan."],
+["Sebuah sekolah menggunakan 300 kWh per minggu. Setelah program hemat energi menjadi 255 kWh. Pengurangan persentasenya adalah ...",["5%","10%","15%","25%"],2,"Pengurangan 45 kWh; 45 ÷ 300 × 100% = 15%."],
+["Panel surya menghasilkan 4 kWh pada hari cerah dan 2 kWh pada hari berawan. Dalam dua hari tersebut total produksinya adalah ...",["2 kWh","4 kWh","6 kWh","8 kWh"],2,"Total produksi adalah 4 + 2 = 6 kWh."],
+["Sekolah akan membeli komputer baru. Spesifikasi mana yang sebaiknya diprioritaskan untuk efisiensi?",["Daya tinggi tanpa alasan","Kinerja sesuai kebutuhan dengan konsumsi energi rendah","Layar paling besar untuk semua ruang","Komputer yang harus selalu menyala"],1,"Pilih perangkat sesuai kebutuhan agar tidak membayar konsumsi daya yang tidak diperlukan."],
+["Siswa mengusulkan menyalakan lampu lorong sepanjang malam demi keamanan. Alternatif yang lebih efisien adalah ...",["Mematikan seluruh penerangan tanpa pertimbangan","Menggunakan lampu LED dan sensor atau jadwal sesuai kebutuhan keamanan","Memasang lampu berdaya besar","Membiarkan semua lampu kelas menyala"],1,"Penerangan terarah dan kendali otomatis dapat menjaga keamanan sekaligus mengurangi pemakaian."],
+["Mengapa energi terbarukan tetap perlu direncanakan dengan baik?",["Karena semua sumber terbarukan selalu tersedia kapan saja","Karena produksi dapat dipengaruhi cuaca, lokasi, dan waktu","Karena tidak memerlukan perawatan","Karena tidak membutuhkan jaringan listrik"],1,"Sumber terbarukan memiliki kondisi produksi yang perlu diperhitungkan."],
+["Sebuah pompa 250 watt bekerja selama 4 jam. Energi yang digunakan adalah ...",["0,1 kWh","1 kWh","4 kWh","10 kWh"],1,"250 W × 4 jam = 1.000 Wh = 1 kWh."],
+["Sekolah ingin mengurangi penggunaan air panas. Tindakan yang paling masuk akal adalah ...",["Mengatur suhu pemanas sesuai kebutuhan dan mengurangi pemakaian yang tidak perlu","Menaikkan suhu maksimal setiap saat","Membiarkan pemanas aktif saat libur","Membuka keran air panas terus-menerus"],0,"Pemanas air membutuhkan energi; pengaturan dan pemakaian bijak mengurangi konsumsi."],
+["Lampu kelas sering dibiarkan menyala saat istirahat. Cara paling efektif membangun kebiasaan baru adalah ...",["Menyalahkan satu siswa","Membuat jadwal tanggung jawab dan pengingat yang disepakati kelas","Mencabut semua lampu","Melarang siswa beristirahat"],1,"Tanggung jawab bersama dan pengingat rutin membuat kebiasaan lebih konsisten."],
+["Sebuah gedung memiliki jendela besar di sisi barat sehingga panas sore meningkat. Solusi pasif yang dapat dicoba adalah ...",["Peneduh luar atau kisi-kisi untuk mengurangi panas matahari","Menambah lampu pijar","Membuka jendela saat AC menyala","Mengecat jendela dengan warna gelap tanpa kajian"],0,"Peneduh mengurangi panas sebelum masuk ke ruangan sehingga kebutuhan pendinginan dapat turun."],
+["Baterai penyimpanan panel surya sebaiknya digunakan untuk ...",["Menyimpan energi yang dihasilkan agar dapat digunakan saat produksi rendah","Membuat matahari bersinar malam hari","Menghilangkan kebutuhan semua kabel","Meningkatkan konsumsi listrik tanpa batas"],0,"Baterai menyimpan sebagian energi untuk digunakan pada waktu lain."],
+["Satu kelas memakai 5 lampu masing-masing 18 watt selama 6 jam. Energi totalnya adalah ...",["0,54 kWh","5,4 kWh","54 kWh","540 kWh"],0,"5 × 18 W × 6 jam = 540 Wh per hari, yaitu 0,54 kWh."],
+["Siswa ingin mengklaim programnya menghemat listrik 50%, tetapi hanya mengukur satu hari setelah program. Masalah utamanya adalah ...",["Data satu hari belum cukup mewakili pola pemakaian","Persentase tidak bisa dihitung","Listrik tidak bisa diukur","Penghematan selalu tepat 50%"],0,"Perlu data beberapa hari atau periode sebanding untuk menghindari kesimpulan yang menyesatkan."],
+["Sekolah punya dana terbatas: memperbaiki kebocoran air atau membeli dekorasi LED. Prioritas yang lebih kuat adalah ...",["Memperbaiki kebocoran air","Membeli dekorasi","Membeli keduanya tanpa menghitung biaya","Menunda semua tindakan"],0,"Kebocoran menyebabkan pemborosan air dan energi distribusi secara terus-menerus."],
+["Apa alasan utama audit energi dilakukan sebelum renovasi gedung?",["Untuk mengetahui pola konsumsi dan menentukan perbaikan yang paling berdampak","Untuk menghias ruangan","Untuk menaikkan tagihan","Untuk menghapus catatan listrik"],0,"Audit membantu menentukan sumber pemborosan dan prioritas investasi."],
+["Jika produksi panel surya lebih tinggi daripada kebutuhan listrik saat siang, energi berlebih dapat ...",["Disimpan atau disalurkan sesuai sistem yang tersedia","Selalu hilang tanpa kemungkinan pemanfaatan","Mengubah panel menjadi turbin angin","Membuat malam menjadi siang"],0,"Energi berlebih dapat disimpan dalam baterai atau diekspor ke jaringan jika sistem mendukung."]
+],
+3:[
+["Sebuah sekolah ingin membuat lomba hemat listrik antarkelas. Agar adil, perbandingan sebaiknya memperhitungkan ...",["Jumlah siswa, luas ruang, dan lama penggunaan","Warna seragam","Jumlah poster","Nama wali kelas saja"],0,"Kondisi kelas berbeda; normalisasi data membuat perbandingan lebih adil."],
+["Kelas A memakai 90 kWh untuk 30 siswa. Kelas B memakai 100 kWh untuk 50 siswa. Kelas mana yang memakai energi lebih sedikit per siswa?",["Kelas A","Kelas B","Sama","Tidak dapat dihitung"],1,"A = 3 kWh per siswa; B = 2 kWh per siswa."],
+["Sebuah sekolah memiliki atap luas tetapi sering berdebu. Agar panel surya tetap optimal, sekolah perlu ...",["Menyusun pemeriksaan dan pembersihan berkala yang aman","Menutup panel dengan kain","Menyiram panel saat listrik sedang dipakai tanpa prosedur","Membiarkan debu menumpuk"],0,"Debu dapat mengurangi cahaya yang diterima panel sehingga perawatan penting."],
+["Siswa ingin menghemat listrik dengan mematikan semua kipas saat ruangan penuh dan panas. Keputusan yang lebih tepat adalah ...",["Mempertimbangkan kenyamanan, ventilasi, dan penggunaan kipas seperlunya","Mematikan semua alat tanpa melihat kondisi","Menyalakan AC maksimum","Membuka kulkas agar udara dingin keluar"],0,"Penghematan harus mempertimbangkan kesehatan dan kenyamanan pengguna."],
+["Sebuah alat 800 watt dipakai 30 menit. Berapa energi yang digunakan?",["0,04 kWh","0,4 kWh","4 kWh","40 kWh"],1,"800 W × 0,5 jam = 400 Wh = 0,4 kWh."],
+["Kantin ingin mengurangi energi memasak. Strategi yang baik adalah ...",["Memasak dalam jumlah dan waktu terencana serta menggunakan alat sesuai kebutuhan","Memanaskan alat kosong sepanjang hari","Membuka tutup alat masak terus-menerus","Menggunakan alat rusak"],0,"Perencanaan mengurangi waktu alat menyala tanpa menghasilkan makanan."],
+["Sebuah sekolah memakai generator saat listrik padam. Cara mengurangi konsumsi bahan bakar adalah ...",["Memprioritaskan beban penting dan mematikan alat yang tidak dibutuhkan","Menyalakan seluruh AC","Menyalakan lampu semua ruangan kosong","Membiarkan generator bekerja tanpa beban"],0,"Manajemen beban mengurangi energi yang harus disediakan generator."],
+["Mengapa mengganti lampu dengan LED saja belum tentu menyelesaikan pemborosan listrik?",["Karena durasi pemakaian dan kebiasaan juga memengaruhi energi total","Karena LED tidak menghasilkan cahaya","Karena lampu tidak memakai energi","Karena LED hanya bekerja malam hari"],0,"Perangkat efisien tetap boros jika digunakan terlalu lama atau tidak diperlukan."],
+["Dua pilihan proyek: A menghemat 20 kWh dengan biaya Rp1 juta; B menghemat 30 kWh dengan biaya Rp3 juta. Mana yang lebih hemat biaya per kWh?",["Proyek A","Proyek B","Keduanya sama","Tidak bisa dihitung"],0,"A sekitar Rp50.000 per kWh penghematan; B sekitar Rp100.000 per kWh."],
+["Sekolah menggunakan air hujan untuk menyiram tanaman. Manfaat tidak langsung terhadap energi adalah ...",["Mengurangi kebutuhan air olahan atau air pompa untuk penyiraman","Meningkatkan kebutuhan AC","Membuat panel surya tidak berfungsi","Menghilangkan semua kebutuhan air"],0,"Pemanfaatan air hujan dapat mengurangi energi untuk pengadaan dan distribusi air."],
+["Sebuah kelas membutuhkan 2 kWh per hari. Setelah perubahan perilaku turun menjadi 1,6 kWh. Penghematan hariannya adalah ...",["0,2 kWh","0,4 kWh","1,6 kWh","3,6 kWh"],1,"2 − 1,6 = 0,4 kWh."],
+["Jika sekolah memasang sensor gerak untuk lampu toilet, risiko yang harus dipikirkan adalah ...",["Sensor harus diatur agar lampu tidak mati saat ruangan masih digunakan","Lampu menjadi sumber energi","Toilet tidak boleh memiliki lampu","Sensor selalu menghemat 100%"],0,"Pengaturan waktu dan sensitivitas perlu sesuai agar tetap aman dan nyaman."],
+["Sumber energi biomassa dapat berasal dari ...",["Sisa bahan organik yang dikelola dengan tepat","Plastik beracun yang dibakar sembarangan","Baterai bekas","Logam berat"],0,"Biomassa memanfaatkan bahan organik, tetapi pengolahannya tetap harus memperhatikan emisi dan keselamatan."],
+["Mengapa membakar sampah plastik bukan solusi energi yang baik untuk sekolah?",["Dapat menghasilkan polusi dan zat berbahaya","Selalu menghasilkan udara bersih","Tidak memerlukan pengawasan","Menghilangkan semua sampah tanpa dampak"],0,"Pembakaran plastik dapat melepaskan polutan berbahaya."],
+["Sekolah ingin memilih antara panel surya dan turbin angin. Data paling penting untuk dibandingkan adalah ...",["Potensi matahari dan angin setempat, kebutuhan listrik, biaya, serta perawatan","Warna alat","Popularitas teknologi di media sosial","Jumlah iklan produk"],0,"Keputusan harus berdasarkan sumber daya lokal, kebutuhan, dan biaya sepanjang masa pakai."],
+["Sebuah alat memakai 0,75 kWh setiap hari. Dalam 10 hari penggunaannya adalah ...",["0,075 kWh","0,75 kWh","7,5 kWh","75 kWh"],2,"0,75 × 10 = 7,5 kWh."],
+["Kelas ingin membuat kampanye hemat energi. Cara mengetahui apakah kampanye mengubah perilaku adalah ...",["Mengamati dan mencatat kebiasaan sebelum serta sesudah kampanye","Menghitung jumlah warna poster","Menilai desain logo saja","Membagikan poster tanpa evaluasi"],0,"Pengamatan perilaku dan data pemakaian membantu menguji dampak kampanye."],
+["Mengapa alat elektronik sebaiknya tidak ditutup ventilasi udaranya?",["Panas dapat terperangkap dan membuat alat bekerja kurang baik atau berisiko rusak","Agar alat memakai lebih banyak listrik","Supaya alat menjadi lebih berat","Karena semua alat membutuhkan air"],0,"Sirkulasi udara membantu pembuangan panas dan menjaga kinerja perangkat."],
+["Sebuah sekolah memiliki banyak komputer yang jarang digunakan. Kebijakan terbaik adalah ...",["Mengatur mode hemat daya dan mematikan komputer saat tidak digunakan","Membiarkan semua komputer menyala semalaman","Menaikkan kecerahan layar maksimum","Menyalakan aplikasi berat terus-menerus"],0,"Mode hemat daya dan mematikan perangkat mengurangi konsumsi saat tidak digunakan."],
+["Program hemat energi yang paling berkelanjutan adalah program yang ...",["Memiliki target, pembagian tanggung jawab, pengukuran, dan evaluasi rutin","Hanya berjalan satu hari","Bergantung pada satu siswa saja","Tidak pernah mengukur hasil"],0,"Sistem yang konsisten lebih mungkin bertahan dan menghasilkan perubahan nyata."]
+],
+4:[
+["Sebuah sekolah ingin memasang lampu otomatis. Ruang kelas dipakai tidak teratur. Sistem paling sesuai adalah ...",["Sensor kehadiran dengan pengaturan manual cadangan","Lampu menyala terus 24 jam","Lampu mati permanen","Satu sakelar untuk semua gedung tanpa pembagian"],0,"Sensor dengan kendali cadangan dapat menyesuaikan pemakaian dan tetap memberi fleksibilitas."],
+["Tagihan listrik meningkat setelah sekolah membeli mesin baru. Langkah yang paling tepat adalah ...",["Mengukur daya dan lama operasi mesin baru lalu membandingkan pola sebelumnya","Menyalahkan petugas kebersihan","Mengganti semua stopkontak","Menambah mesin lain"],0,"Pengukuran membantu memastikan apakah mesin baru menjadi penyebab peningkatan."],
+["Sebuah lampu 60 watt menyala 5 jam setiap hari selama 10 hari. Energinya adalah ...",["0,3 kWh","3 kWh","30 kWh","300 kWh"],1,"60 × 5 × 10 = 3.000 Wh = 3 kWh."],
+["Sekolah memiliki dana untuk satu proyek: memperbaiki isolasi atap atau membeli AC tambahan. Ruang kelas panas karena panas atap masuk. Pilihan awal terbaik adalah ...",["Memperbaiki isolasi atau pengendalian panas terlebih dahulu","Membeli AC sebanyak mungkin","Membiarkan pintu terbuka saat AC aktif","Menambah lampu pijar"],0,"Mengurangi panas yang masuk dapat menurunkan kebutuhan pendinginan."],
+["Mengapa energi listrik yang hilang pada kabel dapat meningkat jika arus terlalu besar?",["Kehilangan energi pada hambatan kabel meningkat seiring kuadrat arus","Kabel menghasilkan matahari","Arus besar menghapus hambatan","Listrik tidak memiliki rugi-rugi"],0,"Rugi daya pada hambatan sebanding dengan kuadrat arus untuk hambatan tetap."],
+["Sebuah sistem menggunakan 10 kWh per hari. Target pengurangan 2 kWh. Berapa persen pengurangan yang ditargetkan?",["2%","10%","20%","50%"],2,"2 ÷ 10 × 100% = 20%."],
+["Sekolah memakai panel surya dan baterai. Pada siang hari listrik panel cukup untuk kebutuhan. Tindakan yang tepat terhadap kelebihan produksi adalah ...",["Mengisi baterai atau menyalurkan ke jaringan jika sistem mengizinkan","Membuang baterai","Menutup panel","Menaikkan konsumsi tanpa kebutuhan"],0,"Energi berlebih bisa dimanfaatkan untuk penggunaan berikutnya atau disalurkan jika tersedia fasilitas."],
+["Siswa mengusulkan membuka semua jendela saat AC menyala agar udara segar masuk. Analisis yang tepat adalah ...",["Udara luar dapat menambah beban pendinginan; ventilasi perlu dikelola sesuai kebutuhan","AC menjadi lebih hemat dalam semua keadaan","Jendela terbuka menghasilkan listrik","Tidak ada pengaruh pada AC"],0,"Penggunaan AC dan ventilasi harus diatur agar udara segar tersedia tanpa membuang energi berlebihan."],
+["Sebuah pompa lama menghabiskan 3 kWh untuk memindahkan air yang sama dengan pompa baru 2 kWh. Penghematan per penggunaan adalah ...",["0,5 kWh","1 kWh","2 kWh","5 kWh"],1,"3 − 2 = 1 kWh."],
+["Mengapa sekolah perlu memperhatikan jejak karbon selain tagihan listrik?",["Karena sumber energi dan proses produksi juga dapat menghasilkan emisi gas rumah kaca","Karena tagihan listrik selalu menunjukkan emisi secara tepat","Karena emisi tidak berhubungan dengan energi","Karena semua energi menghasilkan emisi sama"],0,"Dampak iklim bergantung pada sumber energi dan proses yang digunakan."],
+["Jika sekolah ingin mengurangi emisi, pilihan yang paling menyeluruh adalah ...",["Mengurangi kebutuhan energi, meningkatkan efisiensi, lalu mempertimbangkan energi terbarukan","Hanya mengganti warna dinding","Menambah konsumsi listrik","Mengabaikan perawatan alat"],0,"Mengurangi kebutuhan dan meningkatkan efisiensi adalah dasar sebelum menambah pasokan bersih."],
+["Kulkas kantin disetel terlalu dingin dari kebutuhan. Tindakan yang tepat adalah ...",["Mengatur suhu sesuai rekomendasi penyimpanan makanan","Mengatur suhu paling rendah selamanya","Sering membuka pintu","Menaruh kulkas dekat sumber panas"],0,"Suhu sesuai kebutuhan menjaga keamanan makanan tanpa penggunaan energi berlebihan."],
+["Sebuah kelas memakai 4 lampu 15 watt selama 7 jam. Berapa energi totalnya?",["0,42 kWh","4,2 kWh","42 kWh","420 kWh"],0,"4 × 15 W × 7 jam = 420 Wh = 0,42 kWh."],
+["Turbin angin menghasilkan energi saat bilah bergerak karena ...",["Energi kinetik angin diubah menjadi energi mekanik lalu listrik","Angin berubah menjadi bahan bakar","Bilah menciptakan cahaya matahari","Generator bekerja tanpa gerakan"],0,"Angin memutar bilah, lalu generator mengubah energi mekanik menjadi listrik."],
+["Mengapa baterai penyimpanan tidak membuat sistem energi terbarukan selalu tanpa masalah?",["Baterai memiliki kapasitas, biaya, umur pakai, dan kebutuhan pengelolaan","Baterai dapat menyimpan energi tanpa batas","Baterai tidak pernah mengalami penurunan kinerja","Baterai menghasilkan energi dari ketiadaan"],0,"Penyimpanan membantu, tetapi kapasitas dan siklus hidupnya tetap perlu diperhitungkan."],
+["Sekolah ingin membeli alat hemat energi. Selain harga beli, faktor apa yang penting?",["Biaya operasi, umur pakai, perawatan, dan kebutuhan sebenarnya","Warna kemasan","Jumlah iklan","Ukuran logo produsen"],0,"Biaya total selama pemakaian lebih bermakna daripada harga awal saja."],
+["Sebuah gedung memakai 500 kWh per bulan. Setelah renovasi menjadi 425 kWh. Berapa energi yang dihemat?",["25 kWh","50 kWh","75 kWh","125 kWh"],2,"500 − 425 = 75 kWh."],
+["Apa kelemahan membandingkan tagihan listrik dua bulan tanpa melihat kondisi penggunaan?",["Jumlah hari, cuaca, kegiatan, dan jumlah pengguna bisa berbeda","Tagihan tidak pernah berubah","Semua bulan memiliki pemakaian identik","Cuaca tidak pernah memengaruhi energi"],0,"Kondisi yang berbeda dapat memengaruhi konsumsi sehingga perlu diperhitungkan."],
+["Sekolah memiliki ruang server yang harus beroperasi terus-menerus. Strategi hemat energi yang tepat adalah ...",["Mengoptimalkan pendinginan dan perangkat efisien tanpa mematikan layanan penting","Mematikan server secara acak","Menutup semua ventilasi","Menaruh server di bawah sinar matahari"],0,"Beban penting tetap berjalan, sementara pendinginan dan efisiensinya dapat ditingkatkan."],
+["Kelompok diminta merancang program yang paling realistis. Program yang kuat harus ...",["Sesuai kondisi sekolah, memiliki target terukur, dan bisa dijalankan rutin","Paling mahal dan rumit","Tidak membutuhkan dukungan warga sekolah","Hanya bagus dalam presentasi"],0,"Program realistis mempertimbangkan sumber daya, keterlibatan, dan pengukuran hasil."]
+],
+5:[
+["Sekolah ingin mengurangi listrik sekaligus menjaga kualitas belajar. Keputusan terbaik adalah ...",["Mematikan semua alat tanpa melihat kebutuhan","Mengatur pemakaian berdasarkan kebutuhan kelas dan menjaga fasilitas penting tetap berfungsi","Mengurangi waktu belajar","Melarang penggunaan komputer"],1,"Penghematan yang baik tidak mengorbankan kegiatan utama sekolah."],
+["Satu gedung memakai 200 kWh per minggu. Gedung lain memakai 180 kWh dengan jumlah siswa dua kali lebih banyak. Kesimpulan yang paling tepat adalah ...",["Gedung kedua lebih efisien per siswa","Gedung pertama pasti lebih efisien","Keduanya sama per siswa","Tidak perlu membandingkan"],0,"Dengan jumlah siswa dua kali lebih banyak dan energi lebih rendah, konsumsi per siswa gedung kedua lebih kecil."],
+["Sebuah perangkat 2.000 watt digunakan selama 15 menit. Energi yang dipakai adalah ...",["0,05 kWh","0,5 kWh","5 kWh","50 kWh"],1,"2.000 W × 0,25 jam = 500 Wh = 0,5 kWh."],
+["Sekolah ingin menggunakan energi surya untuk pompa air siang hari. Keuntungan strategi ini adalah ...",["Waktu penggunaan pompa dapat disesuaikan dengan waktu produksi surya","Panel surya menghasilkan listrik paling banyak malam hari","Pompa tidak lagi membutuhkan perawatan","Air berubah menjadi energi"],0,"Mencocokkan waktu beban dengan produksi surya dapat mengurangi kebutuhan listrik dari sumber lain."],
+["Apa tindakan paling tepat jika hasil penghematan bulan ini lebih buruk daripada bulan sebelumnya?",["Memeriksa perubahan kegiatan, cuaca, alat, dan kebiasaan sebelum menentukan tindakan","Langsung menyimpulkan program gagal","Menghapus semua data","Menaikkan target tanpa analisis"],0,"Analisis penyebab diperlukan agar tindakan perbaikan tepat sasaran."],
+["Sekolah ingin mengurangi energi untuk transportasi. Kebijakan yang bisa membantu adalah ...",["Mendorong berjalan kaki, bersepeda, atau berbagi kendaraan untuk perjalanan yang sesuai dan aman","Menganjurkan setiap siswa memakai kendaraan sendiri","Membiarkan mesin kendaraan menyala saat menunggu","Memperpanjang perjalanan"],0,"Perjalanan yang lebih efisien dapat mengurangi konsumsi bahan bakar dan emisi."],
+["Dua lampu memiliki tingkat penerangan sama. Lampu A 12 watt dan B 24 watt. Jika dipakai 10 jam, selisih energi yang digunakan adalah ...",["0,012 kWh","0,12 kWh","1,2 kWh","12 kWh"],1,"Selisih 12 W × 10 jam = 120 Wh = 0,12 kWh."],
+["Mengapa menanam pohon di area sekolah dapat membantu strategi energi?",["Peneduhan dapat mengurangi panas di sekitar bangunan dan kebutuhan pendinginan","Pohon menghasilkan listrik untuk semua kelas","Pohon membuat lampu tidak dibutuhkan malam hari","Pohon menghilangkan semua polusi"],0,"Peneduhan dan lingkungan yang lebih sejuk dapat membantu mengurangi beban pendinginan."],
+["Sekolah punya panel surya kecil, tetapi pemakaian listrik terbesar terjadi malam hari. Solusi yang perlu dikaji adalah ...",["Penyimpanan energi atau pengaturan beban dan sumber listrik malam hari","Menambah lampu saat siang","Menganggap produksi siang otomatis tersedia malam","Mematikan panel saat matahari bersinar"],0,"Produksi dan kebutuhan berbeda waktu; penyimpanan atau sumber lain dapat menjembataninya."],
+["Sebuah sekolah menggunakan 80 kWh per hari. Jika berhasil menghemat 10%, pemakaian barunya adalah ...",["8 kWh","70 kWh","72 kWh","88 kWh"],2,"Penghematan 8 kWh, sehingga pemakaian baru 80 − 8 = 72 kWh."],
+["Mengapa mengukur konsumsi listrik per meter persegi dapat berguna?",["Membantu membandingkan efisiensi bangunan dengan ukuran berbeda","Menghitung jumlah siswa secara langsung","Menentukan warna bangunan","Mengukur kecepatan angin"],0,"Indikator per luas dapat membantu membandingkan bangunan yang ukurannya berbeda."],
+["Sebuah kelas menggunakan proyektor hanya 2 jam, tetapi membiarkannya menyala 5 jam. Cara mengurangi pemborosan adalah ...",["Mematikan proyektor ketika tidak digunakan dan mengaktifkan mode hemat daya","Menaikkan kecerahan maksimum","Membiarkan proyektor menyala saat kelas kosong","Mengganti layar dengan lampu"],0,"Mematikan atau menggunakan mode hemat daya mengurangi waktu konsumsi yang tidak perlu."],
+["Sumber energi panas bumi paling sesuai dikembangkan di wilayah yang ...",["Memiliki potensi panas bumi yang dapat dimanfaatkan secara teknis dan lingkungan","Tidak memiliki aktivitas geologi sama sekali","Selalu tertutup salju","Tidak membutuhkan penelitian"],0,"Panas bumi memerlukan kondisi geologi yang sesuai dan kajian dampak."],
+["Sekolah membuat kompos dari sisa makanan. Hubungannya dengan keberlanjutan adalah ...",["Mengurangi sampah organik dan dapat menghasilkan bahan yang bermanfaat bagi tanah","Mengubah semua sampah menjadi listrik otomatis","Menghilangkan kebutuhan air","Membuat semua emisi menjadi nol"],0,"Pengomposan mengelola sampah organik dan mendukung pemanfaatan kembali sumber daya."],
+["Jika sebuah alat memakai 1,2 kWh selama 4 hari dengan pemakaian sama, energi per harinya adalah ...",["0,3 kWh","0,8 kWh","1,2 kWh","4,8 kWh"],0,"1,2 ÷ 4 = 0,3 kWh per hari."],
+["Mengapa target hemat energi perlu melibatkan guru, siswa, dan petugas sekolah?",["Karena kebiasaan penggunaan energi dilakukan oleh banyak pihak","Karena hanya guru yang menggunakan listrik","Karena siswa tidak pernah memakai alat elektronik","Karena petugas tidak berhubungan dengan gedung"],0,"Tanggung jawab bersama membuat perubahan kebiasaan lebih mudah diterapkan."],
+["Sekolah ingin memilih antara proyek yang menghemat energi besar tetapi mahal dan proyek kecil yang murah. Pertimbangan paling baik adalah ...",["Membandingkan dampak, biaya sepanjang umur proyek, kemampuan dana, dan prioritas","Selalu memilih proyek paling mahal","Selalu memilih proyek paling murah tanpa melihat hasil","Memilih berdasarkan warna alat"],0,"Keputusan perlu melihat manfaat dan biaya jangka panjang serta kemampuan pelaksanaan."],
+["Mengapa energi yang disebut terbarukan tetap harus digunakan secara bijak?",["Infrastruktur, bahan, lahan, dan dampak lingkungannya tetap perlu dikelola","Karena energi terbarukan tidak pernah tersedia","Karena semua sumber terbarukan bebas dampak","Karena energi tidak dapat diukur"],0,"Teknologi terbarukan tetap memiliki kebutuhan sumber daya dan dampak yang perlu dikelola."],
+["Siswa menemukan lampu koridor menyala saat siang terang. Tindakan terbaik adalah ...",["Memanfaatkan cahaya alami dan memastikan area tetap aman","Membiarkan lampu menyala sepanjang hari","Menutup semua jendela","Mengganti lampu dengan daya lebih tinggi"],0,"Cahaya alami dapat menggantikan sebagian kebutuhan lampu pada siang hari."],
+["Apa indikator terbaik bahwa kelompok berhasil membuat perubahan hemat energi?",["Ada perubahan kebiasaan yang konsisten dan data pemakaian menunjukkan penurunan yang dapat dijelaskan","Jumlah slogan paling banyak","Presentasi paling panjang","Jumlah anggota kelompok paling besar"],0,"Keberhasilan perlu terlihat pada perilaku dan hasil yang diukur, bukan hanya kampanye."]
+]
+};
+
+const names=["Kelompok 1","Kelompok 2","Kelompok 3","Kelompok 4","Kelompok 5"];
+let currentGroup=0,currentIndex=0,score=0,selected=-1,locked=false,answers=[];
+const $=id=>document.getElementById(id);
+
+function show(id){
+ ["home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
+}
+function getScores(){
+ try{return JSON.parse(localStorage.getItem("energySmartGroupQuizScores")||"{}")}catch(e){return {}}
+}
+function saveScores(data){
+ try{localStorage.setItem("energySmartGroupQuizScores",JSON.stringify(data))}catch(e){}
+}
+function renderGroups(){
+ $("groupList").innerHTML=names.map((n,i)=>`
+ <button class="group" onclick="startQuiz(${i})">
+  <div class="gicon">${["🌿","⚡","🌞","💡","🌍"][i]}</div>
+  <strong>${n}</strong>
+  <small>20 soal berbeda</small>
+ </button>`).join("");
+ renderLeaderboard();
+}
+function renderLeaderboard(){
+  const scores=getScores();
+  const board=document.getElementById("leaderboard");
+  if(!board) return;
+
+  const ranked=Object.entries(scores)
+    .sort((a,b)=>b[1]-a[1]);
+
+  board.innerHTML=ranked.length
+    ? ranked.map(([group,score],index)=>`
+      <div class="leader-row">
+        <span class="leader-rank">#${index+1}</span>
+        <span class="leader-name">${group}</span>
+        <strong>${score} poin</strong>
+      </div>
+    `).join("")
+    : `<p>Belum ada kelompok yang menyelesaikan kuis.</p>`;
+}
+
+function startQuiz(group){
+  currentGroup=group;
+  currentQuestion=0;
+  currentScore=0;
+  answered=false;
+
+  document.getElementById("home").style.display="none";
+  document.getElementById("quiz").style.display="block";
+
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const questions=quizData[currentGroup];
+  const question=questions[currentQuestion];
+
+  answered=false;
+
+  document.getElementById("questionNumber").textContent=
+    `Pertanyaan ${currentQuestion+1} dari ${questions.length}`;
+
+  document.getElementById("questionText").textContent=question.q;
+
+  document.getElementById("options").innerHTML=
+    question.options.map((option,index)=>`
+      <button class="option-btn" onclick="choose(${index})">
+        ${String.fromCharCode(65+index)}. ${option}
+      </button>
+    `).join("");
+
+  document.getElementById("feedback").innerHTML="";
+  document.getElementById("nextBtn").style.display="none";
+}
+
+function choose(index){
+  if(answered) return;
+  answered=true;
+
+  const question=quizData[currentGroup][currentQuestion];
+  const buttons=document.querySelectorAll(".option-btn");
+
+  buttons.forEach((button,i)=>{
+    button.disabled=true;
+
+    if(i===question.answer){
+      button.classList.add("correct");
+    }else if(i===index){
+      button.classList.add("wrong");
+    }
+  });
+
+  const feedback=document.getElementById("feedback");
+
+  if(index===question.answer){
+    currentScore+=10;
+    feedback.innerHTML=`
+      <div class="feedback correct-feedback">
+        <strong>Benar! +10 poin</strong>
+        <p>${question.explanation}</p>
+      </div>`;
+  }else{
+    feedback.innerHTML=`
+      <div class="feedback wrong-feedback">
+        <strong>Belum tepat!</strong>
+        <p>Jawaban benar: ${question.options[question.answer]}</p>
+        <p>${question.explanation}</p>
+      </div>`;
+  }
+
+  document.getElementById("scoreDisplay").textContent=
+    `Skor: ${currentScore}`;
+
+  document.getElementById("nextBtn").style.display="block";
+}
+
+function nextQuestion(){
+  currentQuestion++;
+
+  if(currentQuestion>=quizData[currentGroup].length){
+    finishQuiz();
+  }else{
+    renderQuestion();
+  }
+}
+
+function finishQuiz(){
+  const scores=getScores();
+  scores[currentGroup]=Math.max(
+    scores[currentGroup]||0,
+    currentScore
+  );
+  saveScores(scores);
+
+  document.getElementById("quiz").style.display="none";
+  document.getElementById("result").style.display="block";
+
+  document.getElementById("finalScore").textContent=
+    `${currentScore} / 200`;
+
+  document.getElementById("resultMessage").textContent=
+    currentScore>=150
+      ? "Luar biasa! Kerja sama kelompok kalian hebat!"
+      : currentScore>=100
+        ? "Bagus! Terus tingkatkan strategi kelompok kalian."
+        : "Tetap semangat! Coba lagi dan diskusikan jawabannya bersama.";
+
+  renderLeaderboard();
+}
+
+function goHome(){
+  document.getElementById("result").style.display="none";
+  document.getElementById("quiz").style.display="none";
+  document.getElementById("home").style.display="block";
+  renderGroups();
+  renderLeaderboard();
+}
+
+renderGroups();
+renderLeaderboard();
+</script>
+</body>
+</html>
