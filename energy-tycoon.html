@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eff7f1">
+<title>Energy Tycoon | ENERGY SMART</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff6f0;color:#193b29;font-family:Arial,sans-serif}
+header{background:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e1ebe3}
+.logo{font-size:19px;font-weight:900;color:#197747}
+header a{color:#197747;text-decoration:none;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:25px 18px 60px}
+.hero{background:linear-gradient(120deg,#123f2a,#267c4a);padding:30px;border-radius:24px;color:white;overflow:hidden}
+.hero small{color:#bcebc9;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(29px,5vw,42px);margin:13px 0}
+.hero p{line-height:1.7;color:#e0f1e4;max-width:600px}
+.city{margin-top:25px;background:linear-gradient(#9ed5c0,#d5ead6);border-radius:18px;overflow:hidden}
+.city svg{width:100%;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stat,.panel{background:white;border:1px solid #e2ece4;border-radius:17px;padding:17px}
+.stat span{font-size:12px;color:#829287}
+.stat strong{display:block;font-size:23px;margin-top:8px;color:#197747}
+.panel{padding:22px;margin-top:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h2{font-size:21px;margin:0}
+.muted{font-size:13px;color:#829287;line-height:1.6}
+.progress{height:10px;background:#e8f0e9;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#36a968,#8bd69f);transition:.3s}
+.plants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
+.plant{border:1px solid #e3ece4;border-radius:17px;overflow:hidden;background:#fbfdfb}
+.plant-art{height:125px;display:flex;justify-content:center;align-items:center;font-size:65px;background:linear-gradient(135deg,#dff3e5,#bce5ca)}
+.plant:nth-child(2) .plant-art{background:linear-gradient(135deg,#dff1fa,#b9dcec)}
+.plant:nth-child(3) .plant-art{background:linear-gradient(135deg,#dceff9,#b9dce8)}
+.plant:nth-child(4) .plant-art{background:linear-gradient(135deg,#f9e9d8,#f1d1a7)}
+.plant:nth-child(5) .plant-art{background:linear-gradient(135deg,#e6e3fb,#c9c4ef)}
+.plant-content{padding:17px}
+.plant h3{margin:5px 0 7px;font-size:17px}
+.plant p{font-size:12px;color:#829287;line-height:1.5;min-height:35px}
+.plant-info{font-size:12px;color:#52715c;margin:10px 0}
+button{border:0;border-radius:11px;padding:12px 15px;font-weight:bold;cursor:pointer;font-size:12px}
+.buy{background:#197747;color:white;width:100%}
+.buy:disabled{background:#dce7de;color:#829287;cursor:not-allowed}
+.action{background:#e7f5eb;color:#197747}
+.tasks{display:grid;gap:12px;margin-top:16px}
+.task{padding:15px;background:#f4f9f5;border-radius:13px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.task strong{font-size:13px}
+.task small{display:block;color:#829287;margin-top:5px}
+.log{font-size:13px;color:#52715c;line-height:1.8}
+.notice{background:#e7f5eb;border-radius:14px;padding:15px;color:#356847;font-size:13px;line-height:1.7;margin-top:18px}
+footer{text-align:center;color:#829287;font-size:12px;padding:25px}
+@media(max-width:650px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .plants{grid-template-columns:1fr}
+ .hero{padding:23px}
+ .stat strong{font-size:20px}
+ .city{margin-top:18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🌱 ENERGY SMART</div>
+ <a href="index.html">← Beranda</a>
+</header>
+
+<main>
+<section class="hero">
+ <small>ENERGY SMART SIMULATION</small>
+ <h1>⚡ ENERGY TYCOON</h1>
+ <p>Bangun perusahaan energi milikmu sendiri! Kelola pembangkit listrik, hasilkan pendapatan, dan kembangkan kota dengan teknologi energi masa depan.</p>
+
+ <div class="city">
+ <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1">
+   <stop stop-color="#91c9e5"/><stop offset="1" stop-color="#e3f3d9"/>
+  </linearGradient>
+  <linearGradient id="building" x2="0" y2="1">
+   <stop stop-color="#eff8ed"/><stop offset="1" stop-color="#9dc6a8"/>
+  </linearGradient>
+ </defs>
+ <rect width="900" height="330" fill="url(#sky)"/>
+ <circle cx="735" cy="65" r="35" fill="#ffe69b"/>
+ <path d="M0 260 Q180 215 340 260 T680 245 T900 250 V330 H0Z" fill="#83b98a"/>
+ <path d="M0 290 Q240 250 470 285 T900 270 V330 H0Z" fill="#4f9665"/>
+ 
+ <!-- buildings -->
+ <g stroke="#719b82" stroke-width="2">
+  <rect x="80" y="145" width="95" height="130" rx="5" fill="url(#building)"/>
+  <rect x="190" y="105" width="110" height="170" rx="5" fill="#d8e9e0"/>
+  <rect x="320" y="160" width="90" height="115" rx="5" fill="#e7f3e8"/>
+  <rect x="450" y="115" width="115" height="160" rx="5" fill="#d3e7df"/>
+  <rect x="590" y="155" width="85" height="120" rx="5" fill="#e9f4e9"/>
+  <rect x="700" y="120" width="105" height="155" rx="5" fill="#cce3d5"/>
+ </g>
+ <g fill="#76a9a0">
+  <path d="M92 160h15v18H92zm30 0h15v18h-15zm30 0h12v18h-12zM205 120h20v20h-20zm38 0h20v20h-20zm-38 40h20v20h-20zm38 0h20v20h-20zM335 175h18v20h-18zm35 0h18v20h-18zM465 130h20v20h-20zm40 0h20v20h-20zm-40 40h20v20h-20zm40 0h20v20h-20zM605 170h18v20h-18zm35 0h18v20h-18zM715 135h18v20h-18zm38 0h18v20h-18z"/>
+ </g>
+ 
+ <!-- solar panels -->
+ <g fill="#285c78" stroke="#d5e9e5" stroke-width="2">
+  <path d="M85 265l45-22 52 22-45 12z"/>
+  <path d="M135 265l45-22 52 22-45 12z"/>
+  <path d="M470 275l45-22 52 22-45 12z"/>
+ </g>
+ 
+ <!-- wind turbines -->
+ <g stroke="#f7fff7" stroke-width="5" stroke-linecap="round">
+  <path d="M35 270V105m0 0l-42-34m42 34l42-34m-42 34l0 55"/>
+  <path d="M845 265V90m0 0l-38-35m38 35l42-35m-42 35v45"/>
+ </g>
+ <g fill="#ffffff">
+  <circle cx="35" cy="105" r="7"/><circle cx="845" cy="90" r="7"/>
+ </g>
+ 
+ <!-- trees -->
+ <g>
+  <g fill="#28794b"><circle cx="265" cy="265" r="19"/><circle cx="265" cy="245" r="16"/><circle cx="265" cy="230" r="12"/></g>
+  <path d="M265 265v25" stroke="#805b3b" stroke-width="7"/>
+  <g fill="#28794b"><circle cx="665" cy="265" r="19"/><circle cx="665" cy="245" r="16"/><circle cx="665" cy="230" r="12"/></g>
+  <path d="M665 265v25" stroke="#805b3b" stroke-width="7"/>
+  <g fill="#28794b"><circle cx="870" cy="270" r="17"/><circle cx="870" cy="250" r="14"/></g>
+ </g>
+ <path d="M0 305 Q200 285 400 305 T900 300" fill="none" stroke="#e4f3d8" stroke-width="5"/>
+ </svg>
+ </div>
+</section>
+
+<section class="stats">
+ <div class="stat"><span>💰 Saldo perusahaan</span><strong id="money">$600</strong></div>
+ <div class="stat"><span>⚡ Produksi listrik</span><strong id="power">4 kW</strong></div>
+ <div class="stat"><span>📈 Pendapatan / detik</span><strong id="income">$4</strong></div>
+ <div class="stat"><span>🏆 Level perusahaan</span><strong id="level">1</strong></div>
+</section>
+
+<section class="panel">
+ <div class="panel-head">
+  <h2>🏢 Perkembangan Perusahaan</h2>
+  <span class="muted" id="rank">Startup Energi</span>
+ </div>
+ <p class="muted" id="goalText"></p>
+ <div class="progress"><div id="progressBar"></div></div>
+ <div class="muted" id="progressText"></div>
+</section>
+
+<section class="panel">
+ <div class="panel-head">
+  <h2>🏭 Pembangkit Listrik</h2>
+  <span class="muted">Bangun sumber energi</span>
+ </div>
+ <div class="plants" id="plants"></div>
+</section>
+
+<section class="panel">
+ <h2>🎯 Target Perusahaan</h2>
+ <div class="tasks" id="tasks"></div>
+</section>
+
+<section class="panel">
+ <h2>📋 Aktivitas Perusahaan</h2>
+ <p class="log" id="activity">Perusahaan berhasil didirikan! Mulai bangun pembangkit pertamamu.</p>
+ <button class="action" onclick="resetGame()">↻ Reset permainan</button>
+</section>
+
+<div class="notice">
+ 🌍 <b>Misi ENERGY SMART:</b> Kembangkan perusahaan dengan memanfaatkan sumber energi bersih dan terbarukan. Semakin besar perusahaanmu, semakin luas kota yang bisa kamu dukung!
+</div>
+</main>
+
+<footer>© 2026 ENERGY SMART — ENERGY TYCOON</footer>
+
+<script>
+const KEY="energyTycoonV1";
+const types=[
+{id:"solar",name:"Solar Power Plant",icon:"☀️",price:250,power:4,desc:"Menghasilkan listrik dari cahaya matahari."},
+{id:"wind",name:"Wind Power Plant",icon:"🌬️",price:500,power:9,desc:"Mengubah energi angin menjadi listrik."},
+{id:"hydro",name:"Hydro Power Plant",icon:"💧",price:1000,power:20,desc:"Menggunakan aliran air untuk menghasilkan listrik."},
+{id:"geo",name:"Geothermal Plant",icon:"🌋",price:2000,power:45,desc:"Memanfaatkan panas dari dalam bumi."},
+{id:"solarpro",name:"Solar Mega Plant",icon:"🔆",price:4500,power:110,desc:"Pembangkit surya berkapasitas besar."}
+];
+
+function fresh(){
+ return {money:600,plants:{solar:1,wind:0,hydro:0,geo:0,solarpro:0},earned:0};
+}
+function load(){
+ try{
+  const old=JSON.parse(localStorage.getItem(KEY));
+  if(old&&old.plants)return old;
+ }catch(e){}
+ return fresh();
+}
+let game=load();
+
+function save(){localStorage.setItem(KEY,JSON.stringify(game))}
+function production(){
+ return types.reduce((sum,t)=>sum+(game.plants[t.id]||0)*t.power,0);
+}
+function income(){return production()}
+function companyLevel(){return Math.max(1,Math.floor(game.earned/1000)+1)}
+function rank(){
+ const l=companyLevel();
+ if(l>=10)return "🌍 Global Energy Corporation";
+ if(l>=7)return "🏢 Mega Energy Company";
+ if(l>=4)return "⚡ Advanced Energy Company";
+ if(l>=2)return "🌱 Growing Energy Company";
+ return "🚀 Startup Energi";
+}
+function money(n){return "$"+Math.floor(n).toLocaleString("en-US")}
+function log(msg){document.getElementById("activity").textContent=msg}
+
+function renderPlants(){
+ document.getElementById("plants").innerHTML=types.map(t=>{
+  const count=game.plants[t.id]||0;
+  const price=Math.floor(t.price*Math.pow(1.22,count));
+  return `<article class="plant">
+   <div class="plant-art">${t.icon}</div>
+   <div class="plant-content">
+   <h3>${t.name}</h3>
+   <p>${t.desc}</p>
+   <div class="plant-info">Produksi: +${t.power} kW · Dimiliki: ${count}</div>
+   <div class="plant-info">Harga berikutnya: <b>${money(price)}</b></div>
+   <button class="buy" ${game.money<price?"disabled":""} onclick="buy('${t.id}')">Beli Pembangkit</button>
+   </div>
+  </article>`;
+ }).join("");
+}
+function renderTasks(){
+ const total=types.reduce((a,t)=>a+game.plants[t.id],0);
+ const tasks=[
+ {name:"Perusahaan pertama",desc:"Miliki setidaknya 2 pembangkit.",done:total>=2},
+ {name:"Energi berkembang",desc:"Hasilkan minimal 20 kW listrik.",done:production()>=20},
+ {name:"Pendapatan besar",desc:"Kumpulkan total pendapatan $1.000.",done:game.earned>=1000},
+ {name:"Perusahaan maju",desc:"Capai level perusahaan 5.",done:companyLevel()>=5}
+ ];
+ document.getElementById("tasks").innerHTML=tasks.map(t=>`
+ <div class="task"><div><strong>${t.name}</strong><small>${t.desc}</small></div><span>${t.done?"✅ Selesai":"🔒 Belum"}</span></div>`).join("");
+}
+function render(){
+ const p=production(),l=companyLevel();
+ document.getElementById("money").textContent=money(game.money);
+ document.getElementById("power").textContent=p+" kW";
+ document.getElementById("income").textContent=money(income());
+ document.getElementById("level").textContent=l;
+ document.getElementById("rank").textContent=rank();
+ const current=game.earned-(l-1)*1000;
+ const percent=Math.min(100,current/1000*100);
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("progressText").textContent=Math.floor(percent)+"% menuju level "+(l+1);
+ document.getElementById("goalText").textContent="Total pendapatan: "+money(game.earned)+" · Target berikutnya: "+money(l*1000);
+ renderPlants();
+ renderTasks();
+}
+function buy(id){
+ const t=types.find(x=>x.id===id);
+ const count=game.plants[id]||0;
+ const price=Math.floor(t.price*Math.pow(1.22,count));
+ if(game.money<price)return;
+ game.money-=price;
+ game.plants[id]=count+1;
+ log("Berhasil membeli "+t.name+"! Kapasitas listrik perusahaan meningkat.");
+ save();render();
+}
+function tick(){
+ const earned=income();
+ game.money+=earned;
+ game.earned+=earned;
+ save();render();
+}
+function resetGame(){
+ if(!confirm("Yakin ingin menghapus seluruh progres Energy Tycoon?"))return;
+ game=fresh();save();
+ log("Perusahaan baru saja dimulai kembali.");
+ render();
+}
+render();
+setInterval(tick,1000);
+</script>
+</body>
+   </html>
+   
